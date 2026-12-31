@@ -2,7 +2,7 @@
 	"name": "oeffi",
 	"private": true,
 	"license": "AGPL-3.0-only",
-	"version": "2.6.0",
+	"version": "2.7.0",
 	"type": "module",
 	"packageManager": "pnpm@12.3.4",
 	"scripts": {
