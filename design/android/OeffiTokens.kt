@@ -3,7 +3,7 @@
 
 // Erzeugt aus design/tokens/ mit `pnpm tokens`. Nicht von Hand ändern.
 
-package at.oeffi.design
+package at.oeffi.app.design
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes

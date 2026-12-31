@@ -10,7 +10,7 @@
 // wäre dann in genau einem Theme kaputt, ohne dass ein Build das meldet.
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { buildTokens, load } from '../scripts/build-tokens.mjs'
 import { materialColors, toRgb } from '../scripts/tokens-kotlin.mjs'
@@ -109,6 +109,19 @@ test('scale.json entspricht den Werten in layout.css', () => {
     const { fontSize, fontWeight, letterSpacing } = scale.text[name].$value
     for (const line of [`font-size: ${fontSize};`, `font-weight: ${fontWeight};`, `letter-spacing: ${letterSpacing};`]) assert.ok(block.includes(line), `${name}: ${line}`)
   }
+})
+
+test('text-card-title entspricht scale.json', () => {
+  const { fontSize, lineHeight } = JSON.parse(read('design/tokens/scale.json')).text['card-title'].$value
+  assert.ok(css.includes(`--text-card-title: ${fontSize};`))
+  assert.ok(css.includes(`--text-card-title--line-height: ${lineHeight};`))
+})
+
+test('Komponenten und Seiten verwenden nur benannte Schriftgrößen', () => {
+  const src = fileURLToPath(new URL('../src/', import.meta.url))
+  const files = readdirSync(src, { recursive: true, encoding: 'utf-8' }).filter((f) => f.endsWith('.svelte') && !f.replaceAll('\\', '/').startsWith('lib/components/ui/'))
+  assert.ok(files.length > 50)
+  for (const file of files) assert.doesNotMatch(readFileSync(src + file, 'utf-8'), /\btext-\[[\d.]+(px|rem|em)\]/, file)
 })
 
 test('jedes --surface-*-Token aus :root existiert auch in .dark', () => {

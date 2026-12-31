@@ -20,7 +20,7 @@
 
 <span
   class="inline-flex items-center gap-1 shrink-0 rounded-full border border-border px-1.5 py-px
-         text-[11px] font-medium leading-4 text-muted-foreground whitespace-nowrap"
+         text-xs font-medium leading-4 text-muted-foreground whitespace-nowrap"
 >
   <Languages class="size-3" aria-hidden="true" />
   {t(translationBadgeKey(provenance))}

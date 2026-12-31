@@ -59,7 +59,7 @@
 <div class="{board.autoHeight ? '' : 'h-screen'} flex flex-col bg-background text-foreground p-3 gap-2.5 overflow-hidden">
   <header class="flex items-start justify-between gap-3">
     <a href={board.homeHref} target="_blank" rel="noopener" class="min-w-0 no-underline text-foreground hover:underline">
-      <p class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+      <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {board.kind === 'departures' ? t('monitor.liveEyebrow') : t('embed.disruptionsEyebrow')}
       </p>
       <h1 class="text-xl font-extrabold tracking-tight truncate">{board.title}</h1>
@@ -145,7 +145,7 @@
     {/if}
   </div>
 
-  <footer class="flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
+  <footer class="flex items-center justify-between gap-3 text-xs text-muted-foreground">
     <a href={board.homeHref} target="_blank" rel="noopener" aria-label="öffi.at" class="shrink-0">
       {#if board.dark}
         <img src={logo.dark} alt="" class="h-4 w-auto" />

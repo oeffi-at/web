@@ -377,7 +377,7 @@
         </h2>
         <div class="rounded-lg border border-border p-3">
           <div class="flex items-stretch gap-3">
-            <div class="flex flex-col justify-between text-[11px] text-muted-foreground tabular-nums text-right" aria-hidden="true">
+            <div class="flex flex-col justify-between text-xs text-muted-foreground tabular-nums text-right" aria-hidden="true">
               <span>{numberFormat.format(timelineMax)}</span>
               <span>0</span>
             </div>
@@ -402,7 +402,7 @@
             </div>
           </div>
           {#if timeline.length > 0}
-            <div class="flex justify-between pl-8 pt-1 text-[11px] text-muted-foreground" aria-hidden="true">
+            <div class="flex justify-between pl-8 pt-1 text-xs text-muted-foreground" aria-hidden="true">
               <span>{label(timeline[0].bucket_start)}</span>
               <span>{label(timeline[timeline.length - 1].bucket_start)}</span>
             </div>
