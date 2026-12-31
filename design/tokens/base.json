@@ -1,0 +1,56 @@
+{
+	"font": {
+		"family": {
+			"$type": "fontFamily",
+			"$value": [
+				"Inter Variable",
+				"sans-serif"
+			],
+			"$description": "Inter in der variablen Fassung."
+		}
+	},
+	"shape": {
+		"radius": {
+			"$type": "dimension",
+			"$value": "0.45rem",
+			"$description": "Grundradius. Die Stufen sm bis 4xl leitet layout.css daraus ab."
+		}
+	},
+	"line": {
+		"$type": "color",
+		"$description": "Linienfarben wie im GTFS-Fahrplan der Wiener Linien (routes.txt, route_color und route_text_color, Stand 20.12.2026).",
+		"u1": {
+			"$value": "#e3000f"
+		},
+		"u2": {
+			"$value": "#a862a4"
+		},
+		"u3": {
+			"$value": "#ef7c00"
+		},
+		"u4": {
+			"$value": "#319f49"
+		},
+		"u6": {
+			"$value": "#9d6830"
+		},
+		"wlb": {
+			"$value": "#595e9b",
+			"$description": "Badner Bahn, fehlt im GTFS-Fahrplan der Wiener Linien."
+		},
+		"tram": {
+			"$value": "#c00808"
+		},
+		"bus": {
+			"$value": "#0a295d"
+		},
+		"text": {
+			"$value": "#ffffff",
+			"$description": "Schrift auf der Linienfarbe."
+		},
+		"night-text": {
+			"$value": "#ffed00",
+			"$description": "Schrift auf Nachtbussen (Fläche wie Bus)."
+		}
+	}
+}

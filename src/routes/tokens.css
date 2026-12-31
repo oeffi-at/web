@@ -1,0 +1,93 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Klaus Kirnbauer
+ * SPDX-License-Identifier: AGPL-3.0-only
+ *
+ * Erzeugt aus design/tokens/ mit `pnpm tokens`. Nicht von Hand ändern.
+ */
+
+:root {
+	/* Inter in der variablen Fassung. */
+	--font-family: 'Inter Variable', sans-serif;
+	/* Grundradius. Die Stufen sm bis 4xl leitet layout.css daraus ab. */
+	--radius: 0.45rem;
+	--background: #F7F9FA;
+	--foreground: #111820;
+	--card: #FFFFFF;
+	--card-foreground: #111820;
+	--popover: #FFFFFF;
+	--popover-foreground: #111820;
+	/* Dunkel-neutral: Buttons sind dunkel mit hellem Text, nicht farbig. */
+	--primary: #14181D;
+	--primary-foreground: #FFFFFF;
+	--secondary: oklch(0.967 0.001 286.375);
+	--secondary-foreground: #111820;
+	--muted: #EEF2F4;
+	--muted-foreground: #5F6B75;
+	/* Neutral wie --muted. Blau gibt es nur in --link. */
+	--accent: #EEF2F4;
+	--accent-foreground: #111820;
+	/* Exklusiv für Akut/Betroffen. Hell: dunkel genug für kleinen roten Text auf bg-destructive/10 (4,8:1, WCAG AA). */
+	--destructive: #C40A2D;
+	/* Hell: grüner Text auf Weiß erreicht 5,0:1 (WCAG AA). */
+	--success: #08804A;
+	--success-foreground: #FFFFFF;
+	--border: #DCE3E8;
+	/* Rand abgewählter Bedienelemente, mindestens 3:1 gegen muted, card und popover. */
+	--control-border: #7A858F;
+	--input: #DCE3E8;
+	--ring: oklch(0.705 0.015 286.067);
+	/* Rote Markenfarbe für Wortmarke und aktive Navigation. */
+	--brand: #E31B36;
+	/* Nur für echte Links, keine Flächenfarbe. */
+	--link: #086B91;
+	--surface-1: var(--background);
+	/* Panels und Karten. Eigener Wert statt --card, das in Dark fast auf --background liegt und keine Elevation erzeugt. */
+	--surface-2: #FFFFFF;
+	--surface-3: #EEF2F4;
+	--surface-border: var(--border);
+	/* Meldungsarten (NOTICE_GROUP_META in noticeGroups.ts): keine darf mit dem Rot von --destructive verwechselbar sein. */
+	--notice-construction: #B45309;
+	--notice-elevator: #0F766E;
+	--notice-stop-change: #475569;
+	--notice-planned: #1D4ED8;
+	/* Lichtinsel im Hintergrund, aus --brand abgeleitet. Dark braucht mehr Deckkraft als Light, bleibt aber dezent. */
+	--spot-warm: rgba(227, 27, 54, 0.05);
+	/* Lichtinsel im Hintergrund, aus --link abgeleitet. */
+	--spot-cool: rgba(8, 107, 145, 0.045);
+}
+
+.dark {
+	--background: oklch(14.1% .005 285.823);
+	--foreground: #f4f5f6;
+	--card: #15181c;
+	--card-foreground: #f4f5f6;
+	--popover: #181b20;
+	--popover-foreground: #f4f5f6;
+	--primary: #f4f5f6;
+	--primary-foreground: #111317;
+	--secondary: oklch(0.274 0.006 0);
+	--secondary-foreground: #f4f5f6;
+	--muted: #20242a;
+	--muted-foreground: #a4abb3;
+	--accent: #272c32;
+	--accent-foreground: #f4f5f6;
+	--destructive: #ff5268;
+	--success: #43b581;
+	--success-foreground: #06180F;
+	--border: #30353c;
+	--control-border: #717982;
+	--input: #383e46;
+	--ring: oklch(0.552 0.016 0);
+	--brand: #E31B36;
+	--link: #69bde0;
+	--surface-1: var(--background);
+	--surface-2: #1B1F25;
+	--surface-3: #262B32;
+	--surface-border: var(--border);
+	--notice-construction: #F59E0B;
+	--notice-elevator: #2DD4BF;
+	--notice-stop-change: #94A3B8;
+	--notice-planned: #60A5FA;
+	--spot-warm: rgba(227, 27, 54, 0.16);
+	--spot-cool: rgba(46, 144, 194, 0.14);
+}

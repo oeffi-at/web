@@ -1,0 +1,15 @@
+# Nur, was der Build braucht. Alles andere bleibt draussen, vor allem
+# .env-Dateien und die Git-Historie.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!.npmrc
+!tsconfig.json
+!vite.config.ts
+!server.js
+!server
+!src
+!static
+!scripts/write-site-mode.mjs
+**/.env*

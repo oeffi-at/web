@@ -1,0 +1,53 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Klaus Kirnbauer
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+.oeffi-error {
+  --error-card: var(--card, #fff);
+  --error-text: var(--foreground, #111820);
+  --error-muted: var(--muted-foreground, #5f6b75);
+  --error-border: var(--border, #dce3e8);
+  --error-accent: var(--destructive, #d50b31);
+  color: var(--error-text);
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 7vh, 5rem) 0;
+  font-family: Inter, system-ui, sans-serif;
+  text-align: center;
+}
+.oeffi-error, .oeffi-error * { box-sizing: border-box; }
+.oeffi-error-card {
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: 1px solid var(--error-border);
+  border-radius: 1.5rem;
+  background: var(--error-card);
+}
+.oeffi-error-code {
+  display: inline-block;
+  margin: 0;
+  padding: .4rem .8rem;
+  border: 1px solid var(--error-border);
+  border-radius: 100px;
+  color: var(--error-muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+.oeffi-error-route { display: block; width: min(100%, 20rem); height: auto; margin: 2rem auto; color: var(--error-accent); }
+.oeffi-error h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
+.oeffi-error-description { margin: 1rem 0 0; color: var(--error-muted); font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
+.oeffi-error-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.oeffi-error-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .7rem 1.2rem; border: 1px solid var(--error-border); border-radius: 100px; color: var(--error-text); font-size: .875rem; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.oeffi-error-actions a.oeffi-error-primary { background: var(--error-text); color: var(--error-card); border-color: var(--error-text); }
+.oeffi-error-actions a:hover { opacity: .8; }
+.oeffi-error-status { display: inline-block; margin-top: 1.25rem; padding: .65rem; color: var(--error-muted); font-size: .875rem; text-underline-offset: .2em; }
+.oeffi-error a:focus-visible, .error-document a:focus-visible { outline: 3px solid var(--error-accent, #d50b31); outline-offset: 4px; }
+.error-document { margin: 0; min-height: 100vh; background: #f7f9fa; color: #111820; font-family: system-ui, sans-serif; }
+.error-document header { max-width: 70rem; margin: 0 auto; padding: 1.25rem; }
+.error-document header a { color: inherit; font-size: 1.25rem; font-weight: 800; text-decoration: none; }
+.error-document main { padding: 0 1rem; }
+@media (prefers-color-scheme: dark) {
+  .error-document { background: #111820; color: #f7f9fa; }
+  .error-document .oeffi-error { --error-card: #191f26; --error-text: #f7f9fa; --error-muted: #aeb9c2; --error-border: #36414b; --error-accent: #ff657f; }
+}

@@ -1,0 +1,33 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+/screenshots
+/storybook-static
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# scripts/generate-logo.mjs intermediate output (instanced font, extracted
+# favicon SVG before rasterization) — never a build input itself, the
+# generated src/lib/assets/*.svg and static/favicon* files are.
+/.logo-build-tmp
+
+# scripts/screenshots.mjs output (acceptance shots)
+/screenshots

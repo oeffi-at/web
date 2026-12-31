@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Klaus Kirnbauer
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Lehnt Commit-Nachrichten mit einem Link auf eine Claude-Code-Session ab.
+# Einmal je Klon aktivieren: git config core.hooksPath .githooks
+
+# Alles ab der Trennlinie von `git commit --verbose` gehört nicht zur Nachricht.
+if sed '/^. -* >8 -*$/,$d' "$1" | grep -Eiq 'claude\.ai/code/session_[a-z0-9]'; then
+  echo 'Abgelehnt: Die Commit-Nachricht enthält einen Link auf eine Claude-Code-Session.' >&2
+  exit 1
+fi

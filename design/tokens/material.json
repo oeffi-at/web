@@ -1,0 +1,191 @@
+{
+	"material-color": {
+		"$type": "color",
+		"$description": "Farbrollen von Material 3 (Compose ColorScheme). Gleiche Zuordnung in hell und dunkel.",
+		"primary": {
+			"$value": "{color.primary}"
+		},
+		"on-primary": {
+			"$value": "{color.primary-foreground}"
+		},
+		"primary-container": {
+			"$value": "{color.muted}"
+		},
+		"on-primary-container": {
+			"$value": "{color.foreground}"
+		},
+		"inverse-primary": {
+			"$value": "{color.background}"
+		},
+		"secondary": {
+			"$value": "{color.muted-foreground}"
+		},
+		"on-secondary": {
+			"$value": "{color.background}"
+		},
+		"secondary-container": {
+			"$value": "{color.muted}"
+		},
+		"on-secondary-container": {
+			"$value": "{color.foreground}"
+		},
+		"tertiary": {
+			"$value": "{color.link}"
+		},
+		"on-tertiary": {
+			"$value": "{color.background}"
+		},
+		"tertiary-container": {
+			"$value": "{color.accent}"
+		},
+		"on-tertiary-container": {
+			"$value": "{color.foreground}"
+		},
+		"error": {
+			"$value": "{color.destructive}"
+		},
+		"on-error": {
+			"$value": "{color.background}"
+		},
+		"error-container": {
+			"$value": "{color.destructive}",
+			"$description": "Fläche des Akut-Blocks: destructive halb durchsichtig auf dem Hintergrund, wie AcuteDisruptionsPanel.svelte.",
+			"$extensions": {
+				"at.oeffi.mix": {
+					"over": "background",
+					"light": 0.05,
+					"dark": 0.1
+				}
+			}
+		},
+		"on-error-container": {
+			"$value": "{color.foreground}"
+		},
+		"background": {
+			"$value": "{color.background}"
+		},
+		"on-background": {
+			"$value": "{color.foreground}"
+		},
+		"surface": {
+			"$value": "{color.background}"
+		},
+		"on-surface": {
+			"$value": "{color.foreground}"
+		},
+		"surface-variant": {
+			"$value": "{color.muted}"
+		},
+		"on-surface-variant": {
+			"$value": "{color.muted-foreground}"
+		},
+		"surface-tint": {
+			"$value": "{color.background}",
+			"$description": "Gleich wie der Hintergrund: keine Einfärbung erhöhter Flächen."
+		},
+		"inverse-surface": {
+			"$value": "{color.foreground}"
+		},
+		"inverse-on-surface": {
+			"$value": "{color.background}"
+		},
+		"outline": {
+			"$value": "{color.control-border}"
+		},
+		"outline-variant": {
+			"$value": "{color.border}"
+		},
+		"surface-bright": {
+			"$value": "{color.surface-2}"
+		},
+		"surface-dim": {
+			"$value": "{color.background}"
+		},
+		"surface-container-lowest": {
+			"$value": "{color.background}"
+		},
+		"surface-container-low": {
+			"$value": "{color.surface-2}"
+		},
+		"surface-container": {
+			"$value": "{color.surface-2}"
+		},
+		"surface-container-high": {
+			"$value": "{color.popover}"
+		},
+		"surface-container-highest": {
+			"$value": "{color.surface-3}"
+		},
+		"scrim": {
+			"$value": "#000000"
+		}
+	},
+	"material-type": {
+		"$type": "typography",
+		"$description": "Schriftrollen von Material 3 (Compose Typography).",
+		"display-large": {
+			"$value": "{text.page-title}"
+		},
+		"display-medium": {
+			"$value": "{text.page-title}"
+		},
+		"display-small": {
+			"$value": "{text.page-title}"
+		},
+		"headline-large": {
+			"$value": "{text.page-title}"
+		},
+		"headline-medium": {
+			"$value": "{text.heading-lg}"
+		},
+		"headline-small": {
+			"$value": "{text.heading}"
+		},
+		"title-large": {
+			"$value": "{text.heading-sm}"
+		},
+		"title-medium": {
+			"$value": "{text.card-title}"
+		},
+		"title-small": {
+			"$value": "{text.label}"
+		},
+		"body-large": {
+			"$value": "{text.body-lg}"
+		},
+		"body-medium": {
+			"$value": "{text.body}"
+		},
+		"body-small": {
+			"$value": "{text.caption}"
+		},
+		"label-large": {
+			"$value": "{text.button}"
+		},
+		"label-medium": {
+			"$value": "{text.pill}"
+		},
+		"label-small": {
+			"$value": "{text.section-label}"
+		}
+	},
+	"material-shape": {
+		"$type": "number",
+		"$description": "Formen von Material 3 (Compose Shapes). Karten nutzen medium, wie auf der Website rounded-xl.",
+		"extra-small": {
+			"$value": "{radius.sm}"
+		},
+		"small": {
+			"$value": "{radius.md}"
+		},
+		"medium": {
+			"$value": "{radius.xl}"
+		},
+		"large": {
+			"$value": "{radius.2xl}"
+		},
+		"extra-large": {
+			"$value": "{radius.4xl}"
+		}
+	}
+}

@@ -1,0 +1,228 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Klaus Kirnbauer
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+@import 'tailwindcss';
+@import "tw-animate-css";
+@import "shadcn-svelte/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "./tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+@plugin '@tailwindcss/typography';
+
+:root {
+	/*
+	 * Farben, Radius und Schrift stehen in ./tokens.css, erzeugt aus
+	 * design/tokens/ (docs/DESIGN_TOKENS.md). Hier bleibt nur, was die Website
+	 * allein braucht: Ableitungen aus Tailwind und die Vorgaben von
+	 * shadcn-svelte für Diagramme und Seitenleiste.
+	 */
+	--chart-1: oklch(0.879 0.169 91.605);
+	--chart-2: oklch(0.769 0.188 70.08);
+	--chart-3: oklch(0.666 0.179 58.318);
+	--chart-4: oklch(0.555 0.163 48.998);
+	--chart-5: oklch(0.473 0.137 46.201);
+	--panel-radius: var(--radius-xl);
+	--sidebar: oklch(0.985 0 0);
+	--sidebar-foreground: oklch(0.141 0.005 285.823);
+	--sidebar-primary: oklch(0.21 0.006 285.885);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.967 0.001 286.375);
+	--sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+	--sidebar-border: oklch(0.92 0.004 286.32);
+	--sidebar-ring: oklch(0.705 0.015 286.067);
+}
+
+.dark {
+	--chart-1: oklch(0.879 0.169 91.605);
+	--chart-2: oklch(0.769 0.188 70.08);
+	--chart-3: oklch(0.666 0.179 58.318);
+	--chart-4: oklch(0.555 0.163 48.998);
+	--chart-5: oklch(0.473 0.137 46.201);
+	--panel-radius: var(--radius-xl);
+	--sidebar: oklch(0.21 0.006 0);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.985 0 0);
+	--sidebar-primary-foreground: oklch(0.21 0.006 0);
+	--sidebar-accent: oklch(0.274 0.006 0);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.552 0.016 0);
+}
+
+@theme inline {
+	--font-sans: var(--font-family);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-control-border: var(--control-border);
+	--color-destructive: var(--destructive);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--color-brand: var(--brand);
+	--color-link: var(--link);
+	--color-surface-1: var(--surface-1);
+	--color-surface-2: var(--surface-2);
+	--color-surface-3: var(--surface-3);
+	--color-surface-border: var(--surface-border);
+	--color-notice-construction: var(--notice-construction);
+	--color-notice-elevator: var(--notice-elevator);
+	--color-notice-stop-change: var(--notice-stop-change);
+	--color-notice-planned: var(--notice-planned);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+		position: relative;
+	}
+	html {
+		@apply font-sans;
+	}
+}
+
+/*
+ * Hintergrund-Lichtinseln (feste Designentscheidung):
+ * sehr dunkler Grund + zwei dezente Radialverläufe statt Illustration/Foto.
+ * `body::before` statt eines Wrapper-Divs: läuft außerhalb des normalen
+ * Dokumentflusses (fixed + negatives z-index + pointer-events:none), kann
+ * also nichts verschieben und keine Klicks abfangen — insbesondere die
+ * `position: sticky`-Filterleiste der Startseite (+page.svelte) bleibt davon
+ * unberührt, ein positives z-index oder ein Layout-Divs an dieser Stelle
+ * hätte das riskiert.
+ */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image:
+		radial-gradient(60rem 40rem at 8% -10%, var(--spot-warm), transparent 60%),
+		radial-gradient(55rem 45rem at 100% 110%, var(--spot-cool), transparent 60%);
+}
+
+@media (max-width: 640px) {
+	/* Mobile noch reduzierter: eine Insel statt zweier, kleinerer
+	   Radius — auf schmalen Screens würde der zweite Verlauf ohnehin meist
+	   außerhalb des sichtbaren Bereichs liegen oder mit dem ersten kollidieren. */
+	body::before {
+		background-image: radial-gradient(45rem 35rem at 15% -5%, var(--spot-warm), transparent 65%);
+	}
+}
+
+/* Reduced Motion: Animationen/Übergänge auf das Nötigste reduzieren. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+
+@utility page-shell {
+	width: 100%;
+	max-width: 72rem; /* 1152px */
+	margin-inline: auto;
+	padding-inline: 1rem;
+}
+
+/*
+ * Flächen-Utilities: ersetzen das bisher pro Seite
+ * wiederholte `rounded-xl border p-4`/`bg-card`. `panel` trägt eigenes
+ * Padding (Standardkarte, z. B. Aktionsspalte auf /stoerung/[id]),
+ * `panel-flush` nicht (für Listencontainer, deren Kinder ihr eigenes
+ * Padding pro Zeile mitbringen, z. B. Archiv-Tagesgruppen).
+ */
+@utility panel {
+	background-color: var(--surface-2);
+	border: 1px solid var(--surface-border);
+	border-radius: var(--panel-radius);
+	padding: 1rem;
+}
+
+@utility panel-flush {
+	background-color: var(--surface-2);
+	border: 1px solid var(--surface-border);
+	border-radius: var(--panel-radius);
+}
+
+/* Mindest-Trefferfläche (ca. 44px) für Touch-Targets, deren
+   sichtbarer Inhalt selbst kleiner ist. */
+@utility row-hit {
+	min-height: 2.75rem;
+}
+
+/* Typo-Skala — als Utilities statt wiederholter
+   Klassenketten pro Seite (vorher z. B. wortgleich in PageIntro.svelte und
+   an mehreren Stellen inline dupliziert). */
+@utility eyebrow {
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.18em;
+	color: var(--muted-foreground);
+}
+
+@utility section-label {
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+@utility page-title {
+	font-weight: 800;
+	letter-spacing: -0.025em;
+	line-height: 1.1;
+	font-size: 2.25rem; /* text-4xl */
+}
+
+@media (min-width: 640px) {
+	.page-title {
+		font-size: 3rem; /* text-5xl */
+	}
+}

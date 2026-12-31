@@ -1,0 +1,53 @@
+# Design-Tokens
+
+Farben, Grundradius, Schrift und Linienfarben haben eine Quelle: `design/tokens/`. Daraus entstehen die Dateien der Website und das Theme der Android-App.
+
+| Datei | Inhalt |
+| --- | --- |
+| `design/tokens/base.json` | Schrift, Grundradius, Linienfarben |
+| `design/tokens/color.light.json`, `color.dark.json` | Farben für hell und dunkel, dieselben Namen in beiden |
+| `design/tokens/scale.json` | Textstile, Abstände und Radius-Stufen der Website, für die App |
+| `design/tokens/material.json` | welche Farbe, Schrift und Form welche Rolle in Material 3 bekommt |
+| `src/routes/tokens.css` | erzeugt: CSS-Variablen, eingebunden in `layout.css` |
+| `src/lib/tokens.ts` | erzeugt: Linienfarben und dunkle Farben für Code ohne CSS (Badges, Karte, Share-Bilder) |
+| `design/android/OeffiTokens.kt` | erzeugt: Theme für Jetpack Compose |
+
+## Einen Wert ändern
+
+1. Wert in `design/tokens/` ändern. `$description` hält fest, wofür die Farbe da ist.
+2. `pnpm tokens` ausführen und die erzeugten Dateien mitcommitten.
+
+`pnpm test` schlägt an, wenn die erzeugten Dateien nicht zur Quelle passen oder eine Farbe nur in einem der beiden Themes steht. Eine neue Farbe braucht zusätzlich einen Eintrag im `@theme`-Block von `layout.css`, damit Tailwind Klassen wie `bg-…` dafür kennt.
+
+## Android-App
+
+Die App kopiert `design/android/OeffiTokens.kt` und baut daraus ihr Theme:
+
+```kotlin
+val text = OeffiText(inter) // FontFamily mit Inter, bringt die App mit
+MaterialTheme(
+    colorScheme = if (isSystemInDarkTheme()) OeffiDarkColorScheme else OeffiLightColorScheme,
+    typography = oeffiTypography(text),
+    shapes = OeffiShapes,
+) { … }
+```
+
+- Dynamische Farben (`dynamicLightColorScheme`) nicht verwenden, sonst nimmt die App die Farben des Hintergrundbilds an.
+- Farben ohne Rolle in Material 3 stehen in `OeffiColors` (Marke, Link, Erfolg, Meldungsarten), Linienfarben in `OeffiLineColors`.
+- `error` und `errorContainer` sind akuten Störungen vorbehalten, wie `destructive` auf der Website.
+- Großbuchstaben bei `sectionLabel` und `eyebrow` setzt die App selbst, `TextStyle` kennt das nicht.
+- Der Paketname `at.oeffi.design` ist vorläufig (`PACKAGE` in `scripts/tokens-kotlin.mjs`).
+
+Bausteine heißen in App und Storybook gleich: Linien-Badge, Meldungskarte, Sammelzeile, Statusanzeige, Filter-Pillen, Button.
+
+`scale.json` beschreibt, was die Website mit Tailwind-Klassen macht, und ändert dort nichts. `pnpm test` vergleicht Radien und Überschriften-Stile mit `layout.css` und prüft, dass Schrift auf jeder Material-3-Fläche 4,5:1 erreicht.
+
+## Was nicht dazugehört
+
+- Abfahrtsmonitore zum Einbetten bilden echte Anzeigen nach und haben eigene Farben ([EMBED_STYLES.md](EMBED_STYLES.md)).
+- Share-Bilder haben für Grund, Text und Balken eigene Werte (`src/lib/server/og/card.ts`), ebenso die Karte.
+- Vorgaben von shadcn-svelte für Diagramme und Seitenleiste stehen in `layout.css`.
+
+## Format
+
+Die Dateien folgen im Aufbau dem Format der [Design Tokens Community Group](https://www.designtokens.org/tr/2025.10/) (`$type`, `$value`, `$description`, Verweise wie `{color.background}`), gelesen mit [Style Dictionary](https://styledictionary.com). Farben und Maße stehen als CSS-Text (`#E31B36`, `0.45rem`) statt in der Objektform der Fassung 2025.10. So bleiben die Werte der Website unverändert.

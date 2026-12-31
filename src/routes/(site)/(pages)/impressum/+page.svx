@@ -1,0 +1,14 @@
+
+<script lang="ts">
+  import ObfuscatedEmail from '#lib/components/ObfuscatedEmail.svelte'
+
+  let { data } = $props()
+</script>
+
+# Impressum
+
+Medieninhaber: {data.operator.name}  
+Medienstandort: {data.operator.location}  
+Kontakt: <ObfuscatedEmail user={data.operator.contact.user} domain={data.operator.contact.domain} />
+
+„Wiener Linien“ und „ÖBB“ sind eingetragene Marken ihrer jeweiligen Rechtsinhaber. öffi.at ist ein unabhängiges Angebot und steht weder mit den Wiener Linien noch mit den ÖBB in Verbindung. Näheres unter [Lizenzen & Nutzung](/lizenzen#marken).

@@ -1,0 +1,105 @@
+<script lang="ts">
+  import MetaTags from '#lib/components/MetaTags.svelte'
+  import { canonicalUrl } from '#lib/site/paths.js'
+</script>
+
+<MetaTags title="Lizenzen & Nutzung" description="Datenquellen, Schriften, Grafiken und Software von öffi.at mit ihren Lizenzen sowie die Nutzungsbedingungen für eingebettete Anzeigen." canonical={canonicalUrl("/lizenzen")} />
+
+# Lizenzen & Nutzung
+
+Diese Seite weist nach, woher die Daten, Schriften, Grafiken und Programmbibliotheken von öffi.at stammen und unter welchen Bedingungen sie genutzt werden. Sie enthält außerdem die [Nutzungsbedingungen für eingebettete Anzeigen](#einbettungen).
+
+Stand: 22. Dezember 2026.
+
+## Inhaltsübersicht
+
+-   [Datenquellen](#datenquellen)
+-   [Schriften und Glyphen](#schriften-und-glyphen)
+-   [Grafiken und Logos](#grafiken-und-logos)
+-   [Urheberrecht](#urheberrecht)
+-   [Software](#software)
+-   [Einbettungen](#einbettungen)
+-   [Marken](#marken)
+
+## Datenquellen
+
+### Stadt Wien – Wiener Linien (Open Government Data)
+
+Haltestellen, Linien, Fahrpläne, Echtzeit-Abfahrten und Störungsmeldungen der Wiener Linien stammen aus dem offenen Datenangebot der Stadt Wien ([data.wien.gv.at](https://data.wien.gv.at), [wienerlinien.at/open-data](https://www.wienerlinien.at/open-data)). Die Daten stehen unter der Lizenz [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de); die kommerzielle und nichtkommerzielle Weiterverwendung ist erlaubt, die Namensnennung ist Pflicht.
+
+Namensnennung: **„Datenquelle: Stadt Wien – data.wien.gv.at“**. Sie steht in der Fußzeile jeder Seite von öffi.at und in der Fußzeile jeder eingebetteten Anzeige. öffi.at bereitet die Daten auf (Zusammenfassung, Gruppierung, Übersetzung, Archiv); diese Aufbereitung ist kein Angebot der Stadt Wien oder der Wiener Linien.
+
+### ÖBB – Streckeninformationen
+
+Störungsmeldungen der ÖBB stammen aus dem öffentlichen RSS-Feed der Verkehrsmeldungen auf [unsereoebb.at](https://www.unsereoebb.at), der Informationsseite der ÖBB-Personenverkehr AG. öffi.at zeigt sie so, wie der Feed sie bereitstellt, und ordnet sie ein (Meldungsart, Zeitraum, Archiv).
+
+Quellenvermerk: **„Quelle: ÖBB (unsereoebb.at)“** – unter jeder ÖBB-Meldung, mit Link zur Originalmeldung bei der ÖBB. Die RSS- und Atom-Feeds von öffi.at tragen denselben Vermerk samt Link; eingebettete Störungsanzeigen nennen die ÖBB in der Fußzeile, sobald dort eine ÖBB-Meldung erscheint. ÖBB-Texte werden nicht maschinell übersetzt; die englische Ansicht zeigt das deutsche Original.
+
+Die Meldungstexte sind Inhalte der ÖBB und können urheberrechtlich geschützt sein. Eine ausdrückliche Lizenz für die Weiterverwendung nennt der Feed nicht; die Rechte an den Texten verbleiben bei der ÖBB. öffi.at zeigt die Meldungen ausschließlich zur Information der Fahrgäste, unverändert und mit Quellenvermerk und Link zur Originalmeldung.
+
+### ÖBB – Soll-Fahrplan
+
+Die geplanten Abfahrten der ÖBB-Züge (Block „Züge“ im Abfahrtsmonitor, mit Zugnummer, Gleis und den nächsten Halten) beruhen auf dem Soll-Fahrplan der ÖBB-Personenverkehr AG im GTFS-Format ([data.oebb.at](https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~)). Die Daten stehen unter der Lizenz [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de).
+
+Namensnennung: **„Datenquelle: ÖBB-Personenverkehr AG“**, direkt beim Block „Züge“. Eingebettete Abfahrtstafeln in den Stilen „Bahnhof“ und „Flughafen“, die ÖBB-Züge zeigen, nennen in der Fußzeile **„Fahrplan: ÖBB-Personenverkehr AG“**. öffi.at verwendet nur Fahrten mit Halt in Wien oder an Stationen der Badner Bahn und zeigt sie ohne Echtzeit; Verspätungen und Ausfälle sind darin nicht enthalten.
+
+### GeoSphere Austria – Wetter
+
+Wetterhinweise beruhen auf Daten der [GeoSphere Austria](https://www.geosphere.at).
+
+### Karte – OpenStreetMap und Protomaps
+
+Die Kartengrundlage beruht auf Daten der [OpenStreetMap-Mitwirkenden](https://www.openstreetmap.org/copyright) unter der [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/) und dem Kartenschema von [Protomaps](https://github.com/protomaps/basemaps). Die Namensnennung steht direkt in jeder Karte.
+
+## Schriften und Glyphen
+
+-   **Inter** von Rasmus Andersson – [SIL Open Font License 1.1](https://openfontlicense.org). Wird von öffi.at selbst ausgeliefert, nicht von einem fremden Server geladen.
+-   **Punktmatrix-Glyphen der Anzeiger-Stile** (Bim-Haltestelle, U-Bahn, U-Bahn alt): Die Glyphen sind eigene Gestaltungen von öffi.at. Die Glyphentabelle ist unter [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de) freigegeben und darf ohne Bedingungen weiterverwendet werden. [Download der Glyphentabelle (JSON)](/downloads/oeffi-punktmatrix-glyphen.json).
+-   **öffi Segments** (Segmentschrift des Stils „U-Bahn alt“): abgeleitet von [WU3 Segments](https://github.com/gheja/wu3-segments), Copyright © 2024 Gábor Heja und Mitwirkende – [SIL Open Font License 1.1](https://openfontlicense.org). Die Ableitung steht unter derselben Lizenz; [Lizenztext](/licenses/OFL-oeffi-segments.txt) · [Download der Segmentgeometrie (JSON)](/downloads/oeffi-segments.json).
+
+## Grafiken und Logos
+
+-   Das öffi.at-Logo und das Logo-Paket sind eigene Gestaltungen von öffi.at und urheberrechtlich geschützt. Eine Verwendung außerhalb der Einbettungen ist ohne Zustimmung nicht erlaubt.
+-   Die Nachbildungen der Anzeiger, Haltestellenschilder und Piktogramme in den Einbett-Stilen sind eigene Zeichnungen von öffi.at und urheberrechtlich geschützt.
+-   Linienfarben dienen der Wiedererkennung der Linien.
+
+## Urheberrecht
+
+Der Quellcode von öffi.at ist öffentlich und steht unter der [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html) (AGPL-3.0): [Website](https://github.com/oeffi-at/web) und [Schnittstelle](https://github.com/oeffi-at/api) auf GitHub. Sie dürfen ihn nutzen, ändern und weitergeben. Wer eine geänderte Fassung als Website oder Dienst betreibt, muss deren Quellcode ebenfalls unter dieser Lizenz anbieten.
+
+Name, Logo, Texte und Grafiken von öffi.at sind, soweit nicht anders angegeben, urheberrechtlich geschützt (© Klaus Kirnbauer) und nicht Teil dieser Lizenz. Ihre Vervielfältigung, Bearbeitung und Verbreitung sind nur mit Zustimmung erlaubt; ausgenommen sind die Einbettungen im Rahmen der [Einbettungs-Bedingungen](#einbettungen) und die unter freier Lizenz stehenden Teile (z. B. die Glyphentabelle unter CC0).
+
+Daten, Meldungstexte, Schriften und Bibliotheken Dritter bleiben Eigentum ihrer jeweiligen Rechteinhaber und unterliegen den oben genannten Lizenzen bzw. Bedingungen. Wer Rechte an einem Inhalt auf dieser Seite hält und eine Verletzung sieht, meldet sich bitte unter der im Impressum genannten Adresse.
+
+## Software
+
+öffi.at ist selbst freie Software (siehe [Urheberrecht](#urheberrecht)) und baut auf freier Software auf. Die wichtigsten Bibliotheken:
+
+| Bibliothek | Lizenz |
+| --- | --- |
+| Svelte, SvelteKit | MIT |
+| Tailwind CSS | MIT |
+| MapLibre GL JS | BSD-3-Clause |
+| Protomaps Basemaps, PMTiles | BSD-3-Clause |
+| Lucide (Symbole) | ISC |
+| bits-ui | MIT |
+| LayerChart | MIT |
+| DOMPurify | MPL-2.0 oder Apache-2.0 |
+| mode-watcher | MIT |
+| openapi-fetch | MIT |
+| satori, resvg (WASM) — Share-Bilder | MPL-2.0 |
+
+## Einbettungen
+
+Abfahrts- und Störungsanzeigen von öffi.at dürfen kostenlos auf eigenen Websites, Infobildschirmen und in Redaktionsbeiträgen eingebettet werden ([Konfigurator](/einbetten)). Für jede Einbettung gilt:
+
+1.  **Vermerke bleiben sichtbar.** Der öffi.at-Vermerk mit Link und der Quellenvermerk der Datenherkunft (Stadt Wien bzw. Wiener Linien, ÖBB) sind fester Bestandteil jeder Anzeige. Sie dürfen weder entfernt noch verdeckt, abgeschnitten oder ausgeblendet werden – auch nicht gegen Bezahlung. Der Rahmen muss so groß sein, dass die Fußzeile sichtbar bleibt.
+2.  **Inhalt unverändert.** Die Anzeige wird nur als iframe mit der vom Konfigurator erzeugten Adresse eingebunden. Eigene Stylesheets oder Skripte in die Anzeige einzuschleusen ist nicht erlaubt.
+3.  **Faire Nutzung.** Die Anzeigen aktualisieren sich selbst – Abfahrten alle 20 Sekunden, Störungen jede Minute – und nur, solange sie sichtbar sind. Nicht erlaubt sind: künstlich häufigeres Neuladen, Einbettungen in großer Zahl mit dem Ziel, die Daten als Rohquelle abzugreifen, und die Weitergabe der Daten als eigene Schnittstelle.
+4.  **Ohne Gewähr.** Die Anzeigen werden so bereitgestellt, wie sie sind. Alle Angaben ohne Gewähr; eine bestimmte Verfügbarkeit wird nicht zugesagt. Den aktuellen Zustand der Datenquellen zeigt die [Statusseite](https://status.xn--ffi-rna.at/).
+5.  **Aussehen kann sich ändern.** Die Stile werden weiterentwickelt; größere Änderungen am Aussehen werden nach Möglichkeit vorher unter [Neuerungen](/neuerungen) angekündigt.
+6.  **Beenden.** Eine Einbettung kann jederzeit entfernt werden. öffi.at kann eine Einbettung bei Verstoß gegen diese Bedingungen oder übermäßiger Last sperren.
+
+## Marken
+
+„Wiener Linien“ und „ÖBB“ sind eingetragene Marken ihrer jeweiligen Rechtsinhaber. öffi.at ist ein unabhängiges Angebot und steht weder mit den Wiener Linien noch mit den ÖBB in Verbindung. Die Namen werden nur genannt, um die Herkunft der Daten zu beschreiben.

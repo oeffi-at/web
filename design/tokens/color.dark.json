@@ -1,0 +1,104 @@
+{
+	"color": {
+		"$type": "color",
+		"background": {
+			"$value": "oklch(14.1% .005 285.823)"
+		},
+		"foreground": {
+			"$value": "#f4f5f6"
+		},
+		"card": {
+			"$value": "#15181c"
+		},
+		"card-foreground": {
+			"$value": "#f4f5f6"
+		},
+		"popover": {
+			"$value": "#181b20"
+		},
+		"popover-foreground": {
+			"$value": "#f4f5f6"
+		},
+		"primary": {
+			"$value": "#f4f5f6"
+		},
+		"primary-foreground": {
+			"$value": "#111317"
+		},
+		"secondary": {
+			"$value": "oklch(0.274 0.006 0)"
+		},
+		"secondary-foreground": {
+			"$value": "#f4f5f6"
+		},
+		"muted": {
+			"$value": "#20242a"
+		},
+		"muted-foreground": {
+			"$value": "#a4abb3"
+		},
+		"accent": {
+			"$value": "#272c32"
+		},
+		"accent-foreground": {
+			"$value": "#f4f5f6"
+		},
+		"destructive": {
+			"$value": "#ff5268"
+		},
+		"success": {
+			"$value": "#43b581"
+		},
+		"success-foreground": {
+			"$value": "#06180F"
+		},
+		"border": {
+			"$value": "#30353c"
+		},
+		"control-border": {
+			"$value": "#717982"
+		},
+		"input": {
+			"$value": "#383e46"
+		},
+		"ring": {
+			"$value": "oklch(0.552 0.016 0)"
+		},
+		"brand": {
+			"$value": "#E31B36"
+		},
+		"link": {
+			"$value": "#69bde0"
+		},
+		"surface-1": {
+			"$value": "{color.background}"
+		},
+		"surface-2": {
+			"$value": "#1B1F25"
+		},
+		"surface-3": {
+			"$value": "#262B32"
+		},
+		"surface-border": {
+			"$value": "{color.border}"
+		},
+		"notice-construction": {
+			"$value": "#F59E0B"
+		},
+		"notice-elevator": {
+			"$value": "#2DD4BF"
+		},
+		"notice-stop-change": {
+			"$value": "#94A3B8"
+		},
+		"notice-planned": {
+			"$value": "#60A5FA"
+		},
+		"spot-warm": {
+			"$value": "rgba(227, 27, 54, 0.16)"
+		},
+		"spot-cool": {
+			"$value": "rgba(46, 144, 194, 0.14)"
+		}
+	}
+}

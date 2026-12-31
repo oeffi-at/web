@@ -1,0 +1,165 @@
+// SPDX-FileCopyrightText: 2026 Klaus Kirnbauer
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// reine Textprüfung von `src/routes/tokens.css` und
+// `src/routes/layout.css`, kein
+// echter CSS-Parser nötig (die Dateien haben eine einfache, flache Struktur aus
+// zwei Blöcken `:root { ... }` und `.dark { ... }` plus @utility-Regeln).
+// Fängt den Fehler ab, ein neues --surface-*/--notice-*-Token nur in einem
+// der beiden Themes zu definieren — das Panel-/Kategorie-System aus Phase 1
+// wäre dann in genau einem Theme kaputt, ohne dass ein Build das meldet.
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { buildTokens, load } from '../scripts/build-tokens.mjs'
+import { materialColors, toRgb } from '../scripts/tokens-kotlin.mjs'
+
+const read = (/** @type {string} */ file) => readFileSync(fileURLToPath(new URL(`../${file}`, import.meta.url)), 'utf-8')
+const css = read('src/routes/layout.css')
+const tokensCss = read('src/routes/tokens.css')
+
+/** Inhalt des Blocks aus tokens.css und layout.css zusammen. @param {string} selector */
+const blockFor = (selector) => blockIn(tokensCss, selector) + blockIn(css, selector)
+
+/** Extrahiert den Inhalt des ersten `{...}`-Blocks nach einem Selektor wie
+    ":root" oder ".dark" (keine verschachtelten Blöcke in diesen Selektoren,
+    ein einfacher Klammer-Scan reicht). @param {string} css @param {string} selector */
+function blockIn(css, selector) {
+  const start = css.indexOf(`${selector} {`)
+  assert.ok(start !== -1, `Selector "${selector}" nicht gefunden`)
+  const braceStart = css.indexOf('{', start)
+  let depth = 0
+  for (let i = braceStart; i < css.length; i++) {
+    if (css[i] === '{') depth++
+    if (css[i] === '}') {
+      depth--
+      if (depth === 0) return css.slice(braceStart + 1, i)
+    }
+  }
+  throw new Error(`Kein schließendes "}" für ${selector} gefunden`)
+}
+
+/** @param {string} block */
+function customPropertyNames(block) {
+  return [...block.matchAll(/(--[a-z0-9-]+):/g)].map((m) => m[1])
+}
+
+const rootBlock = blockFor(':root')
+const darkBlock = blockFor('.dark')
+const rootProps = new Set(customPropertyNames(rootBlock))
+const darkProps = new Set(customPropertyNames(darkBlock))
+
+test('erzeugte Dateien entsprechen design/tokens (sonst: pnpm tokens)', async () => {
+  for (const [file, content] of Object.entries(await buildTokens())) assert.equal(read(file), content, `${file} ist veraltet`)
+})
+
+test('tokens.css: hell und dunkel haben dieselben Farben', () => {
+  const colors = (/** @type {string} */ selector) => customPropertyNames(blockIn(tokensCss, selector)).filter((p) => p !== '--radius' && p !== '--font-family')
+  assert.deepEqual(colors(':root'), colors('.dark'))
+})
+
+/** Kontrast nach WCAG. @param {number[]} one @param {number[]} two */
+function contrast(one, two) {
+  const [dark, light] = [one, two]
+    .map((rgb) => rgb.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)))
+    .map(([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b)
+    .sort((a, b) => a - b)
+  return (light + 0.05) / (dark + 0.05)
+}
+
+test('--control-border hebt sich mit mindestens 3:1 von den Flächen ab (WCAG 1.4.11)', () => {
+  for (const [theme, block] of [['hell', blockIn(tokensCss, ':root')], ['dunkel', blockIn(tokensCss, '.dark')]]) {
+    const value = (/** @type {string} */ name) => toRgb(block.match(new RegExp(`--${name}: ([^;]+);`))?.[1] ?? '')
+    for (const surface of ['muted', 'card', 'popover']) {
+      const ratio = contrast(value('control-border'), value(surface))
+      assert.ok(ratio >= 3, `${theme}, ${surface}: ${ratio.toFixed(2)}:1`)
+    }
+  }
+})
+
+test('oklch wird wie im Browser nach RGB umgerechnet', () => {
+  assert.deepEqual(toRgb('oklch(0.967 0.001 286.375)'), [244, 244, 245])
+  assert.deepEqual(toRgb('oklch(14.1% .005 285.823)'), [9, 9, 11])
+  assert.throws(() => toRgb('rgba(0, 0, 0, 0.5)'))
+})
+
+test('App: Schrift auf jeder Material-3-Fläche erreicht 4,5:1 (WCAG AA)', async () => {
+  for (const theme of /** @type {const} */ (['light', 'dark'])) {
+    const colors = materialColors(await load(['base.json', 'scale.json', 'material.json', `color.${theme}.json`]), theme)
+    const pairs = Object.keys(colors).filter((name) => name.startsWith('on-')).map((name) => [name, name.slice(3)])
+    const surfaces = Object.keys(colors).filter((name) => name.startsWith('surface-container'))
+    pairs.push(['inverse-on-surface', 'inverse-surface'], ['inverse-primary', 'inverse-surface'], ['error', 'error-container'])
+    for (const surface of surfaces) pairs.push(['on-surface', surface], ['on-surface-variant', surface])
+    assert.ok(pairs.length > 20)
+    for (const [text, surface] of pairs) {
+      const ratio = contrast(colors[text], colors[surface])
+      assert.ok(ratio >= 4.5, `${theme}, ${text} auf ${surface}: ${ratio.toFixed(2)}:1`)
+    }
+  }
+})
+
+test('scale.json entspricht den Werten in layout.css', () => {
+  const scale = JSON.parse(read('design/tokens/scale.json'))
+  for (const [name, { $value }] of Object.entries(scale.radius).filter(([name]) => !name.startsWith('$'))) {
+    assert.ok(css.includes(`--radius-${name}: ${$value === 1 ? 'var(--radius)' : `calc(var(--radius) * ${$value})`};`), `radius ${name}`)
+  }
+  for (const name of ['page-title', 'section-label', 'eyebrow']) {
+    const block = blockIn(css, `@utility ${name}`)
+    const { fontSize, fontWeight, letterSpacing } = scale.text[name].$value
+    for (const line of [`font-size: ${fontSize};`, `font-weight: ${fontWeight};`, `letter-spacing: ${letterSpacing};`]) assert.ok(block.includes(line), `${name}: ${line}`)
+  }
+})
+
+test('jedes --surface-*-Token aus :root existiert auch in .dark', () => {
+  const surfaceTokens = [...rootProps].filter((p) => p.startsWith('--surface-'))
+  assert.ok(surfaceTokens.length >= 4, 'erwartet mindestens surface-1/-2/-3/-border')
+  for (const token of surfaceTokens) {
+    assert.ok(darkProps.has(token), `${token} fehlt in .dark`)
+  }
+})
+
+test('jedes --notice-*-Token aus :root existiert auch in .dark', () => {
+  const noticeTokens = [...rootProps].filter((p) => p.startsWith('--notice-'))
+  assert.ok(noticeTokens.length >= 4, 'erwartet mindestens construction/elevator/stop-change/planned')
+  for (const token of noticeTokens) {
+    assert.ok(darkProps.has(token), `${token} fehlt in .dark`)
+  }
+})
+
+test('--spot-warm/--spot-cool existieren in beiden Themes', () => {
+  for (const token of ['--spot-warm', '--spot-cool']) {
+    assert.ok(rootProps.has(token), `${token} fehlt in :root`)
+    assert.ok(darkProps.has(token), `${token} fehlt in .dark`)
+  }
+})
+
+test('--panel-radius existiert in beiden Themes', () => {
+  assert.ok(rootProps.has('--panel-radius'))
+  assert.ok(darkProps.has('--panel-radius'))
+})
+
+test('page-shell-Utility bleibt definiert', () => {
+  assert.match(css, /@utility page-shell\s*\{/)
+})
+
+test('neue Flächen-/Typo-Utilities sind definiert', () => {
+  for (const name of ['panel', 'panel-flush', 'row-hit', 'eyebrow', 'section-label', 'page-title']) {
+    assert.match(css, new RegExp(`@utility ${name}\\s*\\{`), `@utility ${name} fehlt`)
+  }
+})
+
+test('Reduced-Motion-Block bleibt erhalten', () => {
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
+})
+
+test('body::before Hintergrund-Lichtinseln sind fixed, pointer-events:none und negativ gestapelt', () => {
+  const start = css.indexOf('body::before {')
+  assert.ok(start !== -1, 'body::before nicht gefunden')
+  const braceStart = css.indexOf('{', start)
+  const braceEnd = css.indexOf('}', braceStart)
+  const block = css.slice(braceStart, braceEnd)
+  assert.match(block, /position:\s*fixed/, 'muss fixed sein, sonst verschiebt es Layout')
+  assert.match(block, /z-index:\s*-1/, 'muss hinter dem Content liegen')
+  assert.match(block, /pointer-events:\s*none/, 'darf keine Klicks abfangen')
+})

@@ -1,0 +1,115 @@
+{
+	"color": {
+		"$type": "color",
+		"background": {
+			"$value": "#F7F9FA"
+		},
+		"foreground": {
+			"$value": "#111820"
+		},
+		"card": {
+			"$value": "#FFFFFF"
+		},
+		"card-foreground": {
+			"$value": "#111820"
+		},
+		"popover": {
+			"$value": "#FFFFFF"
+		},
+		"popover-foreground": {
+			"$value": "#111820"
+		},
+		"primary": {
+			"$value": "#14181D",
+			"$description": "Dunkel-neutral: Buttons sind dunkel mit hellem Text, nicht farbig."
+		},
+		"primary-foreground": {
+			"$value": "#FFFFFF"
+		},
+		"secondary": {
+			"$value": "oklch(0.967 0.001 286.375)"
+		},
+		"secondary-foreground": {
+			"$value": "#111820"
+		},
+		"muted": {
+			"$value": "#EEF2F4"
+		},
+		"muted-foreground": {
+			"$value": "#5F6B75"
+		},
+		"accent": {
+			"$value": "#EEF2F4",
+			"$description": "Neutral wie --muted. Blau gibt es nur in --link."
+		},
+		"accent-foreground": {
+			"$value": "#111820"
+		},
+		"destructive": {
+			"$value": "#C40A2D",
+			"$description": "Exklusiv für Akut/Betroffen. Hell: dunkel genug für kleinen roten Text auf bg-destructive/10 (4,8:1, WCAG AA)."
+		},
+		"success": {
+			"$value": "#08804A",
+			"$description": "Hell: grüner Text auf Weiß erreicht 5,0:1 (WCAG AA)."
+		},
+		"success-foreground": {
+			"$value": "#FFFFFF"
+		},
+		"border": {
+			"$value": "#DCE3E8"
+		},
+		"control-border": {
+			"$value": "#7A858F",
+			"$description": "Rand abgewählter Bedienelemente, mindestens 3:1 gegen muted, card und popover."
+		},
+		"input": {
+			"$value": "#DCE3E8"
+		},
+		"ring": {
+			"$value": "oklch(0.705 0.015 286.067)"
+		},
+		"brand": {
+			"$value": "#E31B36",
+			"$description": "Rote Markenfarbe für Wortmarke und aktive Navigation."
+		},
+		"link": {
+			"$value": "#086B91",
+			"$description": "Nur für echte Links, keine Flächenfarbe."
+		},
+		"surface-1": {
+			"$value": "{color.background}"
+		},
+		"surface-2": {
+			"$value": "#FFFFFF",
+			"$description": "Panels und Karten. Eigener Wert statt --card, das in Dark fast auf --background liegt und keine Elevation erzeugt."
+		},
+		"surface-3": {
+			"$value": "#EEF2F4"
+		},
+		"surface-border": {
+			"$value": "{color.border}"
+		},
+		"notice-construction": {
+			"$value": "#B45309",
+			"$description": "Meldungsarten (NOTICE_GROUP_META in noticeGroups.ts): keine darf mit dem Rot von --destructive verwechselbar sein."
+		},
+		"notice-elevator": {
+			"$value": "#0F766E"
+		},
+		"notice-stop-change": {
+			"$value": "#475569"
+		},
+		"notice-planned": {
+			"$value": "#1D4ED8"
+		},
+		"spot-warm": {
+			"$value": "rgba(227, 27, 54, 0.05)",
+			"$description": "Lichtinsel im Hintergrund, aus --brand abgeleitet. Dark braucht mehr Deckkraft als Light, bleibt aber dezent."
+		},
+		"spot-cool": {
+			"$value": "rgba(8, 107, 145, 0.045)",
+			"$description": "Lichtinsel im Hintergrund, aus --link abgeleitet."
+		}
+	}
+}

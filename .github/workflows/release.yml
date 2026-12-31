@@ -1,0 +1,121 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Versions-Anteil, der erhöht wird (SemVer, ausgehend vom letzten v*.*.*-Tag)'
+        required: true
+        type: choice
+        options: ['patch', 'minor', 'major']
+        default: 'patch'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    name: Build production artifact + publish GitHub Release
+    runs-on: ubuntu-latest
+    # Gilt für ALLE Schritte, nicht nur den Build — PUBLIC_API_BASE ist in
+    # src/env.ts als statische Pflichtvariable deklariert ($app/env/public)
+    # und fließt zusätzlich in die CSP (vite.config.ts); ohne sie bricht
+    # schon der Check-/Build-Schritt ab. Fest auf die Live-API, keine
+    # Eingabe mehr.
+    env:
+      PUBLIC_API_BASE: https://api-next.öffi.at
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Volle Historie + Tags — die nächste SemVer-Version zu berechnen
+          # braucht Sicht auf jeden bisherigen v*.*.*-Tag, nicht nur den
+          # ausgecheckten Commit.
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      # package.json's `version` war bisher komplett von den echten Release-
+      # Tags entkoppelt (fest auf "1.0.2", während Tags von Hand vergeben
+      # wurden) — wie in oeffi-api berechnet dieser Schritt die nächste
+      # SemVer-Version aus dem letzten v*.*.*-Tag und schreibt sie LOKAL in
+      # package.json, statt eine freie Versionsstring-Eingabe zu verlangen.
+      # Bewusst noch KEIN commit/push/tag hier (siehe "Commit version bump
+      # and create tag" weiter unten, nach Check/Build/Packaging: ein fehlgeschlagener
+      # Lauf darf nicht trotzdem dauerhaft einen Versions-Commit + Tag ohne
+      # validiertes Artefakt dahinter hinterlassen, sonst berechnet ein
+      # erneuter Versuch außerdem die übernächste statt derselben Version).
+      - name: Determine next version
+        id: tag
+        run: |
+          LAST_TAG=$(git tag -l 'v*.*.*' | sort -V | tail -1)
+          LAST_VERSION="${LAST_TAG#v}"
+          LAST_VERSION="${LAST_VERSION:-0.0.0}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$LAST_VERSION"
+          case "${{ inputs.bump }}" in
+            major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
+            minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
+            patch) PATCH=$((PATCH + 1)) ;;
+          esac
+          NEXT_VERSION="$MAJOR.$MINOR.$PATCH"
+          TAG="v$NEXT_VERSION"
+          npm pkg set version="$NEXT_VERSION"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - run: pnpm check
+
+      - name: Build
+        run: pnpm build
+
+      # Strip devDependencies aus node_modules, jetzt wo der Build fertig ist
+      # — das Release-Artefakt darf nur enthalten, was server.js zur
+      # Laufzeit tatsächlich braucht. adapter-node selbst bringt keine
+      # Laufzeit-Dependencies mit; gebraucht wird
+      # u. a. jsdom (src/hooks.server.ts). scripts/browser-qa.mjs baut
+      # genau dieses Verzeichnis nach und testet es über server.js.
+      - run: pnpm install --prod --frozen-lockfile
+
+      - name: Package release artifact
+        run: |
+          mkdir -p release/oeffi
+          # build/ hat jetzt adapter-node-Struktur (handler.js, client/,
+          # server/) statt der früheren flachen adapter-static-Ausgabe —
+          # weiterhin komplett kopieren, nur der Inhalt ändert sich.
+          cp -r build release/oeffi/build
+          cp -r server release/oeffi/server
+          cp -r node_modules release/oeffi/node_modules
+          cp server.js package.json pnpm-lock.yaml release/oeffi/
+          # -y: Symlinks als Symlinks speichern statt zu dereferenzieren.
+          # pnpms node_modules ist ein Baum aus Symlinks (node_modules/jsdom
+          # -> .pnpm/jsdom@X/node_modules/jsdom, darin wiederum Symlinks auf
+          # jsdoms eigene Abhaengigkeiten wie tough-cookie). Ohne -y loest
+          # zip -r jeden durchlaufenen Verzeichnis-Symlink auf und kopiert
+          # nur dessen direkten Inhalt — Symlinks, die NEBEN dem aufgeloesten
+          # Pfad im .pnpm-Store liegen (z. B. tough-cookie), werden nie
+          # erreicht und fehlen im Archiv ersatzlos.
+          (cd release && zip -ry "../oeffi-${{ steps.tag.outputs.tag }}.zip" oeffi)
+
+      # Erst jetzt, nachdem Check/Build/Packaging alle tatsächlich
+      # erfolgreich waren, wird der Versions-Bump committet und der Tag
+      # gesetzt (siehe Kommentar bei "Determine next version" oben).
+      - name: Commit version bump and create tag
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git commit -am "Release ${{ steps.tag.outputs.tag }}"
+          git push origin HEAD:"${{ github.ref_name }}"
+          git tag "${{ steps.tag.outputs.tag }}"
+          git push origin "${{ steps.tag.outputs.tag }}"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          files: oeffi-*.zip
+          generate_release_notes: true

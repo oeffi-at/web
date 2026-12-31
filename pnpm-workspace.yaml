@@ -1,0 +1,11 @@
+allowBuilds:
+  # Kommt mit Storybook. Läuft ohne Installationsskript (die Binärdatei ist ein eigenes Paket).
+  esbuild: false
+onlyBuiltDependencies:
+  - '@tailwindcss/oxide'
+  - esbuild
+overrides:
+  # Sicherheits-Pins für transitive Abhängigkeiten, deren Eltern exakte Versionen festlegen
+  'js-yaml@>=4.0.0 <4.3.2': ^4.3.2
+  'fflate@>=0.7.0 <0.7.5': ^0.7.5
+  'postcss-selector-parser@<6.1.5': ^6.1.5
