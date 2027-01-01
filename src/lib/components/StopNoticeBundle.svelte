@@ -68,7 +68,7 @@
   <MapPin class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
   <span class="flex-1 min-w-0 flex flex-col gap-0.5">
     <!-- Haltestellennamen sind immer deutsch. -->
-    <span class="text-[15px] font-medium leading-snug" lang="de">{heading}</span>
+    <span class="text-card-title font-medium" lang="de">{heading}</span>
     {#if types.length > 0}
       <span class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground">
         {#each types as type, i (type)}

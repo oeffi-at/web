@@ -158,7 +158,7 @@
         style="left: {x}px; top: {TRACK_Y + 2}px; transform: translate(-50%, -50%); background-color: {affected ? 'var(--destructive)' : lineColor};"
       >
         {#if affected}
-          <span class="text-white font-bold text-[10px] leading-none select-none" aria-hidden="true">!</span>
+          <span class="text-white font-bold text-xs leading-none select-none" aria-hidden="true">!</span>
         {/if}
       </button>
 

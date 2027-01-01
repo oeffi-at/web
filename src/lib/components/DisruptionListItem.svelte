@@ -3,14 +3,14 @@
   SPDX-License-Identifier: AGPL-3.0-only
 -->
 <!--
-  DisruptionListItem.svelte — Nachfolger von NoticeRow.svelte (Redesign V2).
+  DisruptionListItem.svelte — Zeile einer Meldung in Listen (Meldungskarte).
 
-  Zentraler Unterschied: die ganze Zeile IST der Link zu /stoerung/{id} —
+  Die ganze Zeile IST der Link zu /stoerung/{id} —
   kein Accordion, kein separater ID-Badge-Link, der erst nach dem Aufklappen
   erscheint. Ein Klick auf Titel, Beschreibung, freie Fläche oder Pfeil
-  navigiert unmittelbar. Übernimmt Inhalt/Props von NoticeRow (Statuspunkt,
+  navigiert unmittelbar. Inhalt: Statuspunkt,
   Linien-Badges mit "+N"-Überlauf, ÖBB-Fallback, optionale Beschreibung,
-  Meta-Snippet für Zeit/Update). Akute, noch aktive Meldungen erkennt man am
+  Meta-Snippet für Zeit/Update. Akute, noch aktive Meldungen erkennt man am
   roten Statuspunkt und am Warn-Icon; der frühere rote Rand links ist
   entfallen (Design „Ruhig“: die Linienfarbe trägt die Karte, nicht ein
   Alarmrahmen um jede Zeile).
@@ -166,7 +166,7 @@
     {@render badges()}
     <span class="ml-auto shrink-0 text-xs text-muted-foreground">{@render meta()}</span>
   </div>
-  <span class="text-[15px] font-semibold leading-snug" lang={view.lang === 'de' ? 'de' : 'en'}>{title}</span>
+  <span class="text-card-title font-semibold" lang={view.lang === 'de' ? 'de' : 'en'}>{title}</span>
   {#if badgeProvenance}
     <span><TranslationBadge provenance={badgeProvenance} /></span>
   {/if}
@@ -198,7 +198,7 @@
     <!-- Eigene Zeile nur, wenn Badges davor stehen; sonst bliebe über dem
          Titel eine Zeile, in der nur Punkt und Icon stehen. -->
     <div class="min-w-0 flex flex-col gap-1 {hasBadges ? 'order-3 basis-full sm:order-none sm:basis-0 sm:flex-1' : 'flex-1'}">
-      <span class="text-[15px] font-medium leading-snug" lang={view.lang === 'de' ? 'de' : 'en'}>{title}</span>
+      <span class="text-card-title font-medium" lang={view.lang === 'de' ? 'de' : 'en'}>{title}</span>
       {#if badgeProvenance || hasElevatorNotice}
         <span class="flex flex-wrap items-center gap-1.5">
           <!-- Aufzug: Wartung oder Störung auf einen Blick (oeffi-api ADR-0046). -->

@@ -65,7 +65,7 @@
     style:background-color={affected ? 'var(--destructive)' : lineColor}
     aria-hidden="true"
   >
-    {#if affected}<span class="text-white font-bold text-[10px] leading-none">!</span>{/if}
+    {#if affected}<span class="text-white font-bold text-xs leading-none">!</span>{/if}
   </span>
   <button
     type="button"

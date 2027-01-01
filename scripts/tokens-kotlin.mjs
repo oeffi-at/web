@@ -4,7 +4,7 @@
 /** Schreibt die Design-Tokens als Kotlin-Datei für Jetpack Compose mit Material 3. Aufruf über scripts/build-tokens.mjs. */
 
 /** Vorläufig, bis der Paketname der App feststeht. */
-const PACKAGE = 'at.oeffi.design'
+const PACKAGE = 'at.oeffi.app.design'
 
 /** Farben ohne Rolle in Material 3. */
 const EXTRA_COLORS = ['brand', 'link', 'success', 'success-foreground', 'notice-construction', 'notice-elevator', 'notice-stop-change', 'notice-planned']

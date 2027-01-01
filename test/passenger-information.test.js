@@ -162,7 +162,7 @@ test('notice icon uses the single metadata map, has screenreader text, and keeps
   for (const [type, component] of Object.entries({ acute: 'TriangleAlert', construction: 'HardHat', elevator: 'ArrowUpDown', stop_change: 'MapPinX', planned: 'CalendarClock' })) {
     assert.match(meta, new RegExp(`${type}: \\{[^}]*Icon: ${component}`))
   }
-  for (const name of ['DisruptionListItem', 'NoticeRow', 'monitor/StationNoticeCard', 'incident/IncidentHeader', 'NoticeCategoryRow', 'FilterPanel']) {
+  for (const name of ['DisruptionListItem', 'monitor/StationNoticeCard', 'incident/IncidentHeader', 'NoticeCategoryRow', 'FilterPanel']) {
     assert.match(read(`src/lib/components/${name}.svelte`), /<NoticeTypeIcon/)
   }
   assert.doesNotMatch(read('src/lib/components/StatusChip.svelte'), /NoticeTypeIcon/)

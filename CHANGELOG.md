@@ -4,6 +4,14 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 
 ## Unveröffentlicht
 
+### Lesbarkeit (Schriftgrößen)
+
+- Die kleinste Schrift auf den Seiten ist jetzt 12 statt 10 oder 11 Pixel: Hinweis auf Aufzugsausfälle, Übersetzungshinweis, Navigation auf sehr schmalen Handys, Achsen der Statistik, Markierung betroffener Haltestellen im Linienverlauf und Kopf- und Fußzeile der Einbettung im Stil öffi.at.
+
+### Intern (Aufräumen im Design-System)
+
+- 24 ungenutzte Bausteine von shadcn-svelte, `NoticeRow` und `DisruptionBodyDetail` entfernt, dazu die Pakete `layerchart` und `vaul-svelte`. Schriftgrößen haben nur noch benannte Stufen, neu ist `text-card-title` (15 px). Der Paketname in `OeffiTokens.kt` ist `at.oeffi.app.design`.
+
 ### Abgewählte Linien im Filter
 
 - Abgewählte Linien im Filter und im Archiv sind grau mit feinem Rand statt halb durchsichtig. Die Schrift erreicht jetzt mindestens 4,5:1 Kontrast (vorher 1,8:1), der Rand mindestens 3:1.

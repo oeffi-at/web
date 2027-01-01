@@ -19,6 +19,10 @@ Farben, Grundradius, Schrift und Linienfarben haben eine Quelle: `design/tokens/
 
 `pnpm test` schlägt an, wenn die erzeugten Dateien nicht zur Quelle passen oder eine Farbe nur in einem der beiden Themes steht. Eine neue Farbe braucht zusätzlich einen Eintrag im `@theme`-Block von `layout.css`, damit Tailwind Klassen wie `bg-…` dafür kennt.
 
+## Schriftgrößen auf der Website
+
+Nur benannte Stufen verwenden: `text-xs` (12 px, kleinste Größe), `text-sm`, `text-card-title` (15 px, Titel in Meldungslisten), `text-base` und größer, dazu `page-title`, `section-label` und `eyebrow`. Feste Größen in Pixel lehnt `pnpm test` ab.
+
 ## Android-App
 
 Die App kopiert `design/android/OeffiTokens.kt` und baut daraus ihr Theme:
@@ -36,7 +40,7 @@ MaterialTheme(
 - Farben ohne Rolle in Material 3 stehen in `OeffiColors` (Marke, Link, Erfolg, Meldungsarten), Linienfarben in `OeffiLineColors`.
 - `error` und `errorContainer` sind akuten Störungen vorbehalten, wie `destructive` auf der Website.
 - Großbuchstaben bei `sectionLabel` und `eyebrow` setzt die App selbst, `TextStyle` kennt das nicht.
-- Der Paketname `at.oeffi.design` ist vorläufig (`PACKAGE` in `scripts/tokens-kotlin.mjs`).
+- Paketname: `at.oeffi.app.design` (`PACKAGE` in `scripts/tokens-kotlin.mjs`).
 
 Bausteine heißen in App und Storybook gleich: Linien-Badge, Meldungskarte, Sammelzeile, Statusanzeige, Filter-Pillen, Button.
 
@@ -46,7 +50,6 @@ Bausteine heißen in App und Storybook gleich: Linien-Badge, Meldungskarte, Samm
 
 - Abfahrtsmonitore zum Einbetten bilden echte Anzeigen nach und haben eigene Farben ([EMBED_STYLES.md](EMBED_STYLES.md)).
 - Share-Bilder haben für Grund, Text und Balken eigene Werte (`src/lib/server/og/card.ts`), ebenso die Karte.
-- Vorgaben von shadcn-svelte für Diagramme und Seitenleiste stehen in `layout.css`.
 
 ## Format
 

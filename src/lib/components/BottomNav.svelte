@@ -44,7 +44,7 @@
                {active ? 'text-destructive font-semibold bg-destructive/10' : 'text-muted-foreground'}"
       >
         <Icon class="size-[22px]" aria-hidden="true" />
-        <span class="max-w-full truncate text-[11px] min-[360px]:text-xs font-medium">{label()}</span>
+        <span class="max-w-full truncate text-xs font-medium">{label()}</span>
       </a>
     {/each}
   </ScrollFade>
