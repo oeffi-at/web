@@ -9,8 +9,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F7F9FA",
-  "theme_color": "#FDFEFE",
+  "background_color": "#F6F2EC",
+  "theme_color": "#F6F2EC",
   "categories": ["travel", "navigation", "news"],
   "icons": [
     { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

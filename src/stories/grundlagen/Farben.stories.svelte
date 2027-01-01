@@ -13,7 +13,7 @@
     component: Swatches,
     parameters: {
       controls: { disable: true },
-      docs: { description: { component: 'Alle Farben aus `design/tokens/`, links hell, rechts dunkel. Im Code nie den Hexwert verwenden, sondern die Klasse (`bg-card`, `text-muted-foreground`) oder die Variable (`var(--link)`). Rot (`destructive`) ist für akute Störungen reserviert, Blau (`link`) für Links.' } },
+      docs: { description: { component: 'Alle Farben aus `design/tokens/`, links hell, rechts dunkel. Im Code nie den Hexwert verwenden, sondern die Klasse (`bg-card`, `text-muted-foreground`) oder die Variable (`var(--link)`). Rot (`destructive`) ist für akute Störungen reserviert, Knöpfe und Links sind fast schwarz (`primary`, `link`). Links im Text sind unterstrichen.' } },
     },
   })
 </script>

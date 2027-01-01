@@ -4,14 +4,14 @@
 /**
  * Farbe der Browserleiste (`<meta name="theme-color">`) und der am
  * Homescreen abgelegten Seite. Entspricht der Kopfzeile (+layout.svelte:
- * `bg-surface-2/80` über `--background`, layout.css), damit Statusleiste und
+ * `bg-background/80`, tokens.css), damit Statusleiste und
  * Kopfzeile ineinander übergehen — nicht der Markenfarbe, die als volle
  * Fläche über der weißen Kopfzeile wie ein fremder Balken wirkte.
  *
  * Ohne `#lib`-Laufzeitimporte, damit `node --test` die Datei direkt lädt.
  */
 
-export const THEME_COLOR = { light: '#FDFEFE', dark: '#171B20' } as const
+export const THEME_COLOR = { light: '#F6F2EC', dark: '#171412' } as const
 
 /**
  * MetaTags.svelte liefert beide Farben mit `media="(prefers-color-scheme: …)"`

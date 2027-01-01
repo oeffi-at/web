@@ -23,9 +23,9 @@
   let { line, size = "md", active = true, color, onclick, href, marker = false, ...rest }: Props = $props();
 
   const sizeClasses = {
-    sm: "h-[22px] min-w-[26px] text-xs    rounded-[3px]",
-    md: "h-7      min-w-8      text-xs    rounded-[4px]",
-    lg: "h-9      min-w-9      text-sm    rounded-[5px]",
+    sm: "h-[22px] min-w-[26px] text-xs    rounded-[6px]",
+    md: "h-7      min-w-8      text-xs    rounded-xs",
+    lg: "h-9      min-w-9      text-sm    rounded-sm",
     // Nur der Linienseiten-Kopfbereich (PR5.1-Nachtrag, Concept-Grafik) —
     // deutlich größerer quadratischer Badge als der bisherige Header-Einsatz.
     xl: "h-14     min-w-14     text-lg    rounded-lg",

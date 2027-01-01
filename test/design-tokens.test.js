@@ -55,7 +55,7 @@ test('erzeugte Dateien entsprechen design/tokens (sonst: pnpm tokens)', async ()
 })
 
 test('tokens.css: hell und dunkel haben dieselben Farben', () => {
-  const colors = (/** @type {string} */ selector) => customPropertyNames(blockIn(tokensCss, selector)).filter((p) => p !== '--radius' && p !== '--font-family')
+  const colors = (/** @type {string} */ selector) => customPropertyNames(blockIn(tokensCss, selector)).filter((p) => p !== '--font-family')
   assert.deepEqual(colors(':root'), colors('.dark'))
 })
 
@@ -71,7 +71,7 @@ function contrast(one, two) {
 test('--control-border hebt sich mit mindestens 3:1 von den Flächen ab (WCAG 1.4.11)', () => {
   for (const [theme, block] of [['hell', blockIn(tokensCss, ':root')], ['dunkel', blockIn(tokensCss, '.dark')]]) {
     const value = (/** @type {string} */ name) => toRgb(block.match(new RegExp(`--${name}: ([^;]+);`))?.[1] ?? '')
-    for (const surface of ['muted', 'card', 'popover']) {
+    for (const surface of ['background', 'muted', 'card', 'popover']) {
       const ratio = contrast(value('control-border'), value(surface))
       assert.ok(ratio >= 3, `${theme}, ${surface}: ${ratio.toFixed(2)}:1`)
     }
@@ -86,7 +86,7 @@ test('oklch wird wie im Browser nach RGB umgerechnet', () => {
 
 test('App: Schrift auf jeder Material-3-Fläche erreicht 4,5:1 (WCAG AA)', async () => {
   for (const theme of /** @type {const} */ (['light', 'dark'])) {
-    const colors = materialColors(await load(['base.json', 'app/scale.json', 'material.json', `app/color.${theme}.json`]), theme)
+    const colors = materialColors(await load(['base.json', 'app/scale.json', 'material.json', `color.${theme}.json`]), theme)
     const pairs = Object.keys(colors).filter((name) => name.startsWith('on-')).map((name) => [name, name.slice(3)])
     const surfaces = Object.keys(colors).filter((name) => name.startsWith('surface-container'))
     pairs.push(['inverse-on-surface', 'inverse-surface'], ['inverse-primary', 'inverse-surface'], ['error', 'error-container'])
@@ -99,8 +99,8 @@ test('App: Schrift auf jeder Material-3-Fläche erreicht 4,5:1 (WCAG AA)', async
   }
 })
 
-test('App: Farben passen zu jeder Fläche, auf der sie vorkommen', () => {
-  const colors = (/** @type {string} */ theme) => /** @type {Record<string, { $value: string }>} */ (JSON.parse(read(`design/tokens/app/color.${theme}.json`)).color)
+test('Farben passen zu jeder Fläche, auf der sie vorkommen', () => {
+  const colors = (/** @type {string} */ theme) => /** @type {Record<string, { $value: string }>} */ (JSON.parse(read(`design/tokens/color.${theme}.json`)).color)
   assert.deepEqual(Object.keys(colors('light')), Object.keys(colors('dark')))
   for (const theme of ['light', 'dark']) {
     const value = (/** @type {string} */ name) => toRgb(colors(theme)[name].$value)
@@ -121,9 +121,15 @@ test('App: Farben passen zu jeder Fläche, auf der sie vorkommen', () => {
 test('scale.json entspricht den Werten in layout.css', () => {
   const scale = JSON.parse(read('design/tokens/scale.json'))
   for (const [name, { $value }] of Object.entries(scale.radius).filter(([name]) => !name.startsWith('$'))) {
-    assert.ok(css.includes(`--radius-${name}: ${$value === 1 ? 'var(--radius)' : `calc(var(--radius) * ${$value})`};`), `radius ${name}`)
+    assert.ok(css.includes(`--radius-${name}: ${$value};`), `radius ${name}`)
   }
-  for (const name of ['page-title', 'section-label', 'eyebrow']) {
+  const pageTitle = css.slice(css.indexOf('@media (min-width: 640px)'))
+  const { fontSize: titleSize, fontWeight: titleWeight, letterSpacing: titleSpacing } = scale.text['page-title'].$value
+  assert.ok(pageTitle.includes(`font-size: ${titleSize};`), 'page-title ab 640 px')
+  // Am Handy steht der Seitentitel in der Größe von heading-lg.
+  const small = blockIn(css, '@utility page-title')
+  for (const line of [`font-size: ${scale.text['heading-lg'].$value.fontSize};`, `font-weight: ${titleWeight};`, `letter-spacing: ${titleSpacing};`]) assert.ok(small.includes(line), `page-title: ${line}`)
+  for (const name of ['section-label', 'eyebrow']) {
     const block = blockIn(css, `@utility ${name}`)
     const { fontSize, fontWeight, letterSpacing } = scale.text[name].$value
     for (const line of [`font-size: ${fontSize};`, `font-weight: ${fontWeight};`, `letter-spacing: ${letterSpacing};`]) assert.ok(block.includes(line), `${name}: ${line}`)
@@ -159,8 +165,8 @@ test('jedes --notice-*-Token aus :root existiert auch in .dark', () => {
   }
 })
 
-test('--spot-warm/--spot-cool existieren in beiden Themes', () => {
-  for (const token of ['--spot-warm', '--spot-cool']) {
+test('Schatten gibt es in beiden Themes', () => {
+  for (const token of ['--elevation-raised', '--elevation-floating']) {
     assert.ok(rootProps.has(token), `${token} fehlt in :root`)
     assert.ok(darkProps.has(token), `${token} fehlt in .dark`)
   }
@@ -183,15 +189,4 @@ test('neue Flächen-/Typo-Utilities sind definiert', () => {
 
 test('Reduced-Motion-Block bleibt erhalten', () => {
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
-})
-
-test('body::before Hintergrund-Lichtinseln sind fixed, pointer-events:none und negativ gestapelt', () => {
-  const start = css.indexOf('body::before {')
-  assert.ok(start !== -1, 'body::before nicht gefunden')
-  const braceStart = css.indexOf('{', start)
-  const braceEnd = css.indexOf('}', braceStart)
-  const block = css.slice(braceStart, braceEnd)
-  assert.match(block, /position:\s*fixed/, 'muss fixed sein, sonst verschiebt es Layout')
-  assert.match(block, /z-index:\s*-1/, 'muss hinter dem Content liegen')
-  assert.match(block, /pointer-events:\s*none/, 'darf keine Klicks abfangen')
 })

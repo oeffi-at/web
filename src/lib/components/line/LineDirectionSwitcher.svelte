@@ -34,7 +34,7 @@
         onclick={() => onselect(direction.code)}
         class="min-h-11 rounded-md px-3 text-sm font-medium transition-colors
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-               {active ? 'bg-background text-foreground shadow-sm font-semibold' : 'text-muted-foreground hover:text-foreground'}"
+               {active ? 'bg-segment-active text-foreground shadow-sm font-semibold' : 'text-muted-foreground hover:text-foreground'}"
       >
         {directionDisplayLabel(direction, i, {
           towards: (to) => t('line.directionTowards', { to }),

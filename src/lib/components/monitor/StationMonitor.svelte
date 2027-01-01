@@ -515,7 +515,7 @@
       onclick={() => selectSection(key)}
       class="flex-1 min-h-10 inline-flex items-center justify-center gap-1.5 rounded-lg text-sm cursor-pointer font-[inherit] border-none
              transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-             {active ? 'bg-card text-foreground font-semibold shadow-sm' : 'bg-transparent text-muted-foreground'}"
+             {active ? 'bg-segment-active text-foreground font-semibold shadow-sm' : 'bg-transparent text-muted-foreground'}"
     >
       {#if key === 'departures'}<Clock class="size-3.5" aria-hidden="true" />{/if}
       {#if key === 'disruptions' && sections.acute.length > 0}<span class="size-2 rounded-full bg-destructive" aria-hidden="true"></span>{/if}

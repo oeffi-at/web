@@ -158,11 +158,8 @@
        page-shell, damit die Trennlinie zum Seiteninhalt kantenübergreifend
        sichtbar bleibt und der Header nicht optisch mit dem Content
        verschmilzt (Redesign V2, Abschnitt "Navigation und Seitenrahmen").
-       zusätzlich `bg-surface-2/80 backdrop-blur-sm`
-       statt eines rein transparenten Wrappers — gegen den neuen
-       Hintergrund mit den Lichtinseln (layout.css, `body::before`) braucht
-       der Header selbst eine erkennbare Fläche, sonst scheinen die
-       Radialverläufe ungebrochen durch die Kopfzeile hindurch. Bewusst NICHT
+       zusätzlich `bg-background/80 backdrop-blur-sm`
+       statt eines rein transparenten Wrappers. Bewusst NICHT
        sticky/fixed: die Startseite hat bereits eine eigene `fixed top-0
        z-30`-Kompaktleiste, die genau dann erscheint, wenn der Header aus
        dem Sichtfenster gescrollt ist (`filterStuck`/`stickySentinel`,
@@ -172,7 +169,7 @@
        das `z-50` des Such-Dropdowns gilt sonst nur innerhalb des Headers und
        positionierte Seiteninhalte (z. B. die sticky Sidebar der Störungsseite)
        würden darüber gemalt. Bewusst unter den `z-50`-Dialogen/Sheets. -->
-  <div class="relative z-40 border-b border-border bg-surface-2/80 backdrop-blur-sm">
+  <div class="relative z-40 border-b border-border bg-background/80 backdrop-blur-sm">
     <header class="page-shell flex items-center justify-between pt-3 pb-2">
       <a
         href={cityHref('/')}
@@ -187,10 +184,8 @@
            schwebenden BottomNav-Pill, die auf breiten Screens wie
            deplatziertes Mobile-UI wirkte und auf langen Seiten (z. B.
            Abfahrtsmonitor) sichtbar Inhalte überlappte. Mobile behält die Bottom-Navigation unverändert.
-           Aktiver Zustand: gefüllte Brand-Pille mit
-           weißer Schrift statt der vorherigen 50%-Wash-Variante — entspricht
-           der visuellen Referenz (Mockups zeigen den aktiven Reiter als
-           durchgängig roten, gefüllten Button, nicht als getöntes Feld). -->
+           Aktiver Zustand: ruhige Fläche mit dunkler Schrift, Rot bleibt
+           den Störungen vorbehalten. -->
       <nav aria-label={t('nav.label')} class="hidden sm:flex items-center gap-1">
         {#each NAV_ITEMS as item (item.href)}
           {@const active = currentPath() === item.href || (item.href === '/abfahrtsmonitor' && currentPath().startsWith('/haltestelle/'))}
@@ -201,7 +196,7 @@
             aria-current={active ? 'page' : undefined}
             class="relative flex items-center gap-1.5 px-2 lg:px-3 py-2 text-sm font-medium no-underline
                    transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-lg
-                   {active ? 'text-white font-semibold bg-brand' : 'text-muted-foreground hover:text-foreground hover:bg-muted'}"
+                   {active ? 'text-foreground font-semibold bg-muted' : 'text-muted-foreground hover:text-foreground hover:bg-muted'}"
           >
             <Icon class="size-4" aria-hidden="true" />
             <!-- Sechs Ziele passen zwischen 640 und 1023 px nur als Icons (Beschriftung bleibt für Screenreader). -->
@@ -352,17 +347,17 @@
       {t('footer.disclaimer')} {t('footer.independent')}<br><a href="https://data.wien.gv.at" target="_blank" rel="nofollow noopener" class="text-link underline underline-offset-2 hover:no-underline">{t('embed.attribution')}</a>
       · <a href="https://www.unsereoebb.at" target="_blank" rel="nofollow noopener" class="text-link underline underline-offset-2 hover:no-underline">{t('embed.attributionOebb')}</a><br>
         <nav aria-label={t('support.secondaryNav')} class="flex flex-wrap justify-center gap-x-5 gap-y-1 my-3">
-          <a href="/datenschutz" class="min-h-11 inline-flex items-center text-link hover:underline">{t('footer.privacy')}</a>
-          <a href="/impressum" class="min-h-11 inline-flex items-center text-link hover:underline">{t('footer.imprint')}</a>
-          <a href="/lizenzen" class="min-h-11 inline-flex items-center text-link hover:underline">{t('footer.licenses')}</a>
-          <a href={STATUS_PAGE_URL} class="min-h-11 inline-flex items-center text-link hover:underline">{t('footer.status')}</a>
-          <a href="/hilfe" class="min-h-11 inline-flex items-center text-link hover:underline">{t('support.title')}</a>
-          <a href="/neuerungen" class="min-h-11 inline-flex items-center text-link hover:underline">{t('support.newsTitle')}</a>
-          <a href="/feeds" class="min-h-11 inline-flex items-center text-link hover:underline">{t('support.feedsTitle')}</a>
-          <a href="/widgets" class="min-h-11 inline-flex items-center text-link hover:underline">{t('footer.widgets')}</a>
-          <a href="/einstellungen" class="min-h-11 inline-flex items-center text-link hover:underline">{t('footer.settings')}</a>
-          <a href={cityHref('/betreiber')} class="min-h-11 inline-flex items-center text-link hover:underline">{t('footer.operators')}</a>
-          <a href="/hilfe/andere-staedte" class="min-h-11 inline-flex items-center text-link hover:underline">{t('footer.otherCities')}</a>
+          <a href="/datenschutz" class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('footer.privacy')}</a>
+          <a href="/impressum" class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('footer.imprint')}</a>
+          <a href="/lizenzen" class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('footer.licenses')}</a>
+          <a href={STATUS_PAGE_URL} class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('footer.status')}</a>
+          <a href="/hilfe" class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('support.title')}</a>
+          <a href="/neuerungen" class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('support.newsTitle')}</a>
+          <a href="/feeds" class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('support.feedsTitle')}</a>
+          <a href="/widgets" class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('footer.widgets')}</a>
+          <a href="/einstellungen" class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('footer.settings')}</a>
+          <a href={cityHref('/betreiber')} class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('footer.operators')}</a>
+          <a href="/hilfe/andere-staedte" class="min-h-11 inline-flex items-center text-link no-underline hover:underline">{t('footer.otherCities')}</a>
         </nav>
         {t('footer.madeWith')} <a href="https://kirnbauer.dev" target="_blank" rel="noopener" class="text-link underline underline-offset-2 hover:no-underline">kirnbauer.dev</a>
         <p class="mt-2">© 2026 Klaus Kirnbauer · <a href="https://github.com/oeffi-at/web" target="_blank" rel="noopener" class="text-link underline underline-offset-2 hover:no-underline">{t('footer.sourceLicense')}</a></p>

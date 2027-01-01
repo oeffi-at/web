@@ -1,13 +1,13 @@
 # Design-Tokens
 
-Farben, Grundradius, Schrift und Linienfarben haben eine Quelle: `design/tokens/`. Daraus entstehen die Dateien der Website und das Theme der Android-App.
+Farben, Schatten, Schrift und Linienfarben haben eine Quelle: `design/tokens/`. Daraus entstehen die Dateien der Website und das Theme der Android-App.
 
 | Datei | Inhalt |
 | --- | --- |
-| `design/tokens/base.json` | Schrift, Grundradius, Linienfarben |
-| `design/tokens/color.light.json`, `color.dark.json` | Farben für hell und dunkel, dieselben Namen in beiden |
+| `design/tokens/base.json` | Schrift, Linienfarben |
+| `design/tokens/color.light.json`, `color.dark.json` | Farben und Schatten für hell und dunkel, dieselben Namen in beiden. Gelten für Website und App |
 | `design/tokens/scale.json` | Textstile, Abstände und Radius-Stufen der Website |
-| `design/tokens/app/` | Farben, Textstile, Abstände und Radien der App, dieselben Namen wie bei der Website, wo es sie dort gibt |
+| `design/tokens/app/` | Textstile, Abstände und Radien der App |
 | `design/tokens/material.json` | welche Farbe, Schrift und Form welche Rolle in Material 3 bekommt |
 | `src/routes/tokens.css` | erzeugt: CSS-Variablen, eingebunden in `layout.css` |
 | `src/lib/tokens.ts` | erzeugt: Linienfarben und dunkle Farben für Code ohne CSS (Badges, Karte, Share-Bilder) |
@@ -20,9 +20,16 @@ Farben, Grundradius, Schrift und Linienfarben haben eine Quelle: `design/tokens/
 
 `pnpm test` schlägt an, wenn die erzeugten Dateien nicht zur Quelle passen oder eine Farbe nur in einem der beiden Themes steht. Eine neue Farbe braucht zusätzlich einen Eintrag im `@theme`-Block von `layout.css`, damit Tailwind Klassen wie `bg-…` dafür kennt.
 
+## Gestaltungsregeln
+
+- Knöpfe, Links und Ausgewähltes sind fast schwarz (`primary`, `muted`). Farbe tragen nur Linien und Meldungen, Rot nur akute Störungen.
+- `text-link` unterstreicht von selbst, weil Links dieselbe Farbe wie Text haben. In reinen Linklisten wie der Fußzeile `no-underline` setzen.
+- Karten haben einen weichen Schatten (`panel`, `shadow-raised`) statt eines Rahmens. Was über der Seite schwebt, bekommt `shadow-floating`.
+- Weiße Zeichen stehen auf den `tile-…`-Farben, nicht auf `destructive`: das ist im dunklen Theme eine helle Textfarbe.
+
 ## Schriftgrößen auf der Website
 
-Nur benannte Stufen verwenden: `text-xs` (12 px, kleinste Größe), `text-sm`, `text-card-title` (15 px, Titel in Meldungslisten), `text-base` und größer, dazu `page-title`, `section-label` und `eyebrow`. Feste Größen in Pixel lehnt `pnpm test` ab.
+Nur benannte Stufen verwenden: `text-xs` (12 px, kleinste Größe), `text-sm`, `text-card-title` (16 px, halbfett, Titel in Meldungslisten), `text-base` und größer, dazu `page-title`, `section-label` und `eyebrow`. Feste Größen in Pixel lehnt `pnpm test` ab.
 
 ## Android-App
 
@@ -45,7 +52,7 @@ MaterialTheme(
 
 Bausteine heißen in App und Storybook gleich: Linien-Badge, Meldungskarte, Sammelzeile, Statusanzeige, Filter-Pillen, Button.
 
-Die App ist wärmer gestaltet als die heutige Website und hat deshalb eigene Werte in `design/tokens/app/`. Schatten und Weichzeichnung stehen nicht in der Datei, die baut die App selbst.
+Website und App haben dieselben Farben und Radien. Textstile und Abstände der App stehen in `design/tokens/app/`. Schatten und Weichzeichnung stehen nicht in der Kotlin-Datei, die baut die App selbst.
 
 `design/tokens/scale.json` beschreibt, was die Website mit Tailwind-Klassen macht, und ändert dort nichts. `pnpm test` vergleicht Radien und Überschriften-Stile mit `layout.css` und prüft, dass Schrift auf jeder Material-3-Fläche 4,5:1 erreicht.
 

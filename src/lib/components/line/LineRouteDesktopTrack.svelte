@@ -112,7 +112,7 @@
 
     {#each disruptedSegments as seg (seg.x1)}
       <div
-        class="absolute h-1 rounded-full bg-destructive"
+        class="absolute h-1 rounded-full bg-tile-acute"
         style="top: {TRACK_Y}px; left: {seg.x1}px; width: {seg.x2 - seg.x1}px;"
       ></div>
     {/each}
@@ -155,7 +155,7 @@
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
                {affected ? 'size-5' : isTerminus ? 'size-3.5' : 'size-2.5'}
                {selected ? 'ring-2 ring-ring ring-offset-1 ring-offset-background' : ''}"
-        style="left: {x}px; top: {TRACK_Y + 2}px; transform: translate(-50%, -50%); background-color: {affected ? 'var(--destructive)' : lineColor};"
+        style="left: {x}px; top: {TRACK_Y + 2}px; transform: translate(-50%, -50%); background-color: {affected ? 'var(--tile-acute)' : lineColor};"
       >
         {#if affected}
           <span class="text-white font-bold text-xs leading-none select-none" aria-hidden="true">!</span>

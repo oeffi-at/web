@@ -22,9 +22,9 @@ import { kotlinFile } from './tokens-kotlin.mjs'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const source = (/** @type {string} */ name) => path.join(root, 'design/tokens', name)
 
-/** color.background → --background, line.night-text → --line-night-text, shape.radius → --radius
+/** color.background → --background, shadow.raised → --elevation-raised
  * @param {string[]} tokenPath */
-const cssName = ([group, ...rest]) => `--${(group === 'color' || group === 'shape' ? rest : [group, ...rest]).join('-')}`
+const cssName = ([group, ...rest]) => `--${(group === 'color' ? rest : [group === 'shadow' ? 'elevation' : group, ...rest]).join('-')}`
 
 /** @param {unknown} value */
 function cssValue(value) {
@@ -64,15 +64,15 @@ const LICENSE = ['SPDX-FileCopyrightText: 2026 Klaus Kirnbauer', 'SPDX-License-I
 export async function buildTokens() {
   const light = await load(['base.json', 'color.light.json'])
   const dark = await load(['color.dark.json'])
-  // Die App hat eigene Farben und Maße (design/tokens/app), die Website folgt später.
+  // Farben gelten für beide, Textstile und Abstände der App stehen in design/tokens/app.
   const app = ['base.json', 'app/scale.json', 'material.json']
   const group = (/** @type {Token[]} */ tokens, /** @type {string} */ name) => tokens.filter((t) => t.path[0] === name)
   return {
     'src/routes/tokens.css': `/*\n * ${LICENSE.join('\n * ')}\n *\n * ${HEADER}\n */\n\n${cssBlock(':root', light.filter((t) => t.path[0] !== 'line'))}\n${cssBlock('.dark', dark)}`,
     'src/lib/tokens.ts': `// ${LICENSE.join('\n// ')}\n\n// ${HEADER}\n\n${tsObject('LINE', group(light, 'line'))}\n${tsObject('DARK', group(dark, 'color'))}`,
     'design/android/OeffiTokens.kt': kotlinFile({
-      light: await load([...app, 'app/color.light.json']),
-      dark: await load([...app, 'app/color.dark.json']),
+      light: await load([...app, 'color.light.json']),
+      dark: await load([...app, 'color.dark.json']),
       header: `// ${LICENSE.join('\n// ')}\n\n// ${HEADER}\n`,
     }),
   }
