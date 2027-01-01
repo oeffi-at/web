@@ -33,7 +33,7 @@
          rounded-full bg-floating backdrop-blur-md shadow-floating overflow-hidden"
 >
   <ScrollFade class="flex items-stretch gap-1 p-1" fadeFrom="var(--card)">
-    {#each navItems as { href, active, label, Icon } (href)}
+    {#each navItems as { href, active, label, Icon, openShape } (href)}
       <a
         {href}
         aria-current={active ? 'page' : undefined}
@@ -42,7 +42,7 @@
                focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring
                {active ? 'text-foreground font-semibold bg-muted' : 'text-muted-foreground'}"
       >
-        <Icon class="size-[22px]" aria-hidden="true" />
+        <Icon class="size-[22px] {active && !openShape ? 'icon-tint' : ''}" aria-hidden="true" />
         <span class="max-w-full truncate text-xs font-medium">{label()}</span>
       </a>
     {/each}

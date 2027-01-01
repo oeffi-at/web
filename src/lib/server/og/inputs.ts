@@ -39,7 +39,7 @@ export const NOTICE_TYPE_STYLE: Record<NoticeType, { accent: string; iconPaths: 
   },
   elevator: {
     accent: DARK['notice-elevator'],
-    iconPaths: ['m21 16-4 4-4-4', 'M17 20V4', 'm3 8 4-4 4 4', 'M7 4v16'],
+    iconPaths: ['m18 10 2-2 2 2', 'm18 14 2 2 2-2', 'M2 19h14', 'M4 19V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12', 'M9 5v14'],
   },
   stop_change: {
     accent: DARK['notice-stop-change'],

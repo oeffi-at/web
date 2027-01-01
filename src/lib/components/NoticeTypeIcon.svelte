@@ -26,6 +26,6 @@
   const color = $derived(stopNotice ? 'var(--muted-foreground)' : `var(${meta.accentVar ?? '--destructive'})`)
 </script>
 <span class="relative inline-flex shrink-0 items-center gap-1.5 text-xs" style:color={color}>
-  <Icon class="size-4 shrink-0" aria-hidden="true" />
+  <Icon class="size-4 shrink-0 icon-tint" aria-hidden="true" />
   {#if showLabel}<span class={mutedLabel ? 'text-muted-foreground' : undefined}>{label}</span>{:else if !decorative}<span class="sr-only">{label}</span>{/if}
 </span>

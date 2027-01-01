@@ -31,6 +31,15 @@ Farben, Schatten, Schrift und Linienfarben haben eine Quelle: `design/tokens/`. 
 - Akute Störungen liegen auf `acute-surface` mit `acute-border`, nicht auf einem durchscheinenden `destructive`: auf Creme wirkt das bräunlich.
 - Weiße Zeichen stehen auf den `tile-…`-Farben, nicht auf `destructive`: das ist im dunklen Theme eine helle Textfarbe.
 
+## Symbole
+
+Website und App verwenden [Lucide](https://lucide.dev) (ISC). Die Zuordnung steht in `src/lib/navItems.ts`, `src/lib/lineModes.ts` und `src/lib/noticeGroups.ts`.
+
+- Normal stehen Symbole nur als Linie.
+- Aktive Menüpunkte und Meldungsarten bekommen mit `icon-tint` eine Füllung in der Farbe des Symbols mit 10 % Deckkraft. Mehr verdeckt bei kleinen Symbolen die Details.
+- Offene Formen (Linien, Statistik) bleiben ohne Füllung, in `NAV_ITEMS` mit `openShape` markiert.
+- Ganz gefüllt ist nur der Stern bei gemerkten Linien und Haltestellen.
+
 ## Wien-Motiv
 
 Himmel, Skyline und Bim im Kopf der Startseite sind `src/lib/components/WienMotiv.svelte`, dieselbe Zeichnung wie in der App. Es fährt ein Flexity. Die Farben des Motivs stehen in der Komponente und werden sonst nirgends verwendet. Das Motiv gibt es nur auf der Startseite und nur für Wien.
