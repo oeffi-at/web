@@ -6,7 +6,7 @@ import test from 'node:test'
 import { readFileSync } from 'node:fs'
 
 import { linePath, linePaths, metersBetween, traceLines } from '../src/lib/linePath.ts'
-import { buildRouteMapGeoJson } from '../src/lib/routeMapData.ts'
+import { buildRouteMapGeoJson, DETAIL_ZOOM } from '../src/lib/routeMapData.ts'
 import { MAX_LINES, pickLines, readNetwork } from '../src/lib/server/lineParts.ts'
 import { fetchLineTracks } from '../src/lib/api/line-parts.ts'
 
@@ -87,7 +87,7 @@ test('Karte: jeder Punkt der U1 liegt auf der Linie, auch Praterstern und Hauptb
   assert.deepEqual(traced.bounds, straight.bounds, 'der Ausschnitt springt nicht')
 })
 
-test('Karte: liegt eine Haltestelle auf zwei Linien weit auseinander, hat jede Linie ihren Punkt', () => {
+test('Karte: liegt eine Haltestelle auf zwei Linien weit auseinander, hat nah herangezoomt jede Linie ihren Punkt', () => {
   const hbf = fixture.stops.U1.find((/** @type {{name: string}} */ s) => s.name === 'Hauptbahnhof')
   const g = buildRouteMapGeoJson(
     ['U1', '18'].map((lineName) => ({ lineName, color: '#000', stops: fixture.stops[lineName], track: { parts: parts(lineName) }, faded: true, labelled: false })),
@@ -95,6 +95,7 @@ test('Karte: liegt eine Haltestelle auf zwei Linien weit auseinander, hat jede L
   )
   const dots = g.stops.features.filter((f) => f.properties?.id === hbf.id)
   assert.equal(dots.length, 2)
+  assert.deepEqual(dots.map((f) => f.properties?.tier), [0, DETAIL_ZOOM], 'von weitem nur ein Punkt')
   assert.deepEqual(dots.map((f) => [f.properties?.focus, f.properties?.labelled, f.properties?.extra]), [[true, true, false], [false, false, true]])
 })
 

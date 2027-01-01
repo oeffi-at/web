@@ -40,6 +40,7 @@
   } from '#lib/mapStyle.js'
   import {
     buildRouteMapGeoJson,
+    DETAIL_ZOOM,
     indexStops,
     ZOOM_TIERS,
     type MapSegment,
@@ -74,7 +75,8 @@
   const HIT_RADIUS = 14
   /** Startzoom, wenn eine Fokus-Station (Abfahrtsmonitor) gesetzt ist. */
   const FOCUS_ZOOM = 13
-  const CIRCLE_LAYERS = ZOOM_TIERS.map((tier) => `route-stops-circle-${tier}`)
+  const STOP_TIERS = [...ZOOM_TIERS, DETAIL_ZOOM]
+  const CIRCLE_LAYERS = STOP_TIERS.map((tier) => `route-stops-circle-${tier}`)
 
   let container: HTMLDivElement
   let map: MlMap | null = null
@@ -128,7 +130,7 @@
       },
     ])
     // Wichtige Haltestellen zuletzt, die Fokus-Station über allen.
-    const circleLayers: LayerSpecification[] = [...ZOOM_TIERS].reverse().map(
+    const circleLayers: LayerSpecification[] = [...STOP_TIERS].reverse().map(
       (tier): LayerSpecification => ({
         id: `route-stops-circle-${tier}`,
         type: 'circle',

@@ -46,6 +46,12 @@ export interface MapSegment {
 /** Zoom-Stufen, in denen Linien/Stops zuschaltbar sind (MapLibre-Filter dürfen `zoom` nicht lesen → je Stufe ein Layer). */
 export const ZOOM_TIERS = [0, 11.5, 13] as const
 
+/**
+ * Ab diesem Zoom hat eine große Station je Linie einen eigenen Punkt, von
+ * weiter weg nur einen. 25 Meter (`SAME_PLACE`) sind hier rund 16 Pixel.
+ */
+export const DETAIL_ZOOM = 15
+
 /** Größte Stufe, die `minZoom` nicht überschreitet. */
 export function zoomTier(minZoom: number | undefined): number {
   const z = minZoom ?? 0
@@ -65,7 +71,7 @@ export interface RouteMapGeoJson {
 
 /**
  * Liegt eine Haltestelle auf zwei Linien weiter auseinander (Hauptbahnhof: U1
- * und Bim), bekommt jede Linie ihren eigenen Punkt. In Metern.
+ * und Bim), bekommt jede Linie ab `DETAIL_ZOOM` ihren eigenen Punkt. In Metern.
  */
 const SAME_PLACE = 25
 
@@ -105,7 +111,8 @@ export function buildRouteMapGeoJson(
   // Eine Haltestelle, die mehrere Segmente teilen (Umsteigeknoten am Monitor),
   // wird nur einmal gezeichnet; betroffen/fokussiert gewinnt, ein Label
   // genügt schon, wenn eines der Segmente es verlangt. Liegt sie auf einer
-  // weiteren Linie an anderer Stelle, kommt dort ein Punkt ohne Namen dazu.
+  // weiteren Linie an anderer Stelle, kommt dort nah herangezoomt ein Punkt
+  // ohne Namen dazu.
   const stopsById = new Map<number, Feature<Point>[]>()
   // Der Ausschnitt richtet sich nach den Haltestellen selbst und springt
   // deshalb nicht, wenn die Fahrwege später dazukommen.
@@ -166,7 +173,7 @@ export function buildRouteMapGeoJson(
           faded: seg.faded === true,
           labelled: labelled && !main,
           badges: badges && !main,
-          tier: main ? zoomTier(seg.minZoom) : tier,
+          tier: main ? DETAIL_ZOOM : tier,
           extra: main !== undefined,
         },
         geometry: { type: 'Point', coordinates: at },
