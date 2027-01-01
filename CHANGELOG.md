@@ -4,6 +4,10 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 
 ## Unveröffentlicht
 
+### Intern (Werte für die Android-App)
+
+- Die App bekommt eigene Farben, Textstile, Abstände und Radien in `design/tokens/app/`: warme Cremetöne, größere Rundungen, Schriftgrößen von 13 bis 33. `OeffiTokens.kt` ist daraus erzeugt. Die Website ändert sich nicht.
+
 ### Lesbarkeit (Schriftgrößen)
 
 - Die kleinste Schrift auf den Seiten ist jetzt 12 statt 10 oder 11 Pixel: Hinweis auf Aufzugsausfälle, Übersetzungshinweis, Navigation auf sehr schmalen Handys, Achsen der Statistik, Markierung betroffener Haltestellen im Linienverlauf und Kopf- und Fußzeile der Einbettung im Stil öffi.at.

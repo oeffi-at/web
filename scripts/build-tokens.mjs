@@ -64,14 +64,15 @@ const LICENSE = ['SPDX-FileCopyrightText: 2026 Klaus Kirnbauer', 'SPDX-License-I
 export async function buildTokens() {
   const light = await load(['base.json', 'color.light.json'])
   const dark = await load(['color.dark.json'])
-  const app = ['base.json', 'scale.json', 'material.json']
+  // Die App hat eigene Farben und Maße (design/tokens/app), die Website folgt später.
+  const app = ['base.json', 'app/scale.json', 'material.json']
   const group = (/** @type {Token[]} */ tokens, /** @type {string} */ name) => tokens.filter((t) => t.path[0] === name)
   return {
     'src/routes/tokens.css': `/*\n * ${LICENSE.join('\n * ')}\n *\n * ${HEADER}\n */\n\n${cssBlock(':root', light.filter((t) => t.path[0] !== 'line'))}\n${cssBlock('.dark', dark)}`,
     'src/lib/tokens.ts': `// ${LICENSE.join('\n// ')}\n\n// ${HEADER}\n\n${tsObject('LINE', group(light, 'line'))}\n${tsObject('DARK', group(dark, 'color'))}`,
     'design/android/OeffiTokens.kt': kotlinFile({
-      light: await load([...app, 'color.light.json']),
-      dark: await load([...app, 'color.dark.json']),
+      light: await load([...app, 'app/color.light.json']),
+      dark: await load([...app, 'app/color.dark.json']),
       header: `// ${LICENSE.join('\n// ')}\n\n// ${HEADER}\n`,
     }),
   }

@@ -1,0 +1,114 @@
+{
+	"color": {
+		"$type": "color",
+		"background": {
+			"$value": "#F6F2EC"
+		},
+		"foreground": {
+			"$value": "#1F1B18"
+		},
+		"card": {
+			"$value": "#FFFDFA",
+			"$description": "Karten ohne Rahmen, mit weichem Schatten."
+		},
+		"popover": {
+			"$value": "#FFFDFA"
+		},
+		"surface-inset": {
+			"$value": "#F6F2EC",
+			"$description": "Fläche innerhalb einer Karte."
+		},
+		"muted": {
+			"$value": "#E9E2D9",
+			"$description": "Abgesetzte Fläche: Segmentschalter, aktive Navigation, Platzhalter."
+		},
+		"muted-foreground": {
+			"$value": "#67605A"
+		},
+		"primary": {
+			"$value": "#1F1B18",
+			"$description": "Knöpfe, Links und aktive Navigation: fast schwarz, damit nur Linien und Meldungen Farbe tragen."
+		},
+		"primary-foreground": {
+			"$value": "#FFFDFA"
+		},
+		"primary-container": {
+			"$value": "#E9E2D9",
+			"$description": "Ruhige Fläche hinter Ausgewähltem, gleich wie muted."
+		},
+		"primary-container-foreground": {
+			"$value": "#1F1B18"
+		},
+		"link": {
+			"$value": "{color.primary}"
+		},
+		"brand": {
+			"$value": "#E31B36",
+			"$description": "Rot der Wortmarke."
+		},
+		"destructive": {
+			"$value": "#A80E1A",
+			"$description": "Exklusiv für Akut/Betroffen."
+		},
+		"success": {
+			"$value": "#1D6B3E"
+		},
+		"success-foreground": {
+			"$value": "#FFFFFF"
+		},
+		"border": {
+			"$value": "#ECE5DC",
+			"$description": "Trennlinie in Listen."
+		},
+		"control-border": {
+			"$value": "#857D75",
+			"$description": "Rand von Bedienelementen, mindestens 3:1 gegen background, card und muted."
+		},
+		"notice-construction": {
+			"$value": "#9A4708"
+		},
+		"notice-elevator": {
+			"$value": "#0F6A66"
+		},
+		"notice-stop-change": {
+			"$value": "#5A544E"
+		},
+		"notice-planned": {
+			"$value": "#4B4FA8"
+		},
+		"tile-acute": {
+			"$value": "#D5121E",
+			"$description": "Symbolkacheln: weißes Symbol auf der Farbe."
+		},
+		"tile-construction": {
+			"$value": "#C25C12"
+		},
+		"tile-elevator": {
+			"$value": "#17857F"
+		},
+		"tile-stop-change": {
+			"$value": "#756D65"
+		},
+		"tile-planned": {
+			"$value": "#6266C4"
+		},
+		"tile-success": {
+			"$value": "#2A8A50"
+		},
+		"tile-primary": {
+			"$value": "#1F1B18"
+		},
+		"switch-off": {
+			"$value": "#CFC7BD",
+			"$description": "Ausgeschalteter Schalter. Eingeschaltet: tile-success."
+		},
+		"segment-active": {
+			"$value": "#FFFDFA",
+			"$description": "Gewählter Teil eines Segmentschalters, der auf muted liegt."
+		},
+		"floating": {
+			"$value": "#FFFDFAD9",
+			"$description": "Schwebende Navigation und runde Knöpfe, leicht durchscheinend (#rrggbbaa)."
+		}
+	}
+}
