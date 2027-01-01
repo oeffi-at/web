@@ -14,7 +14,7 @@
  */
 import type { Feature, FeatureCollection, LineString, Point } from 'geojson'
 import { sortLinesByType, type LineBucket } from './lineOrder.ts'
-import { metersBetween, traceLines, type Hop, type LineTrack, type LonLat } from './linePath.ts'
+import { metersBetween, roundCorners, traceLines, type Hop, type LineTrack, type LonLat } from './linePath.ts'
 
 export interface MapStop {
   id: number
@@ -94,7 +94,10 @@ function hopsBySegment(segments: readonly { seg: MapSegment; stops: readonly Map
   }
   const groups = [...byTrack]
   const traced = traceLines(groups.map(([track, group]) => ({ track, routes: group.map((g) => g.route) })))
-  return new Map(groups.flatMap(([, group], g) => group.map(({ seg }, i): [MapSegment, Hop[]] => [seg, traced[g][i]])))
+  return new Map(groups.flatMap(([, group], g) => group.map(({ seg }, i): [MapSegment, Hop[]] => [
+    seg,
+    traced[g][i].map((hop) => ({ ...hop, points: roundCorners(hop.points) })),
+  ])))
 }
 
 /** Die Abschnitte als eine Linie, ohne doppelte Punkte an den Haltestellen. */

@@ -348,6 +348,47 @@ export function traceLines(lines: readonly LineToTrace[]): Hop[][][] {
   return traced
 }
 
+/** So weit liegt die gerundete Kurve höchstens neben der Ecke. In Metern. */
+const ROUNDING = 12
+const CURVE_STEPS = 6
+
+/**
+ * Rundet die Ecken eines Wegs. Die Streckendaten sind vereinfacht, eine Kurve
+ * ist dort oft nur ein Eckpunkt. Anfang und Ende bleiben, damit die
+ * Haltestellen auf der Linie sitzen. Gleiche Werte wie in der Android-App.
+ */
+export function roundCorners(points: readonly LonLat[]): LonLat[] {
+  const path = points.filter((p, i) => i === 0 || metersBetween(points[i - 1], p) > 0)
+  if (path.length < 3) return [...points]
+  const scale = Math.cos((path[0][1] * Math.PI) / 180)
+  const out: LonLat[] = [path[0]]
+  for (let i = 1; i < path.length - 1; i++) {
+    const corner = path[i]
+    const sides = [path[i - 1], path[i + 1]].map((next) => {
+      const length = metersBetween(corner, next)
+      return { next, length, x: ((next[0] - corner[0]) * scale) / length, y: (next[1] - corner[1]) / length }
+    })
+    // 0 = geradeaus, 1 = kehrt um.
+    const bend = (Math.hypot(sides[0].x + sides[1].x, sides[0].y + sides[1].y) * METERS_PER_DEGREE) / 2
+    if (bend < 0.03) {
+      out.push(corner)
+      continue
+    }
+    const reach = Math.min(0.45 * sides[0].length, 0.45 * sides[1].length, (2 * ROUNDING) / bend)
+    const [a, b] = sides.map(({ next, length }): LonLat => [
+      corner[0] + ((next[0] - corner[0]) * reach) / length,
+      corner[1] + ((next[1] - corner[1]) * reach) / length,
+    ])
+    for (let s = 0; s <= CURVE_STEPS; s++) {
+      const t = s / CURVE_STEPS
+      const at = (axis: 0 | 1) => Number(((1 - t) ** 2 * a[axis] + 2 * t * (1 - t) * corner[axis] + t ** 2 * b[axis]).toFixed(6))
+      out.push([at(0), at(1)])
+    }
+  }
+  out.push(path[path.length - 1])
+  return out
+}
+
 /** `linePaths()` für eine einzelne Haltestellenfolge. */
 export function linePath(parts: LineParts, stops: readonly LonLat[]): Hop[] {
   return linePaths(parts, [stops])[0]

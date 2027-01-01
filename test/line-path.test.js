@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 
-import { linePath, linePaths, metersBetween, traceLines } from '../src/lib/linePath.ts'
+import { linePath, linePaths, metersBetween, roundCorners, traceLines } from '../src/lib/linePath.ts'
 import { buildRouteMapGeoJson, DETAIL_ZOOM } from '../src/lib/routeMapData.ts'
 import { MAX_LINES, pickLines, readNetwork } from '../src/lib/server/lineParts.ts'
 import { fetchLineTracks } from '../src/lib/api/line-parts.ts'
@@ -113,6 +113,18 @@ test('Lücken einer Linie folgen den Gleisen anderer Linien derselben Art', () =
   for (let i = 1; i < hops.length; i++) assert.deepEqual(hops[i - 1].points.at(-1), hops[i].points[0])
   // Ohne gemeinsame Gleise bleibt die Lücke gerade.
   assert.deepEqual(traceLines([{ track: { parts: [own] }, routes: [stops] }])[0][0].map((h) => h.known), [true, false, false])
+})
+
+test('Ecken werden zu Kurven, Anfang und Ende bleiben', () => {
+  /** @type {[number, number][]} */
+  const corner = [[16.3, 48.2], [16.31, 48.2], [16.31, 48.21]]
+  const curve = roundCorners(corner)
+  assert.deepEqual([curve[0], curve.at(-1)], [corner[0], corner[2]])
+  const off = Math.min(...curve.map((p) => metersBetween(p, corner[1])))
+  assert.ok(off > 8 && off < 12.5, `${off} m neben der Ecke`)
+  // Gerade Strecken und einzelne Abschnitte bleiben, wie sie sind.
+  assert.deepEqual(roundCorners([[16.3, 48.2], [16.31, 48.2], [16.32, 48.2]]), [[16.3, 48.2], [16.31, 48.2], [16.32, 48.2]])
+  assert.deepEqual(roundCorners([[16.3, 48.2], [16.3, 48.2]]), [[16.3, 48.2], [16.3, 48.2]])
 })
 
 test('Server gibt nur die gefragten Linien weiter, Gleise anderer Linien nur für dieselbe Art', () => {
