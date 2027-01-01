@@ -405,7 +405,11 @@ try {
 
   // Statistik ohne Treffer und bei Ausfall.
   await page.goto(origin + '/wien/statistik')
+  await expect(page.locator('main ol li')).toHaveCount(2)
+  const filtered = page.waitForResponse(r => r.url().includes('/v1/disruptions/stats') && new URL(r.url()).searchParams.get('type') === 'planned')
   await page.getByRole('button', { name: 'Geplant', exact: true }).click()
+  await filtered
+  await expect(page.getByText('Keine Meldungen für diese Auswahl.', { exact: true })).toBeVisible()
   await expect(page.locator('main ol li')).toHaveCount(0)
   await api.fail('/v1/disruptions/stats')
   await page.goto(origin + '/wien/statistik')
