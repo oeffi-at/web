@@ -9,13 +9,6 @@
 			"$description": "Inter in der variablen Fassung."
 		}
 	},
-	"shape": {
-		"radius": {
-			"$type": "dimension",
-			"$value": "0.45rem",
-			"$description": "Grundradius. Die Stufen sm bis 4xl leitet layout.css daraus ab."
-		}
-	},
 	"line": {
 		"$type": "color",
 		"$description": "Linienfarben wie im GTFS-Fahrplan der Wiener Linien (routes.txt, route_color und route_text_color, Stand 20.12.2026).",

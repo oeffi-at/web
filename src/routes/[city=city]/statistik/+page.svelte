@@ -235,7 +235,7 @@
         aria-pressed={filters.range === range}
         class="h-11 sm:h-8 px-2.5 rounded-full border text-xs font-medium cursor-pointer font-[inherit] transition-colors
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-               {filters.range === range ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted text-muted-foreground border-border'}"
+               {filters.range === range ? 'bg-primary text-primary-foreground border-primary' : 'bg-control shadow-control text-foreground border-transparent'}"
       >{t(RANGE_LABEL[range])}</button>
     {/each}
   </div>
@@ -269,7 +269,7 @@
         </div>
       {/if}
       <div class="relative">
-        <Search class="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" aria-hidden="true" />
+        <Search class="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" aria-hidden="true" />
         <Input id="stats-line-search" bind:value={lineSearch} placeholder={t('stats.lineSearch')} autocomplete="off" class="pl-8 h-9 text-sm" />
       </div>
       {#if lineSearch.trim()}
@@ -287,7 +287,7 @@
     <div class="space-y-1.5">
       <Label for="stats-station-search" class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t('stats.station')}</Label>
       {#if filters.station}
-        <span class="inline-flex items-center gap-1 h-8 pl-2.5 pr-1 rounded-full bg-muted border border-border text-sm">
+        <span class="inline-flex items-center gap-1 h-8 pl-2.5 pr-1 rounded-full bg-control shadow-control border border-transparent text-sm">
           <MapPin class="size-3.5 text-muted-foreground" aria-hidden="true" />
           {filters.station.name ?? '…'}
           <button
@@ -300,7 +300,7 @@
         </span>
       {:else}
         <div class="relative">
-          <Search class="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" aria-hidden="true" />
+          <Search class="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" aria-hidden="true" />
           <Input id="stats-station-search" bind:value={stationSearch} placeholder={t('stats.stationSearch')} autocomplete="off" class="pl-8 h-9 text-sm" />
         </div>
         {#if stationMatches.length > 0}
@@ -335,25 +335,25 @@
 </section>
 
 {#if error}
-  <div class="rounded-md border border-destructive p-4 text-sm text-destructive">{t(error)}</div>
+  <div class="rounded-xl border border-acute-border bg-acute-surface px-5 py-3 text-sm text-destructive">{t(error)}</div>
 {:else if linesUnknown}
   <p class="text-muted-foreground text-sm py-8 text-center">{t('stats.linesUnknown')}</p>
 {:else if loading && !stats}
   <div class="space-y-3" aria-busy="true">
-    <div class="h-24 rounded-lg border bg-muted animate-pulse"></div>
-    <div class="h-48 rounded-lg border bg-muted animate-pulse"></div>
+    <div class="h-24 rounded-xl bg-muted animate-pulse"></div>
+    <div class="h-48 rounded-xl bg-muted animate-pulse"></div>
   </div>
 {:else if stats}
-  <div class="space-y-6 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
+  <div class="space-y-5 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
     <!-- ── Kennzahlen ── -->
     <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-      <div class="col-span-2 sm:col-span-3 lg:col-span-1 rounded-lg border border-border p-3">
+      <div class="col-span-2 sm:col-span-3 lg:col-span-1 panel-flush px-3 py-3 min-[360px]:px-5">
         <p class="text-xs text-muted-foreground">{t('stats.total')}</p>
         <p class="text-3xl font-bold tabular-nums leading-tight">{numberFormat.format(stats.data.total)}</p>
       </div>
       {#each stats.data.by_type as entry (entry.type)}
         {@const meta = NOTICE_GROUP_META[entry.type]}
-        <div class="rounded-lg border border-border p-3">
+        <div class="panel-flush px-3 py-3 min-[360px]:px-5">
           <p class="flex items-center gap-1.5 text-xs text-muted-foreground">
             <meta.Icon
               class="size-3.5 shrink-0"
@@ -368,14 +368,14 @@
     </section>
 
     {#if stats.data.total === 0}
-      <p class="text-muted-foreground text-sm py-6 text-center">{t('stats.empty')}</p>
+      <p class="text-muted-foreground text-sm py-5 text-center">{t('stats.empty')}</p>
     {:else}
       <!-- ── Verlauf: eine Reihe, Balken je Zeitabschnitt ── -->
       <section class="space-y-2">
         <h2 class="text-base font-semibold">
           {t('stats.timeline')} <span class="font-normal text-muted-foreground text-sm">{intervalLabel}</span>
         </h2>
-        <div class="rounded-lg border border-border p-3">
+        <div class="panel">
           <div class="flex items-stretch gap-3">
             <div class="flex flex-col justify-between text-xs text-muted-foreground tabular-nums text-right" aria-hidden="true">
               <span>{numberFormat.format(timelineMax)}</span>
@@ -437,7 +437,7 @@
         {#if topLines.length === 0}
           <p class="text-sm text-muted-foreground">{t('stats.noTopLines')}</p>
         {:else}
-          <ol class="rounded-lg border border-border p-3 space-y-2">
+          <ol class="panel space-y-2">
             {#each topLines as entry (entry.line.id)}
               <li class="flex items-center gap-3">
                 <span class="w-14 shrink-0 flex justify-end">

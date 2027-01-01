@@ -32,7 +32,7 @@
       {@const Icon = MODE_ICON[mode]}
       <li
         class="inline-flex items-center gap-1 h-6 px-2 rounded-full border text-xs font-semibold tabular-nums
-               border-destructive/25 bg-background/70 text-destructive"
+               border-transparent bg-card text-destructive"
       >
         <Icon class="size-3.5 shrink-0" aria-hidden="true" />
         <span class="hidden sm:inline font-medium">{t(LABEL_KEY[mode])}</span>

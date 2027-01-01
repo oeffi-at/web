@@ -62,21 +62,21 @@
 {#if items.length > 0}
   <Accordion.Root type="single" class="rounded-xl border border-border bg-card" data-testid="related-accordion">
     <Accordion.Item value="related" class="border-b-0">
-      <Accordion.Trigger class="px-4 py-3 hover:no-underline" level={2}>
+      <Accordion.Trigger class="px-5 py-3 hover:no-underline" level={2}>
         <span class="flex flex-col items-start gap-0.5 text-left">
           <span class="text-base font-semibold">{t('disruption.relatedHeading')} · {summary.total}</span>
           <span class="text-sm font-normal text-muted-foreground">{summaryText}</span>
         </span>
       </Accordion.Trigger>
       <Accordion.Content class="pb-0 [&_a]:no-underline">
-        <p class="px-4 pb-2 text-xs text-muted-foreground">{t('disruption.relatedIntro')}</p>
+        <p class="px-5 pb-2 text-xs text-muted-foreground">{t('disruption.relatedIntro')}</p>
         <ul class="list-none m-0 p-0 border-t border-border divide-y divide-border/60">
           {#each items as r (r.id)}
             {@const repeats = r.repeat_count ?? 1}
             <li>
               <a
                 href={cityHref(`/stoerung/${r.id}`)}
-                class="group flex items-start gap-2 px-4 py-2.5 no-underline text-inherit transition-colors hover:bg-muted/40
+                class="group flex items-start gap-2 px-5 py-2.5 no-underline text-inherit transition-colors hover:bg-muted/40
                        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
               >
                 <span class="pt-0.5"><NoticeTypeIcon type={typeOf(r)} /></span>

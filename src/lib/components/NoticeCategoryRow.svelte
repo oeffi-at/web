@@ -46,7 +46,7 @@
 <button
   type="button"
   {onclick}
-  class="flex items-center gap-3 w-full min-h-12 px-3 py-2.5 text-sm bg-transparent border-b border-border/60
+  class="flex items-center gap-3 w-full min-h-12 px-5 py-3 text-sm bg-transparent border-b border-border/60
          cursor-pointer text-left hover:bg-muted/50 transition-colors
          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 >

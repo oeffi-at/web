@@ -14,11 +14,20 @@
 
 :root {
 	/*
-	 * Farben, Radius und Schrift stehen in ./tokens.css, erzeugt aus
+	 * Farben, Schatten und Schrift stehen in ./tokens.css, erzeugt aus
 	 * design/tokens/ (docs/DESIGN_TOKENS.md). Hier bleibt nur, was die Website
 	 * allein braucht: Ableitungen aus Tailwind.
 	 */
 	--panel-radius: var(--radius-xl);
+	/* Bedienelemente auf der Seite: weiß mit Schatten wie in der App. */
+	--control: var(--card);
+	--control-shadow: var(--elevation-raised);
+}
+
+/* In Karten und Dialogen liegen sie auf Weiß und sind deshalb leicht abgesetzt. */
+:where(.panel, .panel-flush, .bg-card, .bg-popover) {
+	--control: var(--surface-inset);
+	--control-shadow: 0 0 #0000;
 }
 
 .dark {
@@ -27,9 +36,9 @@
 
 @theme inline {
 	--font-sans: var(--font-family);
-	/* Zwischen text-sm und text-base: Titel in Meldungslisten (Klasse text-card-title). */
-	--text-card-title: 0.9375rem;
-	--text-card-title--line-height: 1.375;
+	/* Titel in Meldungslisten (Klasse text-card-title). */
+	--text-card-title: 1rem;
+	--text-card-title--line-height: 1.35;
 	--color-ring: var(--ring);
 	--color-input: var(--input);
 	--color-border: var(--border);
@@ -61,13 +70,47 @@
 	--color-notice-elevator: var(--notice-elevator);
 	--color-notice-stop-change: var(--notice-stop-change);
 	--color-notice-planned: var(--notice-planned);
-	--radius-sm: calc(var(--radius) * 0.6);
-	--radius-md: calc(var(--radius) * 0.8);
-	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) * 1.4);
-	--radius-2xl: calc(var(--radius) * 1.8);
-	--radius-3xl: calc(var(--radius) * 2.2);
-	--radius-4xl: calc(var(--radius) * 2.6);
+	--color-surface-inset: var(--surface-inset);
+	--color-control: var(--control);
+	--shadow-control: var(--control-shadow);
+	--color-acute-surface: var(--acute-surface);
+	--color-acute-border: var(--acute-border);
+	--color-tile-acute: var(--tile-acute);
+	--color-tile-construction: var(--tile-construction);
+	--color-tile-elevator: var(--tile-elevator);
+	--color-tile-stop-change: var(--tile-stop-change);
+	--color-tile-planned: var(--tile-planned);
+	--color-tile-success: var(--tile-success);
+	--color-segment-active: var(--segment-active);
+	--color-floating: var(--floating);
+	/*
+	 * Goldener Schnitt: 3, 5, 8, 13, 21, 34. Abstände und Radien haben dieselben
+	 * Stufen, damit ineinander liegende Flächen parallel laufen:
+	 * Radius außen − Innenabstand = Radius innen (21 − 8 = 13, 13 − 5 = 8).
+	 */
+	--spacing-0\.5: 0.1875rem;
+	--spacing-1: 0.3125rem;
+	--spacing-1\.5: 0.3125rem;
+	--spacing-2: 0.5rem;
+	--spacing-2\.5: 0.5rem;
+	--spacing-3: 0.8125rem;
+	--spacing-3\.5: 0.8125rem;
+	--spacing-5: 1.3125rem;
+	--spacing-8: 2.125rem;
+	--radius-xs: 0.3125rem;
+	--radius-sm: 0.5rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.8125rem;
+	--radius-xl: 1.3125rem;
+	--radius-2xl: 2.125rem;
+	--radius-3xl: var(--radius-2xl);
+	--radius-4xl: var(--radius-2xl);
+	--shadow-raised: var(--elevation-raised);
+	--shadow-floating: var(--elevation-floating);
+	--shadow-sm: var(--elevation-raised);
+	--shadow-md: var(--elevation-floating);
+	--shadow-lg: var(--elevation-floating);
+	--shadow-xl: var(--elevation-floating);
 }
 
 @layer base {
@@ -83,33 +126,12 @@
 	}
 }
 
-/*
- * Hintergrund-Lichtinseln (feste Designentscheidung):
- * sehr dunkler Grund + zwei dezente Radialverläufe statt Illustration/Foto.
- * `body::before` statt eines Wrapper-Divs: läuft außerhalb des normalen
- * Dokumentflusses (fixed + negatives z-index + pointer-events:none), kann
- * also nichts verschieben und keine Klicks abfangen — insbesondere die
- * `position: sticky`-Filterleiste der Startseite (+page.svelte) bleibt davon
- * unberührt, ein positives z-index oder ein Layout-Divs an dieser Stelle
- * hätte das riskiert.
- */
-body::before {
-	content: '';
-	position: fixed;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-	background-image:
-		radial-gradient(60rem 40rem at 8% -10%, var(--spot-warm), transparent 60%),
-		radial-gradient(55rem 45rem at 100% 110%, var(--spot-cool), transparent 60%);
-}
-
-@media (max-width: 640px) {
-	/* Mobile noch reduzierter: eine Insel statt zweier, kleinerer
-	   Radius — auf schmalen Screens würde der zweite Verlauf ohnehin meist
-	   außerhalb des sichtbaren Bereichs liegen oder mit dem ersten kollidieren. */
-	body::before {
-		background-image: radial-gradient(45rem 35rem at 15% -5%, var(--spot-warm), transparent 65%);
+/* Links haben dieselbe Farbe wie Text, erst der Strich macht sie erkennbar (WCAG 1.4.1). */
+@layer components {
+	.text-link {
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+		text-underline-offset: 0.2em;
 	}
 }
 
@@ -130,27 +152,30 @@ body::before {
 	width: 100%;
 	max-width: 72rem; /* 1152px */
 	margin-inline: auto;
-	padding-inline: 1rem;
+	padding-inline: 0.8125rem;
+	@media (width >= 40rem) {
+		padding-inline: 1.3125rem;
+	}
 }
 
 /*
  * Flächen-Utilities: ersetzen das bisher pro Seite
- * wiederholte `rounded-xl border p-4`/`bg-card`. `panel` trägt eigenes
+ * wiederholte `rounded-xl p-4`/`bg-card`. Karten haben einen weichen Schatten statt eines Rahmens. `panel` trägt eigenes
  * Padding (Standardkarte, z. B. Aktionsspalte auf /stoerung/[id]),
  * `panel-flush` nicht (für Listencontainer, deren Kinder ihr eigenes
  * Padding pro Zeile mitbringen, z. B. Archiv-Tagesgruppen).
  */
 @utility panel {
 	background-color: var(--surface-2);
-	border: 1px solid var(--surface-border);
 	border-radius: var(--panel-radius);
-	padding: 1rem;
+	box-shadow: var(--elevation-raised);
+	padding: 1.3125rem;
 }
 
 @utility panel-flush {
 	background-color: var(--surface-2);
-	border: 1px solid var(--surface-border);
 	border-radius: var(--panel-radius);
+	box-shadow: var(--elevation-raised);
 }
 
 /* Mindest-Trefferfläche (ca. 44px) für Touch-Targets, deren
@@ -178,14 +203,14 @@ body::before {
 }
 
 @utility page-title {
-	font-weight: 800;
-	letter-spacing: -0.025em;
-	line-height: 1.1;
-	font-size: 2.25rem; /* text-4xl */
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+	font-size: 1.625rem;
 }
 
 @media (min-width: 640px) {
 	.page-title {
-		font-size: 3rem; /* text-5xl */
+		font-size: 2.0625rem;
 	}
 }

@@ -57,6 +57,12 @@ function lineRoute(name) {
   const direction = { code: '1', label: 'Start 1 → Ende 1', from: 'Start 1', to: 'Ende 1', directed: true, primary_basis: 'lowest_pattern_id_mirrored', variants }
   return { line: { name, mode: 'tram', color: '#e31b36' }, directions: [direction, { ...direction, code: '2', label: 'Start 80 → Ende 80', from: 'Start 80', to: 'Ende 80', variants: [variant(80, 'primary')] }], unassigned_variants: name === '3' ? [variant(99)] : [] }
 }
+/** 30 Tage Verlauf für die Statistik, zusammen 12 Meldungen. */
+const statsTimeline = Array.from({ length: 30 }, (_, i) => ({
+  bucket_start: new Date(Date.parse(now.slice(0, 10)) - (29 - i) * 86_400_000).toISOString(),
+  count: { 3: 1, 8: 3, 9: 2, 15: 1, 22: 4, 28: 1 }[i] ?? 0,
+}))
+
 export function apiResponse(url) {
   let data = []
   let meta
@@ -76,8 +82,8 @@ export function apiResponse(url) {
   else if (url.pathname === '/v1/stations') data = [station]
   // Startseite (oeffi-api ADR-0051): dieselben Meldungen wie die Liste, die volle Form ist eine Obermenge der schlanken.
   else if (url.pathname === '/v1/overview') data = { disruptions: [...notices, ...shortNotices, ...incidentNotices.filter(d => d.status === 'active'), campaignNotice], truncated: false, lines, context: { revision: 'qa', sources: [], weather: null, server_time: now, map_revision: null, api_version: 'qa' }, editorial_notices: [] }
-  // Betreiberseite: Statistik der letzten 30 Tage.
-  else if (url.pathname === '/v1/disruptions/stats') data = { total: 12, by_type: [{ type: 'acute', count: 7 }, { type: 'construction', count: 3 }, { type: 'elevator', count: 2 }, { type: 'stop_change', count: 0 }, { type: 'planned', count: 0 }], timeline: [], top_lines: [{ line: lines[0], count: 5 }, { line: lines[1], count: 3 }] }
+  // Betreiberseite und /statistik. Nur „Geplant“ gefiltert: keine Treffer.
+  else if (url.pathname === '/v1/disruptions/stats') { const empty = url.searchParams.getAll('type').join() === 'planned'; data = { total: empty ? 0 : 12, by_type: [{ type: 'acute', count: 7 }, { type: 'construction', count: 3 }, { type: 'elevator', count: 2 }, { type: 'stop_change', count: 0 }, { type: 'planned', count: 0 }].map(entry => empty ? { ...entry, count: 0 } : entry), timeline: empty ? statsTimeline.map(bucket => ({ ...bucket, count: 0 })) : statsTimeline, top_lines: empty ? [] : [{ line: lines[0], count: 5 }, { line: lines[1], count: 3 }] }; meta = { from: statsTimeline[0].bucket_start, to: now, interval: 'day', timezone: 'Europe/Vienna' } }
   else if (url.pathname === '/v1/disruptions') { const operatorFilter = url.searchParams.get('operator'); data = operatorFilter === 'oebb' ? [oebbNotice] : [...notices, ...shortNotices, ...incidentNotices.filter(d => d.status === 'active')]; meta = { pagination: { page: 1, per_page: 100, total_items: data.length, total_pages: 1 } } }
   else if (url.pathname.startsWith('/v1/disruptions/')) data = [...notices, ...shortNotices, oebbNotice, ...incidentNotices].find(d => d.id === url.pathname.split('/').at(-1))
   return { data, ...(meta ? { meta } : {}) }

@@ -187,7 +187,7 @@
            data-[side=right]:w-full data-[side=right]:max-w-sm"
   >
     <!-- Header -->
-    <div class="flex items-center justify-between px-4 pt-4 pb-2 shrink-0 border-b border-border">
+    <div class="flex items-center justify-between px-5 pt-5 pb-2 shrink-0 border-b border-border">
       <Sheet.Title class="text-base font-bold">
         {t('filter.title')}
         {#if totalActive > 0}
@@ -197,7 +197,7 @@
       <button
         onclick={() => (open = false)}
         aria-label={t('filter.close')}
-        class="size-11 rounded-lg bg-muted border-none cursor-pointer
+        class="size-11 rounded-full bg-control shadow-control border-none cursor-pointer
                flex items-center justify-center text-muted-foreground
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
@@ -206,7 +206,7 @@
     </div>
 
     <!-- Inhalt: gestapelte Sektionen, eine durchgehende Scrollfläche -->
-    <div class="flex-1 overflow-y-auto min-h-0 px-4 py-4 space-y-5">
+    <div class="flex-1 overflow-y-auto min-h-0 px-5 py-5 space-y-5">
 
       {#if showModes}
       <div class="space-y-2">
@@ -234,7 +234,7 @@
               class="h-9 px-3 rounded-full border text-xs font-medium cursor-pointer font-[inherit] transition-colors
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               class:bg-primary={active} class:text-primary-foreground={active} class:border-primary={active}
-              class:bg-muted={!active} class:text-muted-foreground={!active} class:border-border={!active}
+              class:bg-control={!active} class:shadow-control={!active} class:text-foreground={!active} class:border-transparent={!active}
             >{t(`status.${status}`)}</button>
           {/each}
         </div>
@@ -262,7 +262,7 @@
                      flex items-center gap-1.5
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               class:bg-primary={active} class:text-primary-foreground={active} class:border-primary={active}
-              class:bg-muted={!active} class:text-muted-foreground={!active} class:border-border={!active}
+              class:bg-control={!active} class:shadow-control={!active} class:text-foreground={!active} class:border-transparent={!active}
             >
               <NoticeTypeIcon {type} decorative />
               {NOTICE_GROUP_META[type].label()}
@@ -284,7 +284,7 @@
               class="h-9 px-3 rounded-full border text-xs font-medium cursor-pointer font-[inherit] transition-colors
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               class:bg-primary={active} class:text-primary-foreground={active} class:border-primary={active}
-              class:bg-muted={!active} class:text-muted-foreground={!active} class:border-border={!active}
+              class:bg-control={!active} class:shadow-control={!active} class:text-foreground={!active} class:border-transparent={!active}
             >{t(opt.labelKey)}</button>
           {/each}
         </div>
@@ -306,7 +306,7 @@
                      flex items-center gap-[5px]
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               class:bg-primary={active} class:text-primary-foreground={active} class:border-primary={active}
-              class:bg-muted={!active} class:text-muted-foreground={!active} class:border-border={!active}
+              class:bg-control={!active} class:shadow-control={!active} class:text-foreground={!active} class:border-transparent={!active}
             >
               {#if active}<Check class="size-3" aria-hidden="true" />{/if}<span lang={cat.lang}>{cat.title}</span>
             </button>
@@ -371,7 +371,7 @@
             </div>
           {/each}
           {#if groupedFilteredLines.length === 0}
-            <p class="text-xs text-muted-foreground py-4">{t('filter.noLinesFound')}</p>
+            <p class="text-xs text-muted-foreground py-5">{t('filter.noLinesFound')}</p>
           {/if}
         </div>
       </div>
@@ -379,7 +379,7 @@
     </div>
 
     <!-- Footer Actions -->
-    <div class="px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] border-t border-border shrink-0 flex gap-2">
+    <div class="px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] border-t border-border shrink-0 flex gap-2">
       <button
         onclick={resetFilters}
         class="flex-1 min-h-11 rounded-4xl border py-2.5 text-sm text-muted-foreground

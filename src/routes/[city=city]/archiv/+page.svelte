@@ -499,7 +499,7 @@
 </div>
 
 {#if error}
-  <div class="rounded-md border border-destructive p-4 text-sm text-destructive">{t(error)}</div>
+  <div class="rounded-md border border-destructive p-5 text-sm text-destructive">{t(error)}</div>
 {/if}
 
 {#if loading}
@@ -549,7 +549,7 @@
   {/each}
 
   {#if totalPages > 1}
-    <div class="pt-4">
+    <div class="pt-5">
       <Pagination.Root count={totalItems} perPage={20} {page} onPageChange={(p) => load(p)}>
         {#snippet children({ pages, currentPage })}
           <!-- Umbrechen statt über den Rand zu laufen: bei vielen Seiten war die
@@ -590,14 +590,14 @@
              rounded-2xl border border-border bg-popover text-popover-foreground shadow-xl"
     >
       <!-- Header -->
-      <div class="flex items-center justify-between px-4 py-3 border-b border-border shrink-0">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-border shrink-0">
         <Dialog.Title class="text-base font-bold">{t('filter.button')}</Dialog.Title>
         <Dialog.Close>
           {#snippet child({ props })}
             <button
               {...props}
               aria-label={t('filter.close')}
-              class="size-9 rounded-lg bg-muted border-none cursor-pointer
+              class="size-9 rounded-full bg-control shadow-control border-none cursor-pointer
                      flex items-center justify-center text-muted-foreground
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
@@ -607,7 +607,7 @@
         </Dialog.Close>
       </div>
 
-      <div class="flex-1 overflow-y-auto min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-4 p-4">
+      <div class="flex-1 overflow-y-auto min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-5 p-5">
 
         <!-- Linien -->
         <div class="space-y-2.5">
@@ -637,13 +637,13 @@
               </div>
             {/each}
             {#if groupedLines.length === 0}
-              <p class="text-xs text-muted-foreground py-4">{t('filter.noLinesFound')}</p>
+              <p class="text-xs text-muted-foreground py-5">{t('filter.noLinesFound')}</p>
             {/if}
           </div>
         </div>
 
         <!-- Optionen -->
-        <div class="space-y-4">
+        <div class="space-y-5">
 
           <!-- Zeitraum: Presets + eigene Auswahl (Mockup 8) -->
           <div class="space-y-1.5">
@@ -656,7 +656,7 @@
                   aria-pressed={appState.datePreset === preset}
                   class="h-8 px-2.5 rounded-full border text-xs font-medium cursor-pointer font-[inherit] transition-colors
                          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-                         {appState.datePreset === preset ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted text-muted-foreground border-border'}"
+                         {appState.datePreset === preset ? 'bg-primary text-primary-foreground border-primary' : 'bg-control shadow-control text-foreground border-transparent'}"
                 >{t(labelKey)}</button>
               {/each}
             </div>
@@ -681,7 +681,7 @@
                   <button
                     {...props}
                     type="button"
-                    class="w-full h-9 px-3 rounded-lg border border-border bg-muted text-sm text-left
+                    class="w-full h-9 px-3 rounded-lg border border-border bg-control text-sm text-left
                            flex items-center justify-between cursor-pointer
                            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
@@ -714,7 +714,7 @@
                   <button
                     {...props}
                     type="button"
-                    class="w-full h-9 px-3 rounded-lg border border-border bg-muted text-sm text-left
+                    class="w-full h-9 px-3 rounded-lg border border-border bg-control text-sm text-left
                            flex items-center justify-between cursor-pointer
                            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
@@ -744,37 +744,37 @@
               </div>
               <div class="flex flex-wrap gap-1.5">
                 {#if appState.selectedModes.size > 0}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     {t('filter.vehicleType')}: {appState.selectedModes.size}
                     <button onclick={() => (appState.selectedModes = new Set())} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
                 {/if}
                 {#if appState.selectedLines.size > 0}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     {t('filter.linesTab')}: {appState.selectedLines.size}
                     <button onclick={() => clearFilter(() => (appState.selectedLines = new Set()))} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
                 {/if}
                 {#if appState.selectedStatus.size > 0}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     {t('filter.status')}: {appState.selectedStatus.size}
                     <button onclick={() => (appState.selectedStatus = new Set())} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
                 {/if}
                 {#if dateRange?.start || dateRange?.end}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     {t('filter.dateRange')}: {dateRangeLabel(dateRange)}
                     <button onclick={() => clearFilter(clearDateRange)} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
                 {/if}
                 {#if selectedCategory !== null}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     {t('filter.category')}: <span lang={selectedCategoryLabel?.lang}>{selectedCategoryLabel?.text}</span>
                     <button onclick={() => clearFilter(() => (selectedCategory = null))} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
                 {/if}
                 {#if search}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     “{search}”
                     <button onclick={() => (search = '')} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
@@ -787,7 +787,7 @@
       </div>
 
       <!-- Footer Actions -->
-      <div class="px-4 py-3 border-t border-border shrink-0 flex gap-2">
+      <div class="px-5 py-3 border-t border-border shrink-0 flex gap-2">
         <button
           onclick={resetAll}
           class="flex-1 min-h-11 rounded-4xl border py-2.5 text-sm text-muted-foreground

@@ -44,7 +44,7 @@
           onclick={() => onselect(line)}
           class="min-h-9 min-w-10 rounded-md px-3 text-sm font-medium transition-colors cursor-pointer font-[inherit] border-none
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-                 {active ? 'bg-background text-foreground shadow-sm font-semibold' : 'bg-transparent text-muted-foreground hover:text-foreground'}"
+                 {active ? 'bg-segment-active text-foreground shadow-sm font-semibold' : 'bg-transparent text-muted-foreground hover:text-foreground'}"
         >
           {loading === line ? t('disruption.lineSwitcherLoading') : line}
         </button>

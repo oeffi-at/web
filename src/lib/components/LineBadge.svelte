@@ -23,9 +23,9 @@
   let { line, size = "md", active = true, color, onclick, href, marker = false, ...rest }: Props = $props();
 
   const sizeClasses = {
-    sm: "h-[22px] min-w-[26px] text-xs    rounded-[3px]",
-    md: "h-7      min-w-8      text-xs    rounded-[4px]",
-    lg: "h-9      min-w-9      text-sm    rounded-[5px]",
+    sm: "h-[22px] min-w-[26px] text-xs    rounded-xs",
+    md: "h-7      min-w-8      text-xs    rounded-sm",
+    lg: "h-9      min-w-9      text-sm    rounded-sm",
     // Nur der Linienseiten-Kopfbereich (PR5.1-Nachtrag, Concept-Grafik) —
     // deutlich größerer quadratischer Badge als der bisherige Header-Einsatz.
     xl: "h-14     min-w-14     text-lg    rounded-lg",
@@ -40,7 +40,7 @@
   // abgewählte von gewählten Buslinien (Dunkelblau auf Dunkelgrau).
   const bg = $derived(active ? (color ?? getColor(line)) : "var(--muted)");
   const fg = $derived(active ? (color ? "#ffffff" : lineTextColor(line)) : "var(--muted-foreground)");
-  const markerPad = { sm: "pr-3", md: "pr-3.5", lg: "pr-4", xl: "pr-5" };
+  const markerPad = { sm: "pr-3", md: "pr-3.5", lg: "pr-5", xl: "pr-5" };
   const classes = $derived(
     `inline-flex items-center justify-center px-1.5 ${marker ? markerPad[size] : ""} font-bold leading-none ${sizeClasses[size]}`
   );

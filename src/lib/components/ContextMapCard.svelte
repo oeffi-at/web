@@ -143,7 +143,7 @@
     onclick={toggle}
     aria-expanded={open}
     aria-controls={bodyId}
-    class="flex w-full items-center gap-3 p-4 text-left bg-transparent border-none cursor-pointer font-[inherit]
+    class="flex w-full items-center gap-3 p-5 text-left bg-transparent border-none cursor-pointer font-[inherit]
            hover:bg-muted/50 transition-colors
            focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
   >
@@ -159,7 +159,7 @@
     <div
       id={bodyId}
       bind:this={bodyEl}
-      class={fullscreen ? 'fixed inset-0 z-50 flex flex-col gap-3 bg-background p-3 sm:p-4' : 'px-4 pb-4'}
+      class={fullscreen ? 'fixed inset-0 z-50 flex flex-col gap-3 bg-background p-3 sm:p-5' : 'px-5 pb-5'}
       role={fullscreen ? 'dialog' : undefined}
       aria-modal={fullscreen ? 'true' : undefined}
       aria-label={fullscreen ? t('map.cardTitle') : undefined}
@@ -182,7 +182,7 @@
       {/if}
       <div class="relative rounded-lg overflow-hidden border border-border {fullscreen ? 'flex-1 min-h-0' : 'h-72 sm:h-80'}">
         {#if errorKey || mapInitError}
-          <div class="w-full h-full flex flex-col items-center justify-center gap-2 text-muted-foreground p-6 text-center">
+          <div class="w-full h-full flex flex-col items-center justify-center gap-2 text-muted-foreground p-5 text-center">
             <TriangleAlert class="size-8 opacity-30" aria-hidden="true" />
             {#if mapInitError}
               <p class="text-sm font-medium text-foreground">{t('map.unavailableTitle')}</p>

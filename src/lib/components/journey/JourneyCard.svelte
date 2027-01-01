@@ -68,7 +68,7 @@
 
 <details class="group rounded-xl border border-border bg-card">
   <summary
-    class="list-none cursor-pointer rounded-xl px-4 py-3 hover:bg-muted/40 [&::-webkit-details-marker]:hidden
+    class="list-none cursor-pointer rounded-xl px-5 py-3 hover:bg-muted/40 [&::-webkit-details-marker]:hidden
            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     aria-label={t('journey.journeyLabel', {
       departure: journeyClock(journey.departure.time_planned),
@@ -109,7 +109,7 @@
     </div>
   </summary>
 
-  <ol class="border-t border-border px-4 py-3 space-y-3">
+  <ol class="border-t border-border px-5 py-3 space-y-3">
     {#each journey.legs as leg, index (index)}
       <li>
         {#if leg.type === 'walk'}
@@ -157,7 +157,7 @@
               {#if leg.to.platform}<span class="text-xs text-muted-foreground">· {t('journey.platform', { platform: leg.to.platform })}</span>{/if}
             </p>
             {#if notices.length > 0}
-              <div class="rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2">
+              <div class="rounded-lg border border-acute-border bg-acute-surface px-3 py-2">
                 <p class="flex items-center gap-1.5 text-xs font-semibold">
                   <TriangleAlert class="size-3.5 text-destructive" aria-hidden="true" />{t('journey.disruptionsOnLeg')}
                 </p>

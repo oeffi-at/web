@@ -48,7 +48,7 @@
   {/if}
   <!-- Status + Grund: die eigentliche Nutzerinformation, deshalb zuerst. -->
   {#if meta?.status || meta?.reason}
-    <div class="rounded-lg border border-border bg-muted p-3 space-y-1">
+    <div class="rounded-lg border border-border bg-surface-inset p-3 space-y-1">
       {#if meta.status}
         <p class="text-sm font-semibold" lang="de">{meta.status}</p>
       {/if}
@@ -82,7 +82,7 @@
 
   <!-- Bewusst eigener Block mit eigener Beschriftung: das ist der geplante
        Wartungstermin, nicht der Zeitraum der Störung. -->
-  <div class="rounded-lg bg-muted border border-border p-2.5">
+  <div class="rounded-lg bg-surface-inset border border-border p-3">
     <p class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">
       {t('disruption.elevatorServiceWindow')}
     </p>

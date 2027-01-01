@@ -44,7 +44,7 @@
       <button
         type="button"
         onclick={() => onRemove(item.key)}
-        class="inline-flex items-center gap-1 h-9 rounded-full border border-border bg-muted/60 pl-2.5 pr-1.5
+        class="inline-flex items-center gap-1 h-9 rounded-full border border-transparent bg-control shadow-control pl-2.5 pr-1.5
                text-xs font-medium text-foreground cursor-pointer font-[inherit]
                hover:bg-muted transition-colors
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

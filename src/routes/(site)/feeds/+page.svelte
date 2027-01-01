@@ -16,7 +16,7 @@
   ]
 </script>
 <MetaTags title={tMeta('support.feedsTitle')} description={tMeta('support.feedsIntro')} canonical={canonicalUrl('/feeds')} />
-<div class="max-w-3xl mx-auto space-y-5 pb-6">
+<div class="max-w-3xl mx-auto space-y-5 pb-5">
   <PageIntro heading={t('support.feedsTitle')} />
   <p class="text-muted-foreground">{t('support.feedsIntro')}</p>
   <ul class="space-y-3">

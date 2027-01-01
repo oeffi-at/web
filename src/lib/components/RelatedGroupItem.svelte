@@ -40,7 +40,7 @@
 {@render item(group.lead, count > 0 || group.incidentMembers.length > 0 ? group.lines : undefined)}
 
 {#if count > 0}
-  <div class="pl-4">
+  <div class="pl-5">
     <button
       type="button"
       onclick={() => (expanded = !expanded)}

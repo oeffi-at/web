@@ -2,114 +2,171 @@
 	"color": {
 		"$type": "color",
 		"background": {
-			"$value": "#F7F9FA"
+			"$value": "#F6F2EC"
 		},
 		"foreground": {
-			"$value": "#111820"
+			"$value": "#1F1B18"
 		},
 		"card": {
-			"$value": "#FFFFFF"
+			"$value": "#FFFDFA",
+			"$description": "Karten ohne Rahmen, mit weichem Schatten."
 		},
 		"card-foreground": {
-			"$value": "#111820"
+			"$value": "{color.foreground}"
 		},
 		"popover": {
-			"$value": "#FFFFFF"
+			"$value": "#FFFDFA"
 		},
 		"popover-foreground": {
-			"$value": "#111820"
+			"$value": "{color.foreground}"
 		},
-		"primary": {
-			"$value": "#14181D",
-			"$description": "Dunkel-neutral: Buttons sind dunkel mit hellem Text, nicht farbig."
+		"surface-inset": {
+			"$value": "#F6F2EC",
+			"$description": "Fläche innerhalb einer Karte."
 		},
-		"primary-foreground": {
-			"$value": "#FFFFFF"
+		"acute-surface": {
+			"$value": "#FBE8E5",
+			"$description": "Fläche für akute Störungen auf der Website."
 		},
-		"secondary": {
-			"$value": "oklch(0.967 0.001 286.375)"
-		},
-		"secondary-foreground": {
-			"$value": "#111820"
+		"acute-border": {
+			"$value": "#F3CBC6"
 		},
 		"muted": {
-			"$value": "#EEF2F4"
+			"$value": "#E9E2D9",
+			"$description": "Abgesetzte Fläche: Segmentschalter, aktive Navigation, Platzhalter."
 		},
 		"muted-foreground": {
-			"$value": "#5F6B75"
+			"$value": "#67605A"
+		},
+		"secondary": {
+			"$value": "{color.muted}"
+		},
+		"secondary-foreground": {
+			"$value": "{color.foreground}"
 		},
 		"accent": {
-			"$value": "#EEF2F4",
-			"$description": "Neutral wie --muted. Blau gibt es nur in --link."
+			"$value": "{color.muted}",
+			"$description": "Hover und Auswahl in Menüs, gleich wie muted."
 		},
 		"accent-foreground": {
-			"$value": "#111820"
+			"$value": "{color.foreground}"
+		},
+		"primary": {
+			"$value": "#1F1B18",
+			"$description": "Knöpfe, Links und aktive Navigation: fast schwarz, damit nur Linien und Meldungen Farbe tragen."
+		},
+		"primary-foreground": {
+			"$value": "#FFFDFA"
+		},
+		"primary-container": {
+			"$value": "#E9E2D9",
+			"$description": "Ruhige Fläche hinter Ausgewähltem, gleich wie muted."
+		},
+		"primary-container-foreground": {
+			"$value": "#1F1B18"
+		},
+		"link": {
+			"$value": "{color.primary}"
+		},
+		"brand": {
+			"$value": "#E31B36",
+			"$description": "Rot der Wortmarke."
 		},
 		"destructive": {
-			"$value": "#C40A2D",
-			"$description": "Exklusiv für Akut/Betroffen. Hell: dunkel genug für kleinen roten Text auf bg-destructive/10 (4,8:1, WCAG AA)."
+			"$value": "#A80E1A",
+			"$description": "Exklusiv für Akut/Betroffen."
 		},
 		"success": {
-			"$value": "#08804A",
-			"$description": "Hell: grüner Text auf Weiß erreicht 5,0:1 (WCAG AA)."
+			"$value": "#1D6B3E"
 		},
 		"success-foreground": {
 			"$value": "#FFFFFF"
 		},
 		"border": {
-			"$value": "#DCE3E8"
+			"$value": "#ECE5DC",
+			"$description": "Trennlinie in Listen."
 		},
 		"control-border": {
-			"$value": "#7A858F",
-			"$description": "Rand abgewählter Bedienelemente, mindestens 3:1 gegen muted, card und popover."
+			"$value": "#857D75",
+			"$description": "Rand von Bedienelementen, mindestens 3:1 gegen background, card und muted."
 		},
 		"input": {
-			"$value": "#DCE3E8"
+			"$value": "#D9D2CA",
+			"$description": "Rand von Eingabefeldern."
 		},
 		"ring": {
-			"$value": "oklch(0.705 0.015 286.067)"
+			"$value": "{color.control-border}",
+			"$description": "Fokusrahmen."
 		},
-		"brand": {
-			"$value": "#E31B36",
-			"$description": "Rote Markenfarbe für Wortmarke und aktive Navigation."
+		"notice-construction": {
+			"$value": "#9A4708"
 		},
-		"link": {
-			"$value": "#086B91",
-			"$description": "Nur für echte Links, keine Flächenfarbe."
+		"notice-elevator": {
+			"$value": "#0F6A66"
+		},
+		"notice-stop-change": {
+			"$value": "#5A544E"
+		},
+		"notice-planned": {
+			"$value": "#4B4FA8"
+		},
+		"tile-acute": {
+			"$value": "#D5121E",
+			"$description": "Symbolkacheln: weißes Symbol auf der Farbe."
+		},
+		"tile-construction": {
+			"$value": "#C25C12"
+		},
+		"tile-elevator": {
+			"$value": "#17857F"
+		},
+		"tile-stop-change": {
+			"$value": "#756D65"
+		},
+		"tile-planned": {
+			"$value": "#6266C4"
+		},
+		"tile-success": {
+			"$value": "#2A8A50"
+		},
+		"tile-primary": {
+			"$value": "#1F1B18"
+		},
+		"switch-off": {
+			"$value": "#CFC7BD",
+			"$description": "Ausgeschalteter Schalter. Eingeschaltet: tile-success."
+		},
+		"segment-active": {
+			"$value": "#FFFDFA",
+			"$description": "Gewählter Teil eines Segmentschalters, der auf muted liegt."
+		},
+		"floating": {
+			"$value": "#FFFDFAD9",
+			"$description": "Schwebende Navigation und runde Knöpfe, leicht durchscheinend (#rrggbbaa)."
 		},
 		"surface-1": {
 			"$value": "{color.background}"
 		},
 		"surface-2": {
-			"$value": "#FFFFFF",
-			"$description": "Panels und Karten. Eigener Wert statt --card, das in Dark fast auf --background liegt und keine Elevation erzeugt."
+			"$value": "{color.card}",
+			"$description": "Panels und Karten."
 		},
 		"surface-3": {
-			"$value": "#EEF2F4"
+			"$value": "{color.muted}"
 		},
 		"surface-border": {
 			"$value": "{color.border}"
+		}
+	},
+	"shadow": {
+		"$type": "shadow",
+		"raised": {
+			"$value": "0 1px 2px #5A40200F, 0 5px 21px #5A402012",
+			"$description": "Karten und Listen, statt eines Rahmens."
 		},
-		"notice-construction": {
-			"$value": "#B45309",
-			"$description": "Meldungsarten (NOTICE_GROUP_META in noticeGroups.ts): keine darf mit dem Rot von --destructive verwechselbar sein."
-		},
-		"notice-elevator": {
-			"$value": "#0F766E"
-		},
-		"notice-stop-change": {
-			"$value": "#475569"
-		},
-		"notice-planned": {
-			"$value": "#1D4ED8"
-		},
-		"spot-warm": {
-			"$value": "rgba(227, 27, 54, 0.05)",
-			"$description": "Lichtinsel im Hintergrund, aus --brand abgeleitet. Dark braucht mehr Deckkraft als Light, bleibt aber dezent."
-		},
-		"spot-cool": {
-			"$value": "rgba(8, 107, 145, 0.045)",
-			"$description": "Lichtinsel im Hintergrund, aus --link abgeleitet."
+		"floating": {
+			"$value": "0 1px 3px #5A40201F, 0 13px 34px #5A402033",
+			"$description": "Was über der Seite schwebt: Navigation, Menüs, Dialoge."
 		}
 	}
 }

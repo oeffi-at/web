@@ -80,16 +80,16 @@
   <p class="text-sm text-muted-foreground max-w-prose">{t('operator.subtitle', { name: operator.name, city: cityName() })}</p>
   <div class="flex flex-wrap items-center gap-2 pt-1 text-sm">
     {#if acuteDisruptions.length > 0}
-      <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-destructive/10 text-destructive text-xs font-semibold">
+      <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-acute-surface text-destructive text-xs font-semibold">
         <span class="size-1.5 rounded-full bg-destructive" aria-hidden="true"></span>
         {acuteDisruptions.length === 1 ? t('operator.acuteOne') : t('operator.acute', { count: acuteDisruptions.length })}
       </span>
     {/if}
-    <span class="inline-flex items-center h-7 px-2.5 rounded-full bg-muted text-xs font-medium">
+    <span class="inline-flex items-center h-7 px-2.5 rounded-full bg-control shadow-control text-xs font-medium">
       {counts.total === 1 ? t('operator.countOne') : t('operator.count', { count: counts.total })}
     </span>
     {#if lines.length > 0}
-      <span class="inline-flex items-center h-7 px-2.5 rounded-full bg-muted text-xs font-medium">{t('operator.linesCount', { count: lines.length })}</span>
+      <span class="inline-flex items-center h-7 px-2.5 rounded-full bg-control shadow-control text-xs font-medium">{t('operator.linesCount', { count: lines.length })}</span>
     {/if}
     {#if website}
       <a href={website} target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-link underline text-sm">
@@ -99,7 +99,7 @@
   </div>
 </div>
 
-<h2 class="section-label text-muted-foreground mt-6 mb-2 px-0.5">{t('operator.disruptionsHeading')}</h2>
+<h2 class="section-label text-muted-foreground mt-5 mb-2 px-0.5">{t('operator.disruptionsHeading')}</h2>
 {#if disruptions.length === 0}
   <p class="text-sm text-muted-foreground px-0.5" data-testid="operator-empty">{t('operator.noDisruptions', { name: operator.name })}</p>
 {:else}
@@ -108,7 +108,7 @@
       <AcuteDisruptionsPanel items={acuteDisruptions} preview={5} />
     </div>
   {/if}
-  <div class="mt-5 grid gap-x-7 gap-y-5 lg:grid-cols-2 lg:items-start">
+  <div class="mt-5 grid gap-x-8 gap-y-5 lg:grid-cols-2 lg:items-start">
     {#if stopNoticeBundles.length > 0}
       <section aria-labelledby="operator-stop-notices-heading">
         <h3 id="operator-stop-notices-heading" class="section-label text-muted-foreground mb-2 px-0.5 flex flex-wrap items-center gap-x-1.5">
@@ -130,7 +130,7 @@
           {#each otherGroups as group (group.type)}
             <details class="group/acc" data-testid="operator-notice-group-{group.type}">
               <summary
-                class="flex items-center gap-2.5 px-3.5 py-3 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden
+                class="flex items-center gap-2.5 px-5 py-3 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden
                        hover:bg-muted/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
               >
                 <NoticeTypeIcon type={group.type} decorative />
@@ -173,12 +173,12 @@
 
 <h2 class="section-label text-muted-foreground mt-8 mb-2 px-0.5">{t('operator.statsHeading')}</h2>
 {#if stats}
-  <div class="rounded-xl border border-border bg-card p-4 space-y-4" data-testid="operator-stats">
+  <div class="rounded-xl border border-border bg-card p-5 space-y-5" data-testid="operator-stats">
     <p class="text-2xl font-bold tabular-nums">
       {stats.total === 1 ? t('operator.statsTotalOne') : t('operator.statsTotal', { count: stats.total })}
     </p>
     {#if statsTypes.length > 0}
-      <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {#each statsTypes as b (b.type)}
           <li class="inline-flex items-center gap-1.5">
             <NoticeTypeIcon type={b.type} decorative />

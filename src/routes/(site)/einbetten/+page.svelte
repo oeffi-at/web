@@ -391,7 +391,7 @@
   canonical={canonicalUrl('/einbetten')}
 />
 
-<div class="max-w-6xl mx-auto space-y-5 pb-6">
+<div class="max-w-6xl mx-auto space-y-5 pb-5">
   <PageIntro heading={t('embed.builder.title')} />
   <p class="text-muted-foreground max-w-3xl">
     {t('embed.builder.intro')}
@@ -421,7 +421,7 @@
 
   <div class="grid gap-5 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
     <!-- ── Einstellungen ── -->
-    <div class="space-y-4">
+    <div class="space-y-5">
       <fieldset class="panel space-y-2">
         <legend class="sr-only">{t('embed.builder.what')}</legend>
         <p class="text-sm font-semibold" aria-hidden="true">{t('embed.builder.what')}</p>
@@ -532,7 +532,7 @@
         <div class="space-y-1">
           <label for="embed-theme" class="text-sm font-medium">{t('embed.builder.theme')}</label>
           <!-- E-Paper ist immer Schwarz auf Weiß: Farbschema dort ohne Wirkung. -->
-          <select id="embed-theme" bind:value={theme} disabled={hasFixedTheme(style)} class="w-full min-h-10 rounded-lg border bg-background px-3 text-sm disabled:opacity-50">
+          <select id="embed-theme" bind:value={theme} disabled={hasFixedTheme(style)} class="w-full min-h-10 rounded-lg border bg-control px-3 text-sm disabled:opacity-50">
             <option value="auto">{t('embed.builder.themeAuto')}</option>
             <option value="light">{t('embed.builder.themeLight')}</option>
             <option value="dark">{t('embed.builder.themeDark')}</option>
@@ -542,7 +542,7 @@
 
         <div class="space-y-1">
           <label for="embed-lang" class="text-sm font-medium">{t('embed.builder.language')}</label>
-          <select id="embed-lang" bind:value={lang} class="w-full min-h-10 rounded-lg border bg-background px-3 text-sm">
+          <select id="embed-lang" bind:value={lang} class="w-full min-h-10 rounded-lg border bg-control px-3 text-sm">
             <option value={null}>{t('embed.builder.languageAuto')}</option>
             <option value="de-AT">Deutsch</option>
             <option value="en">English</option>
@@ -596,7 +596,7 @@
         {#if style === 'mix'}
           <div class="space-y-1 pt-1">
             <label for="embed-ubahn" class="text-sm font-medium">{t('embed.builder.ubahnVariant')}</label>
-            <select id="embed-ubahn" bind:value={ubahn} class="w-full min-h-10 rounded-lg border bg-background px-3 text-sm">
+            <select id="embed-ubahn" bind:value={ubahn} class="w-full min-h-10 rounded-lg border bg-control px-3 text-sm">
               <option value="led">{t('embed.builder.styleLed')}</option>
               <option value="segment">{t('embed.builder.styleSegment')}</option>
             </select>
@@ -605,7 +605,7 @@
         {#if usesSegmentPrint({ style, ubahn })}
           <div class="space-y-1 pt-1">
             <label for="embed-side" class="text-sm font-medium">{t('embed.builder.printSide')}</label>
-            <select id="embed-side" bind:value={side} class="w-full min-h-10 rounded-lg border bg-background px-3 text-sm">
+            <select id="embed-side" bind:value={side} class="w-full min-h-10 rounded-lg border bg-control px-3 text-sm">
               <option value="left">{t('embed.builder.printSideLeft')}</option>
               <option value="right">{t('embed.builder.printSideRight')}</option>
             </select>
@@ -615,7 +615,7 @@
         {#if style === 'tram' || style === 'mix'}
           <div class="space-y-1 pt-1">
             <label for="embed-housing" class="text-sm font-medium">{t('embed.builder.housing')}</label>
-            <select id="embed-housing" bind:value={housing} class="w-full min-h-10 rounded-lg border bg-background px-3 text-sm">
+            <select id="embed-housing" bind:value={housing} class="w-full min-h-10 rounded-lg border bg-control px-3 text-sm">
               <option value="red">{t('embed.builder.housingRed')}</option>
               <option value="blue">{t('embed.builder.housingBlue')}</option>
               <option value="grey">{t('embed.builder.housingGrey')}</option>
@@ -626,12 +626,12 @@
     </div>
 
     <!-- ── Vorschau + Code ── -->
-    <div class="space-y-4 min-w-0">
+    <div class="space-y-5 min-w-0">
       <section class="panel space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-semibold">{t('embed.builder.preview')}</h2>
           <div class="flex items-center gap-3">
-            <div class="inline-flex rounded-lg border p-0.5" role="group" aria-label={t('embed.builder.previewWidth')}>
+            <div class="inline-flex rounded-lg border p-1" role="group" aria-label={t('embed.builder.previewWidth')}>
               {#each PREVIEW_WIDTHS as option (option.label)}
                 <button
                   type="button"
@@ -661,7 +661,7 @@
             {/if}
           </div>
         </div>
-        <div class="preview-stage overflow-auto rounded-lg p-3 sm:p-6" class:preview-dark={previewDark}>
+        <div class="preview-stage overflow-auto rounded-lg p-3 sm:p-5" class:preview-dark={previewDark}>
           {#if previewSrc}
             <iframe
               bind:this={previewFrame}
@@ -700,7 +700,7 @@
           readonly
           rows="5"
           aria-label={t('embed.builder.code')}
-          class="w-full rounded-lg border bg-muted/40 p-3 font-mono text-xs leading-relaxed break-all"
+          class="w-full rounded-lg border bg-surface-inset p-3 font-mono text-xs leading-relaxed break-all"
           value={snippet}
           onfocus={(e) => e.currentTarget.select()}
         ></textarea>

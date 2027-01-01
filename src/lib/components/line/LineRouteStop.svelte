@@ -46,7 +46,7 @@
 
   let expanded = $state(false)
 
-  const segmentColor = $derived(affected ? 'var(--destructive)' : lineColor)
+  const segmentColor = $derived(affected ? 'var(--tile-acute)' : lineColor)
 </script>
 
 <li
@@ -62,7 +62,7 @@
   <span
     class="absolute rounded-full border-2 border-background flex items-center justify-center
            {affected ? '-left-[30px] top-0 size-5' : '-left-[26px] top-1 size-3'}"
-    style:background-color={affected ? 'var(--destructive)' : lineColor}
+    style:background-color={affected ? 'var(--tile-acute)' : lineColor}
     aria-hidden="true"
   >
     {#if affected}<span class="text-white font-bold text-xs leading-none">!</span>{/if}

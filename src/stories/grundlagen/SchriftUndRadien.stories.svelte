@@ -10,7 +10,7 @@
     title: 'Grundlagen/Schrift, Abstände und Radien',
     parameters: {
       controls: { disable: true },
-      docs: { description: { component: 'Eine Schrift für alles: Inter. Überschriften und Beschriftungen haben feste Stile (`page-title`, `section-label`, `eyebrow`), damit sie auf jeder Seite gleich aussehen. Alle Radien leiten sich vom Grundradius `--radius` ab.\n\n**Nicht so:** Schriftgrößen in Pixel direkt in eine Komponente schreiben.' } },
+      docs: { description: { component: 'Eine Schrift für alles: Inter. Überschriften und Beschriftungen haben feste Stile (`page-title`, `section-label`, `eyebrow`), damit sie auf jeder Seite gleich aussehen. Radien haben benannte Stufen von `rounded-xs` bis `rounded-2xl`.\n\n**Nicht so:** Schriftgrößen in Pixel direkt in eine Komponente schreiben.' } },
     },
   })
   /** Einträge einer Token-Gruppe ohne `$type` und `$description`. */
@@ -18,7 +18,7 @@
   type TextToken = { $value: { fontSize: string; fontWeight: number; lineHeight: number; letterSpacing: string }; $description: string }
   const text = entries<TextToken>(scale.text)
   const space = entries<{ $value: string }>(scale.space)
-  const radii = entries<{ $value: number }>(scale.radius)
+  const radii = entries<{ $value: string }>(scale.radius)
 </script>
 
 <Story name="Schriftstile" asChild>
@@ -50,7 +50,7 @@
 <Story name="Radien" asChild>
   <div class="radii">
     {#each radii as [name, { $value }] (name)}
-      <div><span style:border-radius={`calc(var(--radius) * ${$value})`}></span><code>{name}</code></div>
+      <div><span style:border-radius={$value}></span><code>{name}</code></div>
     {/each}
   </div>
 </Story>

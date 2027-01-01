@@ -2,103 +2,151 @@
 	"color": {
 		"$type": "color",
 		"background": {
-			"$value": "oklch(14.1% .005 285.823)"
+			"$value": "#171412"
 		},
 		"foreground": {
-			"$value": "#f4f5f6"
+			"$value": "#F5EFE8"
 		},
 		"card": {
-			"$value": "#15181c"
+			"$value": "#25211E"
 		},
 		"card-foreground": {
-			"$value": "#f4f5f6"
+			"$value": "{color.foreground}"
 		},
 		"popover": {
-			"$value": "#181b20"
+			"$value": "#25211E"
 		},
 		"popover-foreground": {
-			"$value": "#f4f5f6"
+			"$value": "{color.foreground}"
 		},
-		"primary": {
-			"$value": "#f4f5f6"
+		"surface-inset": {
+			"$value": "#322D29"
 		},
-		"primary-foreground": {
-			"$value": "#111317"
+		"acute-surface": {
+			"$value": "#301D1B"
 		},
-		"secondary": {
-			"$value": "oklch(0.274 0.006 0)"
-		},
-		"secondary-foreground": {
-			"$value": "#f4f5f6"
+		"acute-border": {
+			"$value": "#5A302C"
 		},
 		"muted": {
-			"$value": "#20242a"
+			"$value": "#3A342F"
 		},
 		"muted-foreground": {
-			"$value": "#a4abb3"
+			"$value": "#B9B0A6"
+		},
+		"secondary": {
+			"$value": "{color.muted}"
+		},
+		"secondary-foreground": {
+			"$value": "{color.foreground}"
 		},
 		"accent": {
-			"$value": "#272c32"
+			"$value": "{color.muted}"
 		},
 		"accent-foreground": {
-			"$value": "#f4f5f6"
+			"$value": "{color.foreground}"
 		},
-		"destructive": {
-			"$value": "#ff5268"
+		"primary": {
+			"$value": "#F5EFE8"
 		},
-		"success": {
-			"$value": "#43b581"
+		"primary-foreground": {
+			"$value": "#1F1B18"
 		},
-		"success-foreground": {
-			"$value": "#06180F"
+		"primary-container": {
+			"$value": "#3A342F"
 		},
-		"border": {
-			"$value": "#30353c"
+		"primary-container-foreground": {
+			"$value": "#F5EFE8"
 		},
-		"control-border": {
-			"$value": "#717982"
-		},
-		"input": {
-			"$value": "#383e46"
-		},
-		"ring": {
-			"$value": "oklch(0.552 0.016 0)"
+		"link": {
+			"$value": "{color.primary}"
 		},
 		"brand": {
 			"$value": "#E31B36"
 		},
-		"link": {
-			"$value": "#69bde0"
+		"destructive": {
+			"$value": "#FFA59C"
+		},
+		"success": {
+			"$value": "#7FD3A0"
+		},
+		"success-foreground": {
+			"$value": "#171412"
+		},
+		"border": {
+			"$value": "#38322D"
+		},
+		"control-border": {
+			"$value": "#8F867C"
+		},
+		"input": {
+			"$value": "#4A433C"
+		},
+		"ring": {
+			"$value": "{color.control-border}"
+		},
+		"notice-construction": {
+			"$value": "#F5AB72"
+		},
+		"notice-elevator": {
+			"$value": "#7FD0CA"
+		},
+		"notice-stop-change": {
+			"$value": "#C4BBB0"
+		},
+		"notice-planned": {
+			"$value": "#B3B6F5"
+		},
+		"tile-acute": {
+			"$value": "#D5303A"
+		},
+		"tile-construction": {
+			"$value": "#C25C12"
+		},
+		"tile-elevator": {
+			"$value": "#17857F"
+		},
+		"tile-stop-change": {
+			"$value": "#756D65"
+		},
+		"tile-planned": {
+			"$value": "#6266C4"
+		},
+		"tile-success": {
+			"$value": "#2A8A50"
+		},
+		"tile-primary": {
+			"$value": "#5A5149"
+		},
+		"switch-off": {
+			"$value": "#5A5149"
+		},
+		"segment-active": {
+			"$value": "#5A5149"
+		},
+		"floating": {
+			"$value": "#322D29E0"
 		},
 		"surface-1": {
 			"$value": "{color.background}"
 		},
 		"surface-2": {
-			"$value": "#1B1F25"
+			"$value": "{color.card}"
 		},
 		"surface-3": {
-			"$value": "#262B32"
+			"$value": "{color.muted}"
 		},
 		"surface-border": {
 			"$value": "{color.border}"
+		}
+	},
+	"shadow": {
+		"$type": "shadow",
+		"raised": {
+			"$value": "0 1px 2px #00000033"
 		},
-		"notice-construction": {
-			"$value": "#F59E0B"
-		},
-		"notice-elevator": {
-			"$value": "#2DD4BF"
-		},
-		"notice-stop-change": {
-			"$value": "#94A3B8"
-		},
-		"notice-planned": {
-			"$value": "#60A5FA"
-		},
-		"spot-warm": {
-			"$value": "rgba(227, 27, 54, 0.16)"
-		},
-		"spot-cool": {
-			"$value": "rgba(46, 144, 194, 0.14)"
+		"floating": {
+			"$value": "0 1px 3px #00000066, 0 13px 34px #00000088"
 		}
 	}
 }

@@ -210,7 +210,7 @@
 
 <h1 class="sr-only">{t('monitor.title')}</h1>
 
-<div class="space-y-4">
+<div class="space-y-5">
   <div class="space-y-1 pb-1">
     <p class="eyebrow">{t('nav.monitor')}</p>
     <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">{t('monitor.welcomeTitle')}</h2>
@@ -231,7 +231,7 @@
     </div>
     <Button
       variant="outline"
-      class="h-14 px-4 shrink-0"
+      class="h-14 px-5 shrink-0"
       onclick={locateNearby}
       disabled={nearbyState === 'locating' || nearbyState === 'loading'}
     >
@@ -248,7 +248,7 @@
 
   {#if search.trim().length >= MIN_QUERY_LENGTH || searchError}
     {#if searchError}
-      <div role="alert" class="rounded-md border border-destructive p-4 text-sm text-destructive">{t(searchError)}</div>
+      <div role="alert" class="rounded-md border border-destructive p-5 text-sm text-destructive">{t(searchError)}</div>
     {:else if searching}
       <div class="space-y-2" aria-live="polite">
         <span class="sr-only">{t('monitor.searching')}</span>
@@ -257,7 +257,7 @@
         {/each}
       </div>
     {:else if results.length === 0}
-      <p aria-live="polite" class="text-muted-foreground text-sm py-6 text-center">{t('monitor.noResults')}</p>
+      <p aria-live="polite" class="text-muted-foreground text-sm py-5 text-center">{t('monitor.noResults')}</p>
     {:else}
       <ul class="space-y-2">
         {#each results as station (station.id)}
@@ -265,7 +265,7 @@
             <button
               type="button"
               onclick={() => openStation(station)}
-              class="w-full text-left min-h-11 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5
+              class="w-full text-left min-h-11 rounded-lg border border-border bg-card px-3.5 py-2.5
                      hover:bg-muted transition-colors cursor-pointer font-[inherit]
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
@@ -287,7 +287,7 @@
               <button
                 type="button"
                 onclick={() => openStation(station)}
-                class="w-full min-h-14 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5
+                class="w-full min-h-14 rounded-lg border border-border bg-card px-3.5 py-2.5
                        hover:bg-muted transition-colors cursor-pointer font-[inherit] text-left
                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
@@ -310,7 +310,7 @@
           {/each}
         </ul>
       {:else if messageKey}
-        <div class="rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
+        <div class="rounded-lg border border-border bg-card px-5 py-3 text-sm text-muted-foreground">
           <p>{t(messageKey)}</p>
           {#if !['locating', 'loading'].includes(nearbyState)}
             <button
@@ -323,7 +323,7 @@
       {/if}
     </section>
   {:else}
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
       <div class="space-y-2">
         <p class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t('monitor.recentHeading')}</p>
         {#if recentSearches.length === 0}
@@ -385,7 +385,7 @@
                     type="button"
                     onclick={() => removeFavoriteEntry(favorite.id)}
                     aria-label={t('monitor.removeFavorite', { name: favorite.name })}
-                    class="shrink-0 size-11 rounded-lg bg-muted border-none cursor-pointer flex items-center justify-center text-muted-foreground
+                    class="shrink-0 size-11 rounded-full bg-control shadow-control border-none cursor-pointer flex items-center justify-center text-muted-foreground
                            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   ><X class="size-4" aria-hidden="true" /></button>
                 {/if}

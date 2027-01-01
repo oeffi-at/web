@@ -24,24 +24,23 @@
      Rand, dass es weitergeht (ScrollFade). Passt alles hinein (breitere
      Handys), ist die Leiste nur so breit wie ihre Einträge und steht mittig,
      statt rechts eine leere Fläche zu lassen. Der aktive Eintrag ist eine
-     hellrote Pill. `data-bottom-nav` misst der Homescreen-Hinweis, um nicht
+     ruhige Pill, Rot bleibt den Störungen vorbehalten. `data-bottom-nav` misst der Homescreen-Hinweis, um nicht
      darüber zu liegen. -->
 <nav data-bottom-nav
   aria-label={t('nav.label')}
   class="sm:hidden fixed z-40 left-3 right-3 mx-auto w-fit max-w-[calc(100%-1.5rem)]
          bottom-[calc(env(safe-area-inset-bottom,0px)+0.5rem)]
-         rounded-[1.75rem] border border-border/70 bg-background/95 backdrop-blur-md
-         shadow-[0_8px_28px_-8px_rgb(15_23_42/0.28)] overflow-hidden"
+         rounded-full bg-floating backdrop-blur-md shadow-floating overflow-hidden"
 >
-  <ScrollFade class="flex items-stretch gap-1 p-1.5" fadeFrom="var(--background)">
+  <ScrollFade class="flex items-stretch gap-1 p-1" fadeFrom="var(--card)">
     {#each navItems as { href, active, label, Icon } (href)}
       <a
         {href}
         aria-current={active ? 'page' : undefined}
         class="flex flex-col items-center justify-center gap-[3px] no-underline shrink-0
-               min-h-12 w-[4.6rem] px-1 py-1 transition-colors rounded-[1.35rem]
+               min-h-12 w-[4.6rem] px-1 py-1 transition-colors rounded-full
                focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring
-               {active ? 'text-destructive font-semibold bg-destructive/10' : 'text-muted-foreground'}"
+               {active ? 'text-foreground font-semibold bg-muted' : 'text-muted-foreground'}"
       >
         <Icon class="size-[22px]" aria-hidden="true" />
         <span class="max-w-full truncate text-xs font-medium">{label()}</span>

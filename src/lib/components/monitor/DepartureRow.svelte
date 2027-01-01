@@ -63,7 +63,7 @@
   const laterDepartures = $derived(platform.departures.slice(1))
 </script>
 
-<div class="px-3.5 py-3 flex items-center gap-3">
+<div class="px-5 py-3 flex items-center gap-3">
   {#if isNightLine(platform.line_name)}
     <span class="relative inline-flex shrink-0">
       <LineBadge marker line={platform.line_name} size="md" />
@@ -98,8 +98,8 @@
              aria-label für Screenreader. -->
         <a
           href={lineAlerts.length === 1 ? cityHref(`/stoerung/${lineAlerts[0].id}`) : cityHref(`/linie/${lineNameToSlug(platform.line_name)}`)}
-          class="relative after:absolute after:-inset-x-1 after:-inset-y-3 inline-flex items-center gap-1 rounded-full border border-border bg-muted
-                 px-1.5 py-0.5 text-xs font-medium text-foreground hover:bg-muted/80
+          class="relative after:absolute after:-inset-x-1 after:-inset-y-3 inline-flex items-center gap-1 rounded-full border border-border bg-surface-inset
+                 px-1.5 py-0.5 text-xs font-medium text-foreground hover:bg-surface-inset/80
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           aria-label={t(lineAlerts.length === 1 ? 'monitor.lineAlertsOne' : 'monitor.lineAlerts', { count: lineAlerts.length }) + ': ' + alertTypes.map(type => NOTICE_GROUP_META[type].label()).join(', ')}
         >

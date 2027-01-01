@@ -58,11 +58,11 @@
 </script>
 
 <section
-  class="rounded-2xl border border-destructive/20 bg-destructive/5 dark:bg-destructive/10 p-2.5 sm:p-3"
+  class="rounded-xl border border-acute-border bg-acute-surface p-2"
   aria-label={heading}
   data-testid="acute-panel"
 >
-  <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-1 pb-2.5 pt-0.5">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 pb-2 pt-1">
     <h2 class="flex items-center gap-2 m-0 text-base font-semibold text-destructive">
       <span class="relative flex size-2.5" aria-hidden="true">
         <span class="absolute inset-0 rounded-full bg-destructive/30 scale-150"></span>

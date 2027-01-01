@@ -235,7 +235,7 @@
 </div>
 
 {#if pending}
-  <section class="mt-6 rounded-xl border-2 border-primary bg-card p-4 space-y-3" aria-labelledby="settings-preview" data-testid="settings-preview">
+  <section class="mt-5 rounded-xl border-2 border-primary bg-card p-5 space-y-3" aria-labelledby="settings-preview" data-testid="settings-preview">
     <h2 id="settings-preview" tabindex="-1" bind:this={previewHeading} class="font-semibold focus:outline-none">{t('settings.previewHeading')}</h2>
     <ul class="text-sm list-disc pl-5 space-y-0.5">
       <li>{count(pending.myLines.length, 'settings.previewLinesOne', 'settings.previewLines')}{#if pending.myLines.length > 0}: {pending.myLines.join(', ')}{/if}</li>
@@ -253,9 +253,9 @@
   </section>
 {/if}
 
-<section class="mt-6 space-y-2" aria-labelledby="settings-lines">
+<section class="mt-5 space-y-2" aria-labelledby="settings-lines">
   <h2 id="settings-lines" class="section-label text-muted-foreground px-0.5">{t('settings.myLinesHeading')}</h2>
-  <div class="rounded-xl border border-border bg-card p-4" data-testid="settings-my-lines">
+  <div class="rounded-xl border border-border bg-card p-5" data-testid="settings-my-lines">
     {#if myLines.lines.length === 0}
       <p class="text-sm text-muted-foreground">{t('settings.myLinesEmpty')}</p>
     {:else}
@@ -276,9 +276,9 @@
   </div>
 </section>
 
-<section class="mt-6 space-y-2" aria-labelledby="settings-stations">
+<section class="mt-5 space-y-2" aria-labelledby="settings-stations">
   <h2 id="settings-stations" class="section-label text-muted-foreground px-0.5">{t('settings.stationsHeading')}</h2>
-  <div class="rounded-xl border border-border bg-card p-4 text-sm" data-testid="settings-stations">
+  <div class="rounded-xl border border-border bg-card p-5 text-sm" data-testid="settings-stations">
     {#if favorites.length === 0}
       <p class="text-muted-foreground">{t('settings.stationsEmpty')}</p>
     {:else}
@@ -304,9 +304,9 @@
   </div>
 </section>
 
-<section class="mt-6 space-y-2" aria-labelledby="settings-appearance">
+<section class="mt-5 space-y-2" aria-labelledby="settings-appearance">
   <h2 id="settings-appearance" class="section-label text-muted-foreground px-0.5">{t('settings.appearanceHeading')}</h2>
-  <div class="rounded-xl border border-border bg-card p-4 space-y-4 text-sm" data-testid="settings-appearance">
+  <div class="rounded-xl border border-border bg-card p-5 space-y-5 text-sm" data-testid="settings-appearance">
     <fieldset>
       <legend class="font-medium mb-1">{t('settings.languageLabel')}</legend>
       <div class="flex flex-wrap gap-x-5">
@@ -332,9 +332,9 @@
   </div>
 </section>
 
-<section class="mt-6 space-y-2" aria-labelledby="settings-export">
+<section class="mt-5 space-y-2" aria-labelledby="settings-export">
   <h2 id="settings-export" class="section-label text-muted-foreground px-0.5">{t('settings.exportHeading')}</h2>
-  <div class="rounded-xl border border-border bg-card p-4 space-y-3">
+  <div class="rounded-xl border border-border bg-card p-5 space-y-3">
     <p class="text-sm text-muted-foreground max-w-prose">{t('settings.exportText')} <a href="/hilfe/meine-linien" class="text-link underline">{t('settings.helpLink')}</a></p>
     <label class="flex items-center gap-2 text-sm min-h-11">
       <input type="checkbox" bind:checked={includeRecent} class="size-4 accent-primary" data-testid="settings-include-recent" />
@@ -362,9 +362,9 @@
   </div>
 </section>
 
-<section class="mt-6 space-y-2" aria-labelledby="settings-import">
+<section class="mt-5 space-y-2" aria-labelledby="settings-import">
   <h2 id="settings-import" class="section-label text-muted-foreground px-0.5">{t('settings.importHeading')}</h2>
-  <div class="rounded-xl border border-border bg-card p-4 space-y-3">
+  <div class="rounded-xl border border-border bg-card p-5 space-y-3">
     <p class="text-sm text-muted-foreground max-w-prose">{t('settings.importText')}</p>
     <label class={buttonClass}>
       <Upload class="size-4" aria-hidden="true" />{t('settings.importFile')}
@@ -380,15 +380,15 @@
   </div>
 </section>
 
-<div aria-live="polite" class="mt-4 min-h-6">
+<div aria-live="polite" class="mt-5 min-h-6">
   {#if message}
     <p class="text-sm {message.kind === 'error' ? 'text-destructive' : 'text-success'}" data-testid="settings-message">{message.text}</p>
   {/if}
 </div>
 
-<section class="mt-6 space-y-2" aria-labelledby="settings-storage">
+<section class="mt-5 space-y-2" aria-labelledby="settings-storage">
   <h2 id="settings-storage" class="section-label text-muted-foreground px-0.5">{t('settings.storageHeading')}</h2>
-  <div class="rounded-xl border border-border bg-card p-4 space-y-3 text-sm" data-testid="settings-storage">
+  <div class="rounded-xl border border-border bg-card p-5 space-y-3 text-sm" data-testid="settings-storage">
     {#if persisted === true}
       <p class="flex items-center gap-2"><ShieldCheck class="size-4 text-success shrink-0" aria-hidden="true" />{t('settings.storagePersisted')}</p>
     {:else}
@@ -401,9 +401,9 @@
   </div>
 </section>
 
-<section class="mt-6 space-y-2" aria-labelledby="settings-more">
+<section class="mt-5 space-y-2" aria-labelledby="settings-more">
   <h2 id="settings-more" class="section-label text-muted-foreground px-0.5">{t('settings.moreHeading')}</h2>
-  <div class="rounded-xl border border-border bg-card p-4 space-y-2 text-sm" data-testid="settings-more">
+  <div class="rounded-xl border border-border bg-card p-5 space-y-2 text-sm" data-testid="settings-more">
     {#if recentCount === 0 && confirmedCount === 0}
       <p class="text-muted-foreground">{t('settings.moreNone')}</p>
     {/if}
@@ -419,7 +419,7 @@
   </div>
 </section>
 
-<section class="mt-6 space-y-2" aria-labelledby="settings-delete">
+<section class="mt-5 space-y-2" aria-labelledby="settings-delete">
   <h2 id="settings-delete" class="section-label text-muted-foreground px-0.5">{t('settings.deleteHeading')}</h2>
   <p class="text-sm text-muted-foreground max-w-prose px-0.5">{t('settings.deleteText')}</p>
   <LocalDataReset />

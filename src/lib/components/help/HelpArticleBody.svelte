@@ -74,7 +74,7 @@
       {#each faq as item}<div><dt class="font-medium">{t(`support.faq${item}Q`)}</dt><dd class="mt-1 text-sm text-muted-foreground">{t(`support.faq${item}A`)}{#if item === 'Ended'} <a href={cityHref('/archiv')} class="text-link underline">{t('support.faqEndedLink')}</a>{/if}</dd></div>{/each}
     </dl>
   {:else if id === 'glossar'}
-    <dl class="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+    <dl class="grid gap-x-5 gap-y-3 sm:grid-cols-2">
       {#each glossary as term}<div><dt class="font-medium">{t(`support.term${term}`)}</dt><dd class="text-sm text-muted-foreground">{t(`support.term${term}Text`)}</dd></div>{/each}
     </dl>
   {:else if id === 'problem-melden'}

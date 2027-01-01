@@ -8,86 +8,123 @@
 :root {
 	/* Inter in der variablen Fassung. */
 	--font-family: 'Inter Variable', sans-serif;
-	/* Grundradius. Die Stufen sm bis 4xl leitet layout.css daraus ab. */
-	--radius: 0.45rem;
-	--background: #F7F9FA;
-	--foreground: #111820;
-	--card: #FFFFFF;
-	--card-foreground: #111820;
-	--popover: #FFFFFF;
-	--popover-foreground: #111820;
-	/* Dunkel-neutral: Buttons sind dunkel mit hellem Text, nicht farbig. */
-	--primary: #14181D;
-	--primary-foreground: #FFFFFF;
-	--secondary: oklch(0.967 0.001 286.375);
-	--secondary-foreground: #111820;
-	--muted: #EEF2F4;
-	--muted-foreground: #5F6B75;
-	/* Neutral wie --muted. Blau gibt es nur in --link. */
-	--accent: #EEF2F4;
-	--accent-foreground: #111820;
-	/* Exklusiv für Akut/Betroffen. Hell: dunkel genug für kleinen roten Text auf bg-destructive/10 (4,8:1, WCAG AA). */
-	--destructive: #C40A2D;
-	/* Hell: grüner Text auf Weiß erreicht 5,0:1 (WCAG AA). */
-	--success: #08804A;
-	--success-foreground: #FFFFFF;
-	--border: #DCE3E8;
-	/* Rand abgewählter Bedienelemente, mindestens 3:1 gegen muted, card und popover. */
-	--control-border: #7A858F;
-	--input: #DCE3E8;
-	--ring: oklch(0.705 0.015 286.067);
-	/* Rote Markenfarbe für Wortmarke und aktive Navigation. */
+	--background: #F6F2EC;
+	--foreground: #1F1B18;
+	/* Karten ohne Rahmen, mit weichem Schatten. */
+	--card: #FFFDFA;
+	--card-foreground: var(--foreground);
+	--popover: #FFFDFA;
+	--popover-foreground: var(--foreground);
+	/* Fläche innerhalb einer Karte. */
+	--surface-inset: #F6F2EC;
+	/* Fläche für akute Störungen auf der Website. */
+	--acute-surface: #FBE8E5;
+	--acute-border: #F3CBC6;
+	/* Abgesetzte Fläche: Segmentschalter, aktive Navigation, Platzhalter. */
+	--muted: #E9E2D9;
+	--muted-foreground: #67605A;
+	--secondary: var(--muted);
+	--secondary-foreground: var(--foreground);
+	/* Hover und Auswahl in Menüs, gleich wie muted. */
+	--accent: var(--muted);
+	--accent-foreground: var(--foreground);
+	/* Knöpfe, Links und aktive Navigation: fast schwarz, damit nur Linien und Meldungen Farbe tragen. */
+	--primary: #1F1B18;
+	--primary-foreground: #FFFDFA;
+	/* Ruhige Fläche hinter Ausgewähltem, gleich wie muted. */
+	--primary-container: #E9E2D9;
+	--primary-container-foreground: #1F1B18;
+	--link: var(--primary);
+	/* Rot der Wortmarke. */
 	--brand: #E31B36;
-	/* Nur für echte Links, keine Flächenfarbe. */
-	--link: #086B91;
+	/* Exklusiv für Akut/Betroffen. */
+	--destructive: #A80E1A;
+	--success: #1D6B3E;
+	--success-foreground: #FFFFFF;
+	/* Trennlinie in Listen. */
+	--border: #ECE5DC;
+	/* Rand von Bedienelementen, mindestens 3:1 gegen background, card und muted. */
+	--control-border: #857D75;
+	/* Rand von Eingabefeldern. */
+	--input: #D9D2CA;
+	/* Fokusrahmen. */
+	--ring: var(--control-border);
+	--notice-construction: #9A4708;
+	--notice-elevator: #0F6A66;
+	--notice-stop-change: #5A544E;
+	--notice-planned: #4B4FA8;
+	/* Symbolkacheln: weißes Symbol auf der Farbe. */
+	--tile-acute: #D5121E;
+	--tile-construction: #C25C12;
+	--tile-elevator: #17857F;
+	--tile-stop-change: #756D65;
+	--tile-planned: #6266C4;
+	--tile-success: #2A8A50;
+	--tile-primary: #1F1B18;
+	/* Ausgeschalteter Schalter. Eingeschaltet: tile-success. */
+	--switch-off: #CFC7BD;
+	/* Gewählter Teil eines Segmentschalters, der auf muted liegt. */
+	--segment-active: #FFFDFA;
+	/* Schwebende Navigation und runde Knöpfe, leicht durchscheinend (#rrggbbaa). */
+	--floating: #FFFDFAD9;
 	--surface-1: var(--background);
-	/* Panels und Karten. Eigener Wert statt --card, das in Dark fast auf --background liegt und keine Elevation erzeugt. */
-	--surface-2: #FFFFFF;
-	--surface-3: #EEF2F4;
+	/* Panels und Karten. */
+	--surface-2: var(--card);
+	--surface-3: var(--muted);
 	--surface-border: var(--border);
-	/* Meldungsarten (NOTICE_GROUP_META in noticeGroups.ts): keine darf mit dem Rot von --destructive verwechselbar sein. */
-	--notice-construction: #B45309;
-	--notice-elevator: #0F766E;
-	--notice-stop-change: #475569;
-	--notice-planned: #1D4ED8;
-	/* Lichtinsel im Hintergrund, aus --brand abgeleitet. Dark braucht mehr Deckkraft als Light, bleibt aber dezent. */
-	--spot-warm: rgba(227, 27, 54, 0.05);
-	/* Lichtinsel im Hintergrund, aus --link abgeleitet. */
-	--spot-cool: rgba(8, 107, 145, 0.045);
+	/* Karten und Listen, statt eines Rahmens. */
+	--elevation-raised: 0 1px 2px #5A40200F, 0 5px 21px #5A402012;
+	/* Was über der Seite schwebt: Navigation, Menüs, Dialoge. */
+	--elevation-floating: 0 1px 3px #5A40201F, 0 13px 34px #5A402033;
 }
 
 .dark {
-	--background: oklch(14.1% .005 285.823);
-	--foreground: #f4f5f6;
-	--card: #15181c;
-	--card-foreground: #f4f5f6;
-	--popover: #181b20;
-	--popover-foreground: #f4f5f6;
-	--primary: #f4f5f6;
-	--primary-foreground: #111317;
-	--secondary: oklch(0.274 0.006 0);
-	--secondary-foreground: #f4f5f6;
-	--muted: #20242a;
-	--muted-foreground: #a4abb3;
-	--accent: #272c32;
-	--accent-foreground: #f4f5f6;
-	--destructive: #ff5268;
-	--success: #43b581;
-	--success-foreground: #06180F;
-	--border: #30353c;
-	--control-border: #717982;
-	--input: #383e46;
-	--ring: oklch(0.552 0.016 0);
+	--background: #171412;
+	--foreground: #F5EFE8;
+	--card: #25211E;
+	--card-foreground: var(--foreground);
+	--popover: #25211E;
+	--popover-foreground: var(--foreground);
+	--surface-inset: #322D29;
+	--acute-surface: #301D1B;
+	--acute-border: #5A302C;
+	--muted: #3A342F;
+	--muted-foreground: #B9B0A6;
+	--secondary: var(--muted);
+	--secondary-foreground: var(--foreground);
+	--accent: var(--muted);
+	--accent-foreground: var(--foreground);
+	--primary: #F5EFE8;
+	--primary-foreground: #1F1B18;
+	--primary-container: #3A342F;
+	--primary-container-foreground: #F5EFE8;
+	--link: var(--primary);
 	--brand: #E31B36;
-	--link: #69bde0;
+	--destructive: #FFA59C;
+	--success: #7FD3A0;
+	--success-foreground: #171412;
+	--border: #38322D;
+	--control-border: #8F867C;
+	--input: #4A433C;
+	--ring: var(--control-border);
+	--notice-construction: #F5AB72;
+	--notice-elevator: #7FD0CA;
+	--notice-stop-change: #C4BBB0;
+	--notice-planned: #B3B6F5;
+	--tile-acute: #D5303A;
+	--tile-construction: #C25C12;
+	--tile-elevator: #17857F;
+	--tile-stop-change: #756D65;
+	--tile-planned: #6266C4;
+	--tile-success: #2A8A50;
+	--tile-primary: #5A5149;
+	--switch-off: #5A5149;
+	--segment-active: #5A5149;
+	--floating: #322D29E0;
 	--surface-1: var(--background);
-	--surface-2: #1B1F25;
-	--surface-3: #262B32;
+	--surface-2: var(--card);
+	--surface-3: var(--muted);
 	--surface-border: var(--border);
-	--notice-construction: #F59E0B;
-	--notice-elevator: #2DD4BF;
-	--notice-stop-change: #94A3B8;
-	--notice-planned: #60A5FA;
-	--spot-warm: rgba(227, 27, 54, 0.16);
-	--spot-cool: rgba(46, 144, 194, 0.14);
+	--elevation-raised: 0 1px 2px #00000033;
+	--elevation-floating: 0 1px 3px #00000066, 0 13px 34px #00000088;
 }

@@ -90,10 +90,10 @@
 
 <MetaTags title={tMeta('embed.landing.title')} description={tMeta('embed.landing.metaDescription')} canonical={canonicalUrl('/widgets')} />
 
-<div class="max-w-6xl mx-auto space-y-10 pb-8">
+<div class="max-w-6xl mx-auto space-y-8 pb-8">
   <!-- ── Hero ── -->
-  <section class="hero grid items-center gap-6 rounded-2xl p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
-    <div class="space-y-4">
+  <section class="hero grid items-center gap-5 rounded-2xl p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
+    <div class="space-y-5">
       <p class="eyebrow">{t('embed.landing.eyebrow')}</p>
       <h1 class="page-title text-balance">{t('embed.landing.heading')}</h1>
       <p class="text-muted-foreground text-pretty max-w-xl">{t('embed.landing.lead')}</p>
@@ -105,7 +105,7 @@
       </div>
     </div>
     <figure class="space-y-2">
-      <div class="stage rounded-xl p-3 sm:p-4" class:stage-dark={theme === 'dark'}>
+      <div class="stage rounded-xl p-3 sm:p-5" class:stage-dark={theme === 'dark'}>
         {#if heroSrc}
           <LiveFrame src={heroSrc} title={frameTitle('embed.builder.styleMix')} initialHeight={EMBED_SIZES.mix.height} eager />
         {:else}
@@ -119,7 +119,7 @@
   </section>
 
   <!-- ── Stil-Galerie ── -->
-  <section id="stile" class="scroll-mt-6 space-y-4">
+  <section id="stile" class="scroll-mt-6 space-y-5">
     <div class="max-w-3xl space-y-1">
       <h2 class="text-2xl font-semibold text-balance">{t('embed.landing.stylesTitle')}</h2>
       <p class="text-muted-foreground">{t('embed.landing.stylesIntro')}</p>
@@ -128,7 +128,7 @@
         <Snowflake class="size-4 shrink-0 mt-0.5" aria-hidden="true" />{t('embed.landing.snowflakeNote')}
       </p>
     </div>
-    <ol class="grid gap-4 md:grid-cols-2">
+    <ol class="grid gap-5 md:grid-cols-2">
       {#each GALLERY as item, i (item.style)}
         {@const src = boardSrc(item.style, 3)}
         <li class="panel flex flex-col gap-3" data-style={item.style}>
@@ -144,7 +144,7 @@
             <h3 class="text-lg font-semibold">{t(item.label)}</h3>
           </div>
           <p class="text-sm text-muted-foreground text-pretty">{t(item.story)}</p>
-          <div class="mt-auto flex flex-wrap items-center gap-x-4">
+          <div class="mt-auto flex flex-wrap items-center gap-x-5">
             <a href={builderHref(item.style)} class="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-link underline">
               {t('embed.landing.styleStart')}<ArrowRight class="size-3.5" aria-hidden="true" />
             </a>
@@ -160,7 +160,7 @@
   </section>
 
   <!-- ── Vorlagen ── -->
-  <section class="space-y-4">
+  <section class="space-y-5">
     <div class="max-w-3xl space-y-1">
       <h2 class="text-2xl font-semibold">{t('embed.landing.usesTitle')}</h2>
       <p class="text-muted-foreground">{t('embed.landing.usesIntro')}</p>
@@ -179,7 +179,7 @@
   </section>
 
   <!-- ── So geht's + Bedingungen ── -->
-  <div class="grid gap-4 lg:grid-cols-2">
+  <div class="grid gap-5 lg:grid-cols-2">
     <section class="panel space-y-3">
       <h2 class="text-lg font-semibold">{t('embed.landing.howTitle')}</h2>
       <ol class="space-y-2 text-sm">
@@ -196,7 +196,7 @@
   </div>
 
   <!-- ── Abschluss-CTA ── -->
-  <section class="panel flex flex-wrap items-center justify-between gap-4">
+  <section class="panel flex flex-wrap items-center justify-between gap-5">
     <div>
       <h2 class="text-lg font-semibold">{t('embed.landing.ctaTitle')}</h2>
       <p class="text-sm text-muted-foreground">{t('embed.landing.ctaText')}</p>

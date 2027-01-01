@@ -7,6 +7,6 @@
   let { children }: { children: Snippet } = $props()
 </script>
 
-<article class="prose prose-neutral dark:prose-invert max-w-2xl mx-auto py-4">
+<article class="prose prose-neutral dark:prose-invert max-w-2xl mx-auto py-5">
   {@render children()}
 </article>

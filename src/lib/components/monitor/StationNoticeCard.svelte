@@ -43,7 +43,7 @@
 
 <a
   {href}
-  class="flex items-start gap-2.5 px-3.5 py-3 no-underline text-inherit hover:bg-muted/40 transition-colors
+  class="flex items-start gap-2.5 px-5 py-3 no-underline text-inherit hover:bg-muted/40 transition-colors
          focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
 >
   <span class="mt-0.5"><NoticeTypeIcon {type} /></span>

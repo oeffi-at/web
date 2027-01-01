@@ -183,7 +183,7 @@
     <p class="text-sm text-muted-foreground max-w-xl">{t('journey.intro')}</p>
   </div>
 
-  <form class="space-y-4 rounded-xl border border-border bg-card p-4" onsubmit={submit} novalidate>
+  <form class="space-y-5 rounded-xl border border-border bg-card p-5" onsubmit={submit} novalidate>
     <div class="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
       <PlaceField
         id="journey-from"
@@ -197,7 +197,7 @@
         onclick={swap}
         aria-label={t('journey.swap')}
         title={t('journey.swap')}
-        class="justify-self-end sm:justify-self-center sm:mt-7 size-11 rounded-lg border border-border bg-background cursor-pointer
+        class="justify-self-end sm:justify-self-center sm:mt-8 size-11 rounded-lg border border-border bg-background cursor-pointer
                flex items-center justify-center text-muted-foreground hover:bg-muted sm:rotate-90
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       ><ArrowUpDown class="size-4" aria-hidden="true" /></button>
@@ -216,7 +216,7 @@
         {#each [['now', 'journey.timeNow'], ['depart', 'journey.timeDepart'], ['arrive', 'journey.timeArrive']] as [mode, key] (mode)}
           <label
             class="inline-flex items-center gap-2 min-h-11 px-3 rounded-lg border cursor-pointer text-sm
-                   has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring"
+                   has-[:checked]:border-primary has-[:checked]:bg-surface-inset has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring"
           >
             <input
               type="radio"
@@ -240,7 +240,7 @@
       <p role="alert" class="text-sm text-destructive">{t(formError)}</p>
     {/if}
 
-    <Button type="submit" class="h-12 w-full sm:w-auto px-6" disabled={searching}>
+    <Button type="submit" class="h-12 w-full sm:w-auto px-5" disabled={searching}>
       <Search class="size-4" aria-hidden="true" />
       {t('journey.search')}
     </Button>
@@ -253,13 +253,13 @@
         <div class="h-20 rounded-xl border bg-muted animate-pulse"></div>
       {/each}
     {:else if failure}
-      <div role="alert" class="rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm">{t(FAILURE_KEYS[failure])}</div>
+      <div role="alert" class="rounded-lg border border-border bg-card px-5 py-3 text-sm">{t(FAILURE_KEYS[failure])}</div>
     {:else if result}
       <h2 class="text-base font-semibold">
         {t('journey.resultsHeading', { from: result.from.name ?? searchedNames?.from ?? '', to: result.to.name ?? searchedNames?.to ?? '' })}
       </h2>
       {#if result.journeys.length === 0}
-        <p class="text-sm text-muted-foreground py-4">{t('journey.noResults')}</p>
+        <p class="text-sm text-muted-foreground py-5">{t('journey.noResults')}</p>
       {:else}
         <ul class="space-y-2">
           {#each result.journeys as journey (journeyKey(journey))}

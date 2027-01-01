@@ -245,7 +245,7 @@
   <!-- „Meine Linien“ (Task E1): Linie merken, nur im Browser. -->
   <MyLineToggle line={lineName} />
   {#if acuteDisruptions.length > 0}
-    <span class="hidden sm:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-destructive/10 text-destructive text-xs font-semibold shrink-0">
+    <span class="hidden sm:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-acute-surface text-destructive text-xs font-semibold shrink-0">
       <span class="size-1.5 rounded-full bg-destructive" aria-hidden="true"></span>
       {acuteDisruptions.length === 1 ? t('monitor.acuteCountOne') : t('monitor.acuteCount', { count: acuteDisruptions.length })}
     </span>
@@ -262,7 +262,7 @@
   </h2>
   {#if acuteDisruptions.length > 0}
     <!-- Akute Störungen so auffällig wie auf der Startseite (gemeinsamer Block). -->
-    <div class="mt-4" data-testid="line-acute">
+    <div class="mt-5" data-testid="line-acute">
       <!-- Ohne hideLines: sonst stünde in der Karte nur der rote Punkt ohne Badge. -->
       <AcuteDisruptionsPanel items={acuteDisruptions} preview={3}>
         {#snippet extra(d)}
@@ -275,7 +275,7 @@
       </AcuteDisruptionsPanel>
     </div>
   {/if}
-  <div class="mt-5 grid gap-x-7 gap-y-5 lg:grid-cols-2 lg:items-start">
+  <div class="mt-5 grid gap-x-8 gap-y-5 lg:grid-cols-2 lg:items-start">
     {#if stopNoticeBundles.length > 0 || otherGroups.length > 0}
       <div class="contents">
         {#if stopNoticeBundles.length > 0}
@@ -304,7 +304,7 @@
               {#each otherGroups as group (group.type)}
                 <details class="group/acc" data-testid="line-notice-group-{group.type}">
                   <summary
-                    class="flex items-center gap-2.5 px-3.5 py-3 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden
+                    class="flex items-center gap-2.5 px-5 py-3 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden
                            hover:bg-muted/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                   >
                     <NoticeTypeIcon type={group.type} decorative />
@@ -346,7 +346,7 @@
   </div>
 {/if}
 
-<h2 class="section-label text-muted-foreground mt-6 mb-2 px-0.5">{t('line.routeHeading')}</h2>
+<h2 class="section-label text-muted-foreground mt-5 mb-2 px-0.5">{t('line.routeHeading')}</h2>
 <div class="flex flex-wrap items-center gap-3 justify-between lg:justify-start">
   <div>
     {#if selectedDirection}
@@ -372,7 +372,7 @@
 <!-- Mobile und Desktop per CSS (lg:hidden / hidden lg:block), nicht per
      JS-Breitenabfrage: der Server kennt die Bildschirmbreite nicht, ein
      JS-Umschalten würde bei der Hydration den DOM-Baum austauschen. -->
-<div class="mt-3 lg:hidden rounded-xl border border-border bg-card px-3 py-2">
+<div class="mt-3 lg:hidden rounded-xl border border-border bg-card px-5 py-3">
   {#if selectedVariant}
     <LineRouteDiagram
       variant={selectedVariant}
@@ -394,12 +394,12 @@
      verbotene Scheinpräzision. -->
 <div class="mt-5 hidden lg:block panel-flush">
   {#if selectedVariant}
-    <div class="px-4 pt-3 pb-2.5 border-b border-border">
+    <div class="px-5 pt-3 pb-2.5 border-b border-border">
       <p class="section-label text-muted-foreground">
         {diagramHeading}
       </p>
     </div>
-    <div class="p-4">
+    <div class="p-5">
       <LineRouteDiagram
         variant={selectedVariant}
         {lineColor}
@@ -412,7 +412,7 @@
   {/if}
 
   {#if selectedStop}
-    <div class="p-4 border-t border-border">
+    <div class="p-5 border-t border-border">
       <div class="flex items-center justify-between mb-2">
         <span class="text-sm font-semibold">{selectedStop.name}</span>
         <button
@@ -430,10 +430,10 @@
   {/if}
 </div>
 
-{#if !selectedVariant}<p class="mt-4 text-sm text-muted-foreground">{t('support.emptyRoute')}</p>{/if}
+{#if !selectedVariant}<p class="mt-5 text-sm text-muted-foreground">{t('support.emptyRoute')}</p>{/if}
 
 <!-- Zwei große CTA-Panels (`panel`-Utility
-     statt des wiederholten "rounded-xl border p-4"). Beide Ziele existieren
+     statt des wiederholten "rounded-xl border p-5"). Beide Ziele existieren
      bereits real, keine neue Seite/kein neuer Endpoint. Die frühere dritte
      Aufzugs-Kachel (verlinkte auf die inzwischen entfernte /karte, gefiltert
      auf Aufzugs-Kategorien) ist ersatzlos entfallen (Phase 6) —
@@ -451,7 +451,7 @@
     <li>
       <a
         href={tile.href}
-        class="flex items-center gap-3 px-3.5 py-3 no-underline text-inherit transition-colors hover:bg-muted/40
+        class="flex items-center gap-3 px-5 py-3 no-underline text-inherit transition-colors hover:bg-muted/40
                focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         <tile.Icon class="size-4 shrink-0" aria-hidden="true" />
@@ -469,7 +469,7 @@
      kreuzt, ans Ende gestellt (die Kacheln oben sind aktionsorientiert,
      dieses Modul ist "weiterstöbern"). Jetzt als eigenes Panel (Phase 8). -->
 {#if otherLines.length > 0}
-  <div class="mt-5 rounded-xl border border-border bg-card p-3.5">
+  <div class="mt-5 rounded-xl border border-border bg-card p-5">
     <h2 class="flex items-center justify-between gap-2 section-label text-muted-foreground mb-2.5">
       {t('line.otherLinesHeading')}
       {#if otherLines.length > OTHER_LINES_PREVIEW && !otherLinesExpanded}

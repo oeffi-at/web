@@ -42,5 +42,5 @@
   table { border-collapse: collapse; font-size: 0.875rem; }
   th, td { text-align: left; padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
   code { font-size: 0.8125rem; }
-  .swatch { display: inline-block; width: 2.5rem; height: 1.5rem; margin-right: 0.5rem; vertical-align: middle; border: 1px solid var(--muted-foreground); border-radius: var(--radius); }
+  .swatch { display: inline-block; width: 2.5rem; height: 1.5rem; margin-right: 0.5rem; vertical-align: middle; border: 1px solid var(--muted-foreground); border-radius: 0.5rem; }
 </style>

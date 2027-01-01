@@ -48,7 +48,7 @@
   </div>
 {/snippet}
 
-<div class="space-y-4" data-testid="incident-body">
+<div class="space-y-5" data-testid="incident-body">
   {#each blocks.running as block, i (block.ids[0])}
     {#if i > 0}<hr class="border-border" />{/if}
     {@render entry(block, false)}
@@ -60,7 +60,7 @@
         <Accordion.Trigger class="px-3 py-2 text-sm hover:no-underline" level={3}>
           {t(blocks.ended.length === 1 ? 'disruption.incidentEndedOne' : 'disruption.incidentEnded', { count: blocks.ended.length })}
         </Accordion.Trigger>
-        <Accordion.Content class="px-3 pb-3 space-y-4">
+        <Accordion.Content class="px-3 pb-3 space-y-5">
           {#each blocks.ended as block (block.ids[0])}
             {@render entry(block, true)}
           {/each}

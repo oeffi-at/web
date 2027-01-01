@@ -21,7 +21,7 @@
 
 {#if visible}
   <div role="status" class="mt-3">
-    <div class="flex items-start gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm">
+    <div class="flex items-start gap-3 rounded-xl border border-border bg-card px-5 py-3 text-sm">
       <p class="min-w-0 flex-1">{t('handover.notice')}</p>
       <button type="button" class="-m-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground" aria-label={t('handover.close')} onclick={() => (visible = false)}>
         <X class="size-4" aria-hidden="true" />
