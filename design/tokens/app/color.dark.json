@@ -23,16 +23,16 @@
 			"$value": "#B9B0A6"
 		},
 		"primary": {
-			"$value": "#7CC6E6"
+			"$value": "#F5EFE8"
 		},
 		"primary-foreground": {
-			"$value": "#06293A"
+			"$value": "#1F1B18"
 		},
 		"primary-container": {
-			"$value": "#24404E"
+			"$value": "#3A342F"
 		},
 		"primary-container-foreground": {
-			"$value": "#D5EDF8"
+			"$value": "#F5EFE8"
 		},
 		"link": {
 			"$value": "{color.primary}"
@@ -86,7 +86,7 @@
 			"$value": "#2A8A50"
 		},
 		"tile-primary": {
-			"$value": "#0B6A94"
+			"$value": "#5A5149"
 		},
 		"switch-off": {
 			"$value": "#5A5149"

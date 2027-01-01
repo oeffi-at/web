@@ -26,18 +26,18 @@
 			"$value": "#67605A"
 		},
 		"primary": {
-			"$value": "#0B6A94",
-			"$description": "Knöpfe, Links und aktive Navigation."
+			"$value": "#1F1B18",
+			"$description": "Knöpfe, Links und aktive Navigation: fast schwarz, damit nur Linien und Meldungen Farbe tragen."
 		},
 		"primary-foreground": {
-			"$value": "#FFFFFF"
+			"$value": "#FFFDFA"
 		},
 		"primary-container": {
-			"$value": "#DCEBF2",
-			"$description": "Blasse Fläche im Blauton."
+			"$value": "#E9E2D9",
+			"$description": "Ruhige Fläche hinter Ausgewähltem, gleich wie muted."
 		},
 		"primary-container-foreground": {
-			"$value": "#0B4A68"
+			"$value": "#1F1B18"
 		},
 		"link": {
 			"$value": "{color.primary}"
@@ -96,7 +96,7 @@
 			"$value": "#2A8A50"
 		},
 		"tile-primary": {
-			"$value": "#0B6A94"
+			"$value": "#1F1B18"
 		},
 		"switch-off": {
 			"$value": "#CFC7BD",
