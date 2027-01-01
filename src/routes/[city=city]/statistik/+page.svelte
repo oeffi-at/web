@@ -235,7 +235,7 @@
         aria-pressed={filters.range === range}
         class="h-11 sm:h-8 px-2.5 rounded-full border text-xs font-medium cursor-pointer font-[inherit] transition-colors
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-               {filters.range === range ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted text-muted-foreground border-border'}"
+               {filters.range === range ? 'bg-primary text-primary-foreground border-primary' : 'bg-control shadow-control text-foreground border-transparent'}"
       >{t(RANGE_LABEL[range])}</button>
     {/each}
   </div>
@@ -287,7 +287,7 @@
     <div class="space-y-1.5">
       <Label for="stats-station-search" class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t('stats.station')}</Label>
       {#if filters.station}
-        <span class="inline-flex items-center gap-1 h-8 pl-2.5 pr-1 rounded-full bg-muted border border-border text-sm">
+        <span class="inline-flex items-center gap-1 h-8 pl-2.5 pr-1 rounded-full bg-control shadow-control border border-transparent text-sm">
           <MapPin class="size-3.5 text-muted-foreground" aria-hidden="true" />
           {filters.station.name ?? '…'}
           <button

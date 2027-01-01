@@ -24,6 +24,8 @@ export const DARK = {
   'popover': '#25211E',
   'popover-foreground': '#F5EFE8',
   'surface-inset': '#322D29',
+  'acute-surface': '#301D1B',
+  'acute-border': '#5A302C',
   'muted': '#3A342F',
   'muted-foreground': '#B9B0A6',
   'secondary': '#3A342F',

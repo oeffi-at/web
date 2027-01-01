@@ -597,7 +597,7 @@
             <button
               {...props}
               aria-label={t('filter.close')}
-              class="size-9 rounded-lg bg-muted border-none cursor-pointer
+              class="size-9 rounded-full bg-control shadow-control border-none cursor-pointer
                      flex items-center justify-center text-muted-foreground
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
@@ -656,7 +656,7 @@
                   aria-pressed={appState.datePreset === preset}
                   class="h-8 px-2.5 rounded-full border text-xs font-medium cursor-pointer font-[inherit] transition-colors
                          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-                         {appState.datePreset === preset ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted text-muted-foreground border-border'}"
+                         {appState.datePreset === preset ? 'bg-primary text-primary-foreground border-primary' : 'bg-control shadow-control text-foreground border-transparent'}"
                 >{t(labelKey)}</button>
               {/each}
             </div>
@@ -681,7 +681,7 @@
                   <button
                     {...props}
                     type="button"
-                    class="w-full h-9 px-3 rounded-lg border border-border bg-muted text-sm text-left
+                    class="w-full h-9 px-3 rounded-lg border border-border bg-control text-sm text-left
                            flex items-center justify-between cursor-pointer
                            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
@@ -714,7 +714,7 @@
                   <button
                     {...props}
                     type="button"
-                    class="w-full h-9 px-3 rounded-lg border border-border bg-muted text-sm text-left
+                    class="w-full h-9 px-3 rounded-lg border border-border bg-control text-sm text-left
                            flex items-center justify-between cursor-pointer
                            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
@@ -744,37 +744,37 @@
               </div>
               <div class="flex flex-wrap gap-1.5">
                 {#if appState.selectedModes.size > 0}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     {t('filter.vehicleType')}: {appState.selectedModes.size}
                     <button onclick={() => (appState.selectedModes = new Set())} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
                 {/if}
                 {#if appState.selectedLines.size > 0}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     {t('filter.linesTab')}: {appState.selectedLines.size}
                     <button onclick={() => clearFilter(() => (appState.selectedLines = new Set()))} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
                 {/if}
                 {#if appState.selectedStatus.size > 0}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     {t('filter.status')}: {appState.selectedStatus.size}
                     <button onclick={() => (appState.selectedStatus = new Set())} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
                 {/if}
                 {#if dateRange?.start || dateRange?.end}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     {t('filter.dateRange')}: {dateRangeLabel(dateRange)}
                     <button onclick={() => clearFilter(clearDateRange)} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
                 {/if}
                 {#if selectedCategory !== null}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     {t('filter.category')}: <span lang={selectedCategoryLabel?.lang}>{selectedCategoryLabel?.text}</span>
                     <button onclick={() => clearFilter(() => (selectedCategory = null))} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>
                 {/if}
                 {#if search}
-                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-muted border border-border text-xs">
+                  <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-control border border-border text-xs">
                     “{search}”
                     <button onclick={() => (search = '')} aria-label={t('filter.reset')} class="cursor-pointer bg-transparent border-none p-0.5"><X class="size-3" /></button>
                   </span>

@@ -245,7 +245,7 @@
   <!-- „Meine Linien“ (Task E1): Linie merken, nur im Browser. -->
   <MyLineToggle line={lineName} />
   {#if acuteDisruptions.length > 0}
-    <span class="hidden sm:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-destructive/10 text-destructive text-xs font-semibold shrink-0">
+    <span class="hidden sm:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-acute-surface text-destructive text-xs font-semibold shrink-0">
       <span class="size-1.5 rounded-full bg-destructive" aria-hidden="true"></span>
       {acuteDisruptions.length === 1 ? t('monitor.acuteCountOne') : t('monitor.acuteCount', { count: acuteDisruptions.length })}
     </span>

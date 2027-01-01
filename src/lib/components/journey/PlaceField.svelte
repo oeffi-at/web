@@ -179,7 +179,7 @@
   {#if value}
     {@const detail = value.kind === 'station' ? (value.municipality !== 'Wien' ? value.municipality : null) : value.own ? null : value.locality}
     <p id="{id}-label" class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{label}</p>
-    <div class="flex items-center gap-2 min-h-12 rounded-lg border border-border bg-muted/40 pl-3.5 pr-1" role="group" aria-labelledby="{id}-label">
+    <div class="flex items-center gap-2 min-h-12 rounded-lg border border-border bg-control pl-3.5 pr-1" role="group" aria-labelledby="{id}-label">
       {#if value.kind === 'coordinate' && value.own}
         <LocateFixed class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       {/if}

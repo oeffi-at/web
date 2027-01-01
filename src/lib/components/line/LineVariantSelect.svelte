@@ -26,7 +26,7 @@
     {#if visible.length > 1}
       <label for="line-variant" class="block text-sm font-medium">{t('support.routeVariant')}</label>
       <select id="line-variant" aria-describedby="line-variant-hint" value={selectedKey} onchange={e => onselect(e.currentTarget.value)}
-        class="min-h-11 w-full min-w-0 rounded-lg border border-border bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring">
+        class="min-h-11 w-full min-w-0 rounded-lg border border-border bg-control px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring">
         {#if grouped}
           <optgroup label={t('support.variantsCommon')}>{#each visible.filter(c => c.common) as choice (choice.key)}{@render option(choice)}{/each}</optgroup>
           <optgroup label={t('support.variantsMore')}>{#each visible.filter(c => !c.common) as choice (choice.key)}{@render option(choice)}{/each}</optgroup>

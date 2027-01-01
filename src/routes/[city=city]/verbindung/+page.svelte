@@ -216,7 +216,7 @@
         {#each [['now', 'journey.timeNow'], ['depart', 'journey.timeDepart'], ['arrive', 'journey.timeArrive']] as [mode, key] (mode)}
           <label
             class="inline-flex items-center gap-2 min-h-11 px-3 rounded-lg border cursor-pointer text-sm
-                   has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring"
+                   has-[:checked]:border-primary has-[:checked]:bg-surface-inset has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring"
           >
             <input
               type="radio"
@@ -253,7 +253,7 @@
         <div class="h-20 rounded-xl border bg-muted animate-pulse"></div>
       {/each}
     {:else if failure}
-      <div role="alert" class="rounded-lg border border-border bg-muted/30 px-5 py-3 text-sm">{t(FAILURE_KEYS[failure])}</div>
+      <div role="alert" class="rounded-lg border border-border bg-card px-5 py-3 text-sm">{t(FAILURE_KEYS[failure])}</div>
     {:else if result}
       <h2 class="text-base font-semibold">
         {t('journey.resultsHeading', { from: result.from.name ?? searchedNames?.from ?? '', to: result.to.name ?? searchedNames?.to ?? '' })}

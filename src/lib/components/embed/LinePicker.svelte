@@ -78,7 +78,7 @@
 
 <div class="relative">
   <div
-    class="flex min-h-11 flex-wrap items-center gap-1.5 rounded-3xl bg-input/50 px-2 py-1.5 focus-within:ring-3 focus-within:ring-ring/30"
+    class="flex min-h-11 flex-wrap items-center gap-1.5 rounded-3xl bg-control shadow-control px-2 py-1.5 focus-within:ring-3 focus-within:ring-ring/30"
   >
     {#each value as line (line)}
       <span

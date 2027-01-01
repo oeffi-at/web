@@ -23,7 +23,7 @@
 {#if notice}
   <span
     class="inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold leading-none whitespace-nowrap
-           {notice === 'outage' ? 'border-destructive/40 bg-destructive/10 text-destructive' : 'border-border bg-muted text-foreground'}"
+           {notice === 'outage' ? 'border-acute-border bg-acute-surface text-destructive' : 'border-border bg-surface-inset text-foreground'}"
     data-elevator-notice={notice}
   >{t(notice === 'outage' ? 'disruption.elevatorOutage' : 'disruption.elevatorMaintenance')}</span>
 {/if}

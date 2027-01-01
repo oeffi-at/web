@@ -80,16 +80,16 @@
   <p class="text-sm text-muted-foreground max-w-prose">{t('operator.subtitle', { name: operator.name, city: cityName() })}</p>
   <div class="flex flex-wrap items-center gap-2 pt-1 text-sm">
     {#if acuteDisruptions.length > 0}
-      <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-destructive/10 text-destructive text-xs font-semibold">
+      <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-acute-surface text-destructive text-xs font-semibold">
         <span class="size-1.5 rounded-full bg-destructive" aria-hidden="true"></span>
         {acuteDisruptions.length === 1 ? t('operator.acuteOne') : t('operator.acute', { count: acuteDisruptions.length })}
       </span>
     {/if}
-    <span class="inline-flex items-center h-7 px-2.5 rounded-full bg-muted text-xs font-medium">
+    <span class="inline-flex items-center h-7 px-2.5 rounded-full bg-control shadow-control text-xs font-medium">
       {counts.total === 1 ? t('operator.countOne') : t('operator.count', { count: counts.total })}
     </span>
     {#if lines.length > 0}
-      <span class="inline-flex items-center h-7 px-2.5 rounded-full bg-muted text-xs font-medium">{t('operator.linesCount', { count: lines.length })}</span>
+      <span class="inline-flex items-center h-7 px-2.5 rounded-full bg-control shadow-control text-xs font-medium">{t('operator.linesCount', { count: lines.length })}</span>
     {/if}
     {#if website}
       <a href={website} target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-link underline text-sm">

@@ -265,7 +265,7 @@
             <button
               type="button"
               onclick={() => openStation(station)}
-              class="w-full text-left min-h-11 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5
+              class="w-full text-left min-h-11 rounded-lg border border-border bg-card px-3.5 py-2.5
                      hover:bg-muted transition-colors cursor-pointer font-[inherit]
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
@@ -287,7 +287,7 @@
               <button
                 type="button"
                 onclick={() => openStation(station)}
-                class="w-full min-h-14 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5
+                class="w-full min-h-14 rounded-lg border border-border bg-card px-3.5 py-2.5
                        hover:bg-muted transition-colors cursor-pointer font-[inherit] text-left
                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
@@ -310,7 +310,7 @@
           {/each}
         </ul>
       {:else if messageKey}
-        <div class="rounded-lg border border-border bg-muted/30 px-5 py-3 text-sm text-muted-foreground">
+        <div class="rounded-lg border border-border bg-card px-5 py-3 text-sm text-muted-foreground">
           <p>{t(messageKey)}</p>
           {#if !['locating', 'loading'].includes(nearbyState)}
             <button
@@ -385,7 +385,7 @@
                     type="button"
                     onclick={() => removeFavoriteEntry(favorite.id)}
                     aria-label={t('monitor.removeFavorite', { name: favorite.name })}
-                    class="shrink-0 size-11 rounded-lg bg-muted border-none cursor-pointer flex items-center justify-center text-muted-foreground
+                    class="shrink-0 size-11 rounded-full bg-control shadow-control border-none cursor-pointer flex items-center justify-center text-muted-foreground
                            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   ><X class="size-4" aria-hidden="true" /></button>
                 {/if}

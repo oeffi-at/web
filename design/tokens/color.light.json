@@ -24,6 +24,13 @@
 			"$value": "#F6F2EC",
 			"$description": "Fläche innerhalb einer Karte."
 		},
+		"acute-surface": {
+			"$value": "#FBE8E5",
+			"$description": "Fläche für akute Störungen auf der Website."
+		},
+		"acute-border": {
+			"$value": "#F3CBC6"
+		},
 		"muted": {
 			"$value": "#E9E2D9",
 			"$description": "Abgesetzte Fläche: Segmentschalter, aktive Navigation, Platzhalter."

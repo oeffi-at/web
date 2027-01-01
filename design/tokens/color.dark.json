@@ -22,6 +22,12 @@
 		"surface-inset": {
 			"$value": "#322D29"
 		},
+		"acute-surface": {
+			"$value": "#301D1B"
+		},
+		"acute-border": {
+			"$value": "#5A302C"
+		},
 		"muted": {
 			"$value": "#3A342F"
 		},

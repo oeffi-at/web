@@ -157,7 +157,7 @@
               {#if leg.to.platform}<span class="text-xs text-muted-foreground">· {t('journey.platform', { platform: leg.to.platform })}</span>{/if}
             </p>
             {#if notices.length > 0}
-              <div class="rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2">
+              <div class="rounded-lg border border-acute-border bg-acute-surface px-3 py-2">
                 <p class="flex items-center gap-1.5 text-xs font-semibold">
                   <TriangleAlert class="size-3.5 text-destructive" aria-hidden="true" />{t('journey.disruptionsOnLeg')}
                 </p>

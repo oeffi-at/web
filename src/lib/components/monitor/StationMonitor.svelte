@@ -485,7 +485,7 @@
 </div>
 
 {#if departuresError === 'monitor.liveUnavailable'}
-  <Alert.Root variant="destructive" class="border-destructive/40 bg-destructive/10 p-5">
+  <Alert.Root variant="destructive" class="border-acute-border bg-acute-surface p-5">
     <AlertCircleIcon class="size-5" aria-hidden="true" />
     <Alert.Title class="text-base font-semibold">{t('monitor.liveUnavailableTitle')}</Alert.Title>
     <Alert.Description class="space-y-2">
@@ -542,7 +542,7 @@
     <button
       type="button"
       onclick={() => selectSection('disruptions')}
-      class="lg:hidden w-full flex items-center gap-2.5 rounded-xl border border-destructive/25 bg-destructive/[0.06] px-5 py-3
+      class="lg:hidden w-full flex items-center gap-2.5 rounded-xl border border-acute-border bg-acute-surface px-5 py-3
              text-left cursor-pointer font-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       data-testid="station-acute-strip"
     >

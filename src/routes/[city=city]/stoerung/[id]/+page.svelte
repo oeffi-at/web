@@ -413,7 +413,7 @@
       {#if d.kind !== 'elevator'}
         {@const startTime = incident ? incident.start_time : d.start_time}
         {@const endTime = incident ? incidentEnd(incident) : effectiveEnd(d)}
-        <div class="rounded-lg bg-muted p-3 space-y-2">
+        <div class="rounded-lg bg-surface-inset p-3 space-y-2">
           <p class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t('disruption.timeframe')}</p>
           {#if !startTime && !endTime}
             <p class="text-sm font-medium text-muted-foreground">{t('datetime.durationUnknown')}</p>

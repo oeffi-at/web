@@ -159,7 +159,7 @@
              flex items-center justify-center gap-1.5 transition-colors shrink-0
              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
              {iconOnMobile ? 'h-11 min-w-11 px-3 sm:h-9 sm:pl-2.5 sm:pr-3' : 'h-11 sm:h-8 pl-2.5 pr-3'}
-             {moreCount > 0 ? 'bg-primary/10 border-primary text-primary' : 'bg-muted border-border text-muted-foreground'}"
+             {moreCount > 0 ? 'bg-control shadow-control border-primary text-primary' : 'bg-control shadow-control border-transparent text-foreground'}"
     >
       <SlidersHorizontal class="size-4 sm:size-3.5" aria-hidden="true" />
       <span class={iconOnMobile ? 'hidden sm:inline' : ''}>{t('filter.more')}</span>{#if moreCount > 0}<span>({moreCount})</span>{/if}
@@ -190,7 +190,7 @@
               class="h-11 sm:h-8 px-2.5 rounded-full border text-xs font-medium cursor-pointer
                      flex items-center gap-1 transition-colors
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-                     {appState.selectedStatus.size > 0 ? 'bg-primary/10 border-primary text-primary' : 'bg-muted border-border text-muted-foreground'}"
+                     {appState.selectedStatus.size > 0 ? 'bg-control shadow-control border-primary text-primary' : 'bg-control shadow-control border-transparent text-foreground'}"
             >
               {statusButtonLabel}
               <ChevronDown class="size-3" aria-hidden="true" />
@@ -219,7 +219,7 @@
             class="h-11 sm:h-8 px-2.5 rounded-full border text-xs font-medium cursor-pointer
                    flex items-center gap-1 transition-colors
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-                   {appState.datePreset ? 'bg-primary/10 border-primary text-primary' : 'bg-muted border-border text-muted-foreground'}"
+                   {appState.datePreset ? 'bg-control shadow-control border-primary text-primary' : 'bg-control shadow-control border-transparent text-foreground'}"
           >
             {dateRangeButtonLabel}
             <ChevronDown class="size-3" aria-hidden="true" />

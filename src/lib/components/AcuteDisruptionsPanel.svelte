@@ -58,7 +58,7 @@
 </script>
 
 <section
-  class="rounded-xl border border-destructive/20 bg-destructive/5 dark:bg-destructive/10 p-2"
+  class="rounded-xl border border-acute-border bg-acute-surface p-2"
   aria-label={heading}
   data-testid="acute-panel"
 >

@@ -41,7 +41,7 @@
     ? 'flex-nowrap shrink-0'
     : bare
       ? 'flex-nowrap w-max sm:w-auto sm:flex-wrap'
-      : 'flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible'}"
+      : 'flex-nowrap overflow-x-auto max-sm:py-2 max-sm:-mt-2 max-sm:mb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible'}"
   role="group"
   aria-label={ariaLabel}
 >
@@ -53,7 +53,7 @@
            transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
            {compact ? 'relative after:absolute after:inset-x-0 after:-inset-y-1.5 h-8 px-2.5' : 'h-11 px-3.5 sm:h-9 sm:px-3'}"
     class:bg-primary={selected.size === 0} class:text-primary-foreground={selected.size === 0} class:border-primary={selected.size === 0}
-    class:bg-muted={selected.size > 0} class:text-muted-foreground={selected.size > 0} class:border-border={selected.size > 0}
+    class:bg-control={selected.size > 0} class:shadow-control={selected.size > 0} class:text-foreground={selected.size > 0} class:border-transparent={selected.size > 0}
   >{t('filter.all')}</button>
   {#each items as item (item.id)}
     {@const active = selected.has(item.id)}
@@ -66,7 +66,7 @@
              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
              {compact ? 'relative after:absolute after:inset-x-0 after:-inset-y-1.5 h-8 px-2.5' : 'h-11 px-3.5 sm:h-9 sm:px-3'}"
       class:bg-primary={active} class:text-primary-foreground={active} class:border-primary={active}
-      class:bg-muted={!active} class:text-muted-foreground={!active} class:border-border={!active}
+      class:bg-control={!active} class:shadow-control={!active} class:text-foreground={!active} class:border-transparent={!active}
     >
       {#if item.Icon}
         <item.Icon class="size-3.5 shrink-0" aria-hidden="true" />

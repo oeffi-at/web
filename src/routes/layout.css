@@ -19,6 +19,15 @@
 	 * allein braucht: Ableitungen aus Tailwind.
 	 */
 	--panel-radius: var(--radius-xl);
+	/* Bedienelemente auf der Seite: weiß mit Schatten wie in der App. */
+	--control: var(--card);
+	--control-shadow: var(--elevation-raised);
+}
+
+/* In Karten und Dialogen liegen sie auf Weiß und sind deshalb leicht abgesetzt. */
+:where(.panel, .panel-flush, .bg-card, .bg-popover) {
+	--control: var(--surface-inset);
+	--control-shadow: 0 0 #0000;
 }
 
 .dark {
@@ -62,6 +71,10 @@
 	--color-notice-stop-change: var(--notice-stop-change);
 	--color-notice-planned: var(--notice-planned);
 	--color-surface-inset: var(--surface-inset);
+	--color-control: var(--control);
+	--shadow-control: var(--control-shadow);
+	--color-acute-surface: var(--acute-surface);
+	--color-acute-border: var(--acute-border);
 	--color-tile-acute: var(--tile-acute);
 	--color-tile-construction: var(--tile-construction);
 	--color-tile-elevator: var(--tile-elevator);

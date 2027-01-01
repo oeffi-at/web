@@ -17,6 +17,9 @@
 	--popover-foreground: var(--foreground);
 	/* Fläche innerhalb einer Karte. */
 	--surface-inset: #F6F2EC;
+	/* Fläche für akute Störungen auf der Website. */
+	--acute-surface: #FBE8E5;
+	--acute-border: #F3CBC6;
 	/* Abgesetzte Fläche: Segmentschalter, aktive Navigation, Platzhalter. */
 	--muted: #E9E2D9;
 	--muted-foreground: #67605A;
@@ -83,6 +86,8 @@
 	--popover: #25211E;
 	--popover-foreground: var(--foreground);
 	--surface-inset: #322D29;
+	--acute-surface: #301D1B;
+	--acute-border: #5A302C;
 	--muted: #3A342F;
 	--muted-foreground: #B9B0A6;
 	--secondary: var(--muted);

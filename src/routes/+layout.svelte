@@ -222,8 +222,8 @@
           <button
             onclick={switchLanguage}
             aria-label={t('buttons.language')}
-            class="size-9 rounded-full bg-muted border-none cursor-pointer
-                   flex items-center justify-center text-muted-foreground text-xs font-semibold
+            class="size-9 rounded-full bg-control shadow-control border-none cursor-pointer
+                   flex items-center justify-center text-foreground text-xs font-semibold
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {getLocale() === 'de-AT' ? 'DE' : 'EN'}
@@ -233,8 +233,8 @@
           <button
             onclick={toggleMode}
             aria-label={t('buttons.darkMode')}
-            class="relative size-9 rounded-full bg-muted border-none cursor-pointer
-                   flex items-center justify-center text-muted-foreground
+            class="relative size-9 rounded-full bg-control shadow-control border-none cursor-pointer
+                   flex items-center justify-center text-foreground
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <Sun  class="size-4 scale-100 dark:scale-0 absolute transition-transform" aria-hidden="true" />
@@ -250,8 +250,8 @@
           <button
             onclick={() => (mobileSearchOpen = true)}
             aria-label={t('nav.search')}
-            class="size-11 rounded-full bg-muted border-none cursor-pointer
-                   flex items-center justify-center text-muted-foreground
+            class="size-11 rounded-full bg-control shadow-control border-none cursor-pointer
+                   flex items-center justify-center text-foreground
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <SearchIcon class="size-4" aria-hidden="true" />
@@ -259,8 +259,8 @@
           <button
             onclick={() => (mobileMenuOpen = true)}
             aria-label={t('nav.menu')}
-            class="sm:hidden size-11 rounded-full bg-muted border-none cursor-pointer
-                   flex items-center justify-center text-muted-foreground
+            class="sm:hidden size-11 rounded-full bg-control shadow-control border-none cursor-pointer
+                   flex items-center justify-center text-foreground
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <MenuIcon class="size-4" aria-hidden="true" />

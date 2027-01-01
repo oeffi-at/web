@@ -389,7 +389,7 @@
       onReset={resetHomeFilter}
     >
       {#snippet primary()}
-        <ScrollFade>
+        <ScrollFade class="py-2 -my-2">
           <FilterPills
             bare
             items={modeItems}

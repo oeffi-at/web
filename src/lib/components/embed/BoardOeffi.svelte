@@ -77,7 +77,7 @@
       href={board.homeHref}
       target="_blank"
       rel="noopener"
-      class="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm no-underline text-foreground"
+      class="flex items-start gap-2 rounded-lg border border-acute-border bg-acute-surface px-3 py-2 text-sm no-underline text-foreground"
     >
       <TriangleAlert class="size-4 shrink-0 mt-0.5 text-destructive" aria-hidden="true" />
       <span class="line-clamp-2">
@@ -103,7 +103,7 @@
               href={row.href ?? board.homeHref}
               target="_blank"
               rel="noopener"
-              class="min-h-14 py-1.5 rounded-lg border border-border bg-muted/40 px-3 flex items-center gap-3 no-underline text-foreground
+              class="min-h-14 py-1.5 rounded-lg border border-border bg-card px-3 flex items-center gap-3 no-underline text-foreground
                      hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <!-- Alle Linien, höchstens drei je Badge-Zeile (BADGES_PER_LINE). -->

@@ -44,7 +44,7 @@
         type="button"
         onclick={() => (confirming = false)}
         class="h-9 px-3 rounded-lg text-sm font-medium cursor-pointer border-none
-               bg-muted text-muted-foreground hover:text-foreground
+               bg-control text-muted-foreground hover:text-foreground
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >{t('localData.cancel')}</button>
     </div>
@@ -53,7 +53,7 @@
       type="button"
       onclick={() => (confirming = true)}
       class="h-9 px-3 rounded-lg text-sm font-medium cursor-pointer border-none
-             bg-muted text-muted-foreground hover:text-foreground
+             bg-control text-muted-foreground hover:text-foreground
              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >{t('localData.button')}</button>
   {/if}

@@ -197,7 +197,7 @@
       <button
         onclick={() => (open = false)}
         aria-label={t('filter.close')}
-        class="size-11 rounded-lg bg-muted border-none cursor-pointer
+        class="size-11 rounded-full bg-control shadow-control border-none cursor-pointer
                flex items-center justify-center text-muted-foreground
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
@@ -234,7 +234,7 @@
               class="h-9 px-3 rounded-full border text-xs font-medium cursor-pointer font-[inherit] transition-colors
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               class:bg-primary={active} class:text-primary-foreground={active} class:border-primary={active}
-              class:bg-muted={!active} class:text-muted-foreground={!active} class:border-border={!active}
+              class:bg-control={!active} class:shadow-control={!active} class:text-foreground={!active} class:border-transparent={!active}
             >{t(`status.${status}`)}</button>
           {/each}
         </div>
@@ -262,7 +262,7 @@
                      flex items-center gap-1.5
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               class:bg-primary={active} class:text-primary-foreground={active} class:border-primary={active}
-              class:bg-muted={!active} class:text-muted-foreground={!active} class:border-border={!active}
+              class:bg-control={!active} class:shadow-control={!active} class:text-foreground={!active} class:border-transparent={!active}
             >
               <NoticeTypeIcon {type} decorative />
               {NOTICE_GROUP_META[type].label()}
@@ -284,7 +284,7 @@
               class="h-9 px-3 rounded-full border text-xs font-medium cursor-pointer font-[inherit] transition-colors
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               class:bg-primary={active} class:text-primary-foreground={active} class:border-primary={active}
-              class:bg-muted={!active} class:text-muted-foreground={!active} class:border-border={!active}
+              class:bg-control={!active} class:shadow-control={!active} class:text-foreground={!active} class:border-transparent={!active}
             >{t(opt.labelKey)}</button>
           {/each}
         </div>
@@ -306,7 +306,7 @@
                      flex items-center gap-[5px]
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               class:bg-primary={active} class:text-primary-foreground={active} class:border-primary={active}
-              class:bg-muted={!active} class:text-muted-foreground={!active} class:border-border={!active}
+              class:bg-control={!active} class:shadow-control={!active} class:text-foreground={!active} class:border-transparent={!active}
             >
               {#if active}<Check class="size-3" aria-hidden="true" />{/if}<span lang={cat.lang}>{cat.title}</span>
             </button>
