@@ -194,8 +194,8 @@
             href={siteHref(item.href)}
             title={item.label()}
             aria-current={active ? 'page' : undefined}
-            class="relative flex items-center gap-1.5 px-2 lg:px-3 py-2 text-sm font-medium no-underline
-                   transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-lg
+            class="relative flex items-center gap-1.5 px-3 py-2 text-sm font-medium no-underline
+                   transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-full
                    {active ? 'text-foreground font-semibold bg-muted' : 'text-muted-foreground hover:text-foreground hover:bg-muted'}"
           >
             <Icon class="size-4" aria-hidden="true" />
@@ -222,7 +222,7 @@
           <button
             onclick={switchLanguage}
             aria-label={t('buttons.language')}
-            class="size-9 rounded-lg bg-muted border-none cursor-pointer
+            class="size-9 rounded-full bg-muted border-none cursor-pointer
                    flex items-center justify-center text-muted-foreground text-xs font-semibold
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
@@ -233,7 +233,7 @@
           <button
             onclick={toggleMode}
             aria-label={t('buttons.darkMode')}
-            class="relative size-9 rounded-lg bg-muted border-none cursor-pointer
+            class="relative size-9 rounded-full bg-muted border-none cursor-pointer
                    flex items-center justify-center text-muted-foreground
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
@@ -250,7 +250,7 @@
           <button
             onclick={() => (mobileSearchOpen = true)}
             aria-label={t('nav.search')}
-            class="size-11 rounded-lg bg-muted border-none cursor-pointer
+            class="size-11 rounded-full bg-muted border-none cursor-pointer
                    flex items-center justify-center text-muted-foreground
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
@@ -259,7 +259,7 @@
           <button
             onclick={() => (mobileMenuOpen = true)}
             aria-label={t('nav.menu')}
-            class="sm:hidden size-11 rounded-lg bg-muted border-none cursor-pointer
+            class="sm:hidden size-11 rounded-full bg-muted border-none cursor-pointer
                    flex items-center justify-center text-muted-foreground
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
@@ -277,7 +277,7 @@
   </div>
 
   <Sheet.Root bind:open={mobileSearchOpen}>
-    <Sheet.Content side="top" class="p-4">
+    <Sheet.Content side="top" class="p-5">
       <Sheet.Title class="sr-only">{t('nav.search')}</Sheet.Title>
       <GlobalSearch
         variant="sheet"
@@ -288,7 +288,7 @@
   </Sheet.Root>
 
   <Sheet.Root bind:open={mobileMenuOpen}>
-    <Sheet.Content side="right" class="w-64 p-4">
+    <Sheet.Content side="right" class="w-64 p-5">
       <Sheet.Title class="text-base font-bold mb-2">{t('nav.menu')}</Sheet.Title>
       <div class="flex flex-col gap-1">
         <a href="/hilfe" onclick={() => (mobileMenuOpen = false)} class="min-h-11 flex items-center px-3 rounded-lg text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">{t('support.title')}</a>
@@ -343,7 +343,7 @@
 
   <!-- ── Footer ── -->
   <footer class="border-t shrink-0">
-    <div class="page-shell text-xs text-muted-foreground gap-1 pt-4 pb-4 text-center sm:text-left">
+    <div class="page-shell text-xs text-muted-foreground gap-1 pt-5 pb-5 text-center sm:text-left">
       {t('footer.disclaimer')} {t('footer.independent')}<br><a href="https://data.wien.gv.at" target="_blank" rel="nofollow noopener" class="text-link underline underline-offset-2 hover:no-underline">{t('embed.attribution')}</a>
       · <a href="https://www.unsereoebb.at" target="_blank" rel="nofollow noopener" class="text-link underline underline-offset-2 hover:no-underline">{t('embed.attributionOebb')}</a><br>
         <nav aria-label={t('support.secondaryNav')} class="flex flex-wrap justify-center gap-x-5 gap-y-1 my-3">

@@ -27,7 +27,7 @@
   }
 </script>
 
-<div class="not-prose rounded-lg border border-border p-4">
+<div class="not-prose rounded-lg border border-border p-5">
   {#if done}
     <p class="text-sm text-muted-foreground">{t('localData.done')}</p>
   {:else if confirming}

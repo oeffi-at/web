@@ -70,11 +70,25 @@
 	--color-tile-success: var(--tile-success);
 	--color-segment-active: var(--segment-active);
 	--color-floating: var(--floating);
-	--radius-xs: 0.5rem;
-	--radius-sm: 0.625rem;
-	--radius-md: 0.8125rem;
-	--radius-lg: 1.3125rem;
-	--radius-xl: 1.625rem;
+	/*
+	 * Goldener Schnitt: 3, 5, 8, 13, 21, 34. Abstände und Radien haben dieselben
+	 * Stufen, damit ineinander liegende Flächen parallel laufen:
+	 * Radius außen − Innenabstand = Radius innen (21 − 8 = 13, 13 − 5 = 8).
+	 */
+	--spacing-0\.5: 0.1875rem;
+	--spacing-1: 0.3125rem;
+	--spacing-1\.5: 0.3125rem;
+	--spacing-2: 0.5rem;
+	--spacing-2\.5: 0.5rem;
+	--spacing-3: 0.8125rem;
+	--spacing-3\.5: 0.8125rem;
+	--spacing-5: 1.3125rem;
+	--spacing-8: 2.125rem;
+	--radius-xs: 0.3125rem;
+	--radius-sm: 0.5rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.8125rem;
+	--radius-xl: 1.3125rem;
 	--radius-2xl: 2.125rem;
 	--radius-3xl: var(--radius-2xl);
 	--radius-4xl: var(--radius-2xl);
@@ -125,7 +139,10 @@
 	width: 100%;
 	max-width: 72rem; /* 1152px */
 	margin-inline: auto;
-	padding-inline: 1rem;
+	padding-inline: 0.8125rem;
+	@media (width >= 40rem) {
+		padding-inline: 1.3125rem;
+	}
 }
 
 /*
@@ -139,7 +156,7 @@
 	background-color: var(--surface-2);
 	border-radius: var(--panel-radius);
 	box-shadow: var(--elevation-raised);
-	padding: 1rem;
+	padding: 1.3125rem;
 }
 
 @utility panel-flush {

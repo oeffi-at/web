@@ -499,7 +499,7 @@
 </div>
 
 {#if error}
-  <div class="rounded-md border border-destructive p-4 text-sm text-destructive">{t(error)}</div>
+  <div class="rounded-md border border-destructive p-5 text-sm text-destructive">{t(error)}</div>
 {/if}
 
 {#if loading}
@@ -549,7 +549,7 @@
   {/each}
 
   {#if totalPages > 1}
-    <div class="pt-4">
+    <div class="pt-5">
       <Pagination.Root count={totalItems} perPage={20} {page} onPageChange={(p) => load(p)}>
         {#snippet children({ pages, currentPage })}
           <!-- Umbrechen statt über den Rand zu laufen: bei vielen Seiten war die
@@ -590,7 +590,7 @@
              rounded-2xl border border-border bg-popover text-popover-foreground shadow-xl"
     >
       <!-- Header -->
-      <div class="flex items-center justify-between px-4 py-3 border-b border-border shrink-0">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-border shrink-0">
         <Dialog.Title class="text-base font-bold">{t('filter.button')}</Dialog.Title>
         <Dialog.Close>
           {#snippet child({ props })}
@@ -607,7 +607,7 @@
         </Dialog.Close>
       </div>
 
-      <div class="flex-1 overflow-y-auto min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-4 p-4">
+      <div class="flex-1 overflow-y-auto min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-5 p-5">
 
         <!-- Linien -->
         <div class="space-y-2.5">
@@ -637,13 +637,13 @@
               </div>
             {/each}
             {#if groupedLines.length === 0}
-              <p class="text-xs text-muted-foreground py-4">{t('filter.noLinesFound')}</p>
+              <p class="text-xs text-muted-foreground py-5">{t('filter.noLinesFound')}</p>
             {/if}
           </div>
         </div>
 
         <!-- Optionen -->
-        <div class="space-y-4">
+        <div class="space-y-5">
 
           <!-- Zeitraum: Presets + eigene Auswahl (Mockup 8) -->
           <div class="space-y-1.5">
@@ -787,7 +787,7 @@
       </div>
 
       <!-- Footer Actions -->
-      <div class="px-4 py-3 border-t border-border shrink-0 flex gap-2">
+      <div class="px-5 py-3 border-t border-border shrink-0 flex gap-2">
         <button
           onclick={resetAll}
           class="flex-1 min-h-11 rounded-4xl border py-2.5 text-sm text-muted-foreground

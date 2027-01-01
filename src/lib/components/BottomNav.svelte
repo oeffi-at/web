@@ -30,15 +30,15 @@
   aria-label={t('nav.label')}
   class="sm:hidden fixed z-40 left-3 right-3 mx-auto w-fit max-w-[calc(100%-1.5rem)]
          bottom-[calc(env(safe-area-inset-bottom,0px)+0.5rem)]
-         rounded-[1.75rem] bg-floating backdrop-blur-md shadow-floating overflow-hidden"
+         rounded-full bg-floating backdrop-blur-md shadow-floating overflow-hidden"
 >
-  <ScrollFade class="flex items-stretch gap-1 p-1.5" fadeFrom="var(--card)">
+  <ScrollFade class="flex items-stretch gap-1 p-1" fadeFrom="var(--card)">
     {#each navItems as { href, active, label, Icon } (href)}
       <a
         {href}
         aria-current={active ? 'page' : undefined}
         class="flex flex-col items-center justify-center gap-[3px] no-underline shrink-0
-               min-h-12 w-[4.6rem] px-1 py-1 transition-colors rounded-[1.35rem]
+               min-h-12 w-[4.6rem] px-1 py-1 transition-colors rounded-full
                focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring
                {active ? 'text-foreground font-semibold bg-muted' : 'text-muted-foreground'}"
       >

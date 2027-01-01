@@ -40,7 +40,7 @@
       <li>
         <a
           href={cityHref(operatorPath(operator.slug))}
-          class="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3.5 no-underline text-inherit transition-colors hover:bg-muted/40
+          class="flex items-center gap-3 rounded-xl border border-border bg-card px-5 py-3 no-underline text-inherit transition-colors hover:bg-muted/40
                  focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
         >
           <span class="flex-1 min-w-0 space-y-1">

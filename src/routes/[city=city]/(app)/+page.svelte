@@ -454,7 +454,7 @@
 
   <!-- ── Error ── -->
   {#if $error}
-    <div class="py-4">
+    <div class="py-5">
       <Alert.Root variant="destructive">
         <AlertCircleIcon />
         <Alert.Title>{t('errors.loadFailed')}</Alert.Title>
@@ -470,7 +470,7 @@
        unterhalb des sichtbaren Bereichs, statt beim Eintreffen der Liste
        nach unten zu springen (Lighthouse: Layout Shift durch den Footer). -->
   {#if awaitingFirstList}
-  <div class="py-4 space-y-2 min-h-screen">
+  <div class="py-5 space-y-2 min-h-screen">
     {#each Array(5) as _, i (i)}
       <div class="h-16 rounded-xl border bg-muted animate-pulse"></div>
     {/each}
@@ -586,7 +586,7 @@
     {:else}
       <!-- Die gewählte Meldungsart enthält nur Haltestellenhinweise, und die
            stehen in der Übersicht, nicht in den Meldungsarten. -->
-      <p class="px-3 py-6 text-sm text-muted-foreground">{t('empty.filtered')}</p>
+      <p class="px-3 py-5 text-sm text-muted-foreground">{t('empty.filtered')}</p>
     {/each}
   {:else}
     <!-- ── Meine Linien (Task E1): nur mit gemerkten Linien, erst im Browser ── -->
@@ -594,7 +594,7 @@
 
     <!-- ── Akut: hellrote Fläche mit eigenem Kopf („Variante C“) ── -->
     {#if acuteGroup}
-      <div class="pb-4">
+      <div class="pb-5">
         <AcuteDisruptionsPanel
           items={acuteGroup.items}
           entries={acuteEntries.map((entry) => entry.lead)}
@@ -620,11 +620,11 @@
     {:else if stopNoticeBundles.length > 0}
       <!-- Ohne den Satz begänne die Seite mit den Haltestellenhinweisen und
            läse sich, als wären sie die akuten Störungen. -->
-      <p class="mb-4 rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground">{t('home.noAcute')}</p>
+      <p class="mb-5 rounded-xl border border-border bg-card px-5 py-3 text-sm text-muted-foreground">{t('home.noAcute')}</p>
     {/if}
 
     {#if campaigns.length > 0}
-      <ul class="mb-4 space-y-1 rounded-2xl border border-border bg-card px-4 py-3 text-sm" aria-label={t('home.campaignLabel')}>
+      <ul class="mb-5 space-y-1 rounded-xl border border-border bg-card px-5 py-3 text-sm" aria-label={t('home.campaignLabel')}>
         {#each campaigns as campaign (campaign.id)}
           <li>
             <span class="text-muted-foreground">{t(campaign.provider === 'wiener-linien' ? 'home.campaignLabel' : 'home.campaignLabelOther')}:</span>
@@ -638,7 +638,7 @@
     {/if}
 
     <!-- Ab `lg` stehen Haltestellenhinweise und weitere Meldungen nebeneinander. -->
-    <div class="grid gap-x-6 gap-y-2 lg:grid-cols-2 lg:items-start">
+    <div class="grid gap-x-5 gap-y-2 lg:grid-cols-2 lg:items-start">
     <!-- ── Hinweise an Haltestellen: eine Zeile je Haltestelle, nur Name,
          Art und betroffene Linien (kein Meldungstitel) ── -->
     {#if stopNoticeBundles.length > 0}

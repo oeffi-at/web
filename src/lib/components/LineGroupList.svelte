@@ -47,7 +47,7 @@
   })
 </script>
 
-<div class="space-y-6">
+<div class="space-y-5">
   {#each groups as group (group.bucket)}
     {@const Icon = group.bucket === OTHER_BUCKET ? RouteIcon : MODE_ICON[group.bucket]}
     <div>

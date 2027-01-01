@@ -139,7 +139,7 @@
   {:else if d.provider === 'oebb'}
     <span
       class="inline-flex items-center justify-center px-1.5 font-bold leading-none shrink-0
-             h-[22px] min-w-[26px] text-xs rounded-[3px]"
+             h-[22px] min-w-[26px] text-xs rounded-xs"
       style="background-color: #e2001a; color: #ffffff;"
     >
       ÖBB
@@ -156,8 +156,8 @@
   href={cityHref(`/stoerung/${d.id}`)}
   class="group flex flex-col gap-1.5 bg-card no-underline text-inherit transition-colors hover:bg-muted/40
          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-         rounded-xl border border-border py-3 px-3.5
-         {variant === 'acute' ? 'h-full' : flatOnDesktop ? 'sm:rounded-none sm:border-0 sm:border-b sm:bg-transparent sm:py-3 sm:px-1' : ''}"
+         border border-border py-3
+         {variant === 'acute' ? 'h-full rounded-lg px-3' : flatOnDesktop ? 'sm:rounded-none sm:border-0 sm:border-b sm:bg-transparent sm:py-3 sm:px-1 rounded-xl px-5' : 'rounded-xl px-5'}"
 >
 {#if variant === 'acute'}
   <div class="flex items-center gap-2 min-h-[22px]">

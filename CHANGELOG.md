@@ -7,7 +7,8 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 ### Neues Aussehen (Farben, Schrift, Rundungen, Schatten)
 
 - Die Website übernimmt die Farben der App: warme Cremetöne statt Blaugrau, dunkel ein warmes Braunschwarz. Knöpfe, Links und die aktive Navigation sind fast schwarz, Links im Text unterstrichen. Rot steht nur noch für akute Störungen.
-- Größere Rundungen, Karten mit weichem Schatten, Linien-Badges mit runderen Ecken, Seitentitel 26 und 33 statt 36 und 48 Pixel, Titel in Meldungslisten 16 statt 15 Pixel. Die Lichtinseln im Hintergrund entfallen.
+- Abstände und Rundungen folgen dem Goldenen Schnitt (3, 5, 8, 13, 21, 34 Pixel). Innere Flächen sind um den Innenabstand weniger gerundet als die Karte, in der sie liegen.
+- Karten mit weichem Schatten, Linien-Badges mit runderen Ecken, Seitentitel 26 und 33 statt 36 und 48 Pixel, Titel in Meldungslisten 16 statt 15 Pixel. Die Lichtinseln im Hintergrund entfallen.
 - Farben gibt es nur noch einmal für Website und App (`design/tokens/color.*.json`), dazu neu Schatten. Der Grundradius `--radius` ist durch feste Stufen ersetzt.
 - Fehlerseite, Farbe der Browserleiste und Einbettungen im Stil öffi.at folgen den neuen Farben.
 

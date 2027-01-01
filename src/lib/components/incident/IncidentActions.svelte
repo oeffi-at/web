@@ -9,7 +9,7 @@
   Button, siehe DisruptionConfirmationCta.svelte — kein Toggle, keine
   Notification-Semantik) + Teilen. Nutzt die `panel`-Utility aus Phase 1
   statt des bisher hier wie überall sonst wiederholten
-  "rounded-xl border p-4".
+  "rounded-xl border p-5".
 -->
 <script lang="ts">
   import { Button } from '#lib/components/ui/button/index.js'

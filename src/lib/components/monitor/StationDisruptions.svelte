@@ -121,7 +121,7 @@
   {/if}
 
   {#if total === 0}
-    <p class="rounded-xl border border-border bg-card px-4 py-3.5 text-sm text-muted-foreground">
+    <p class="rounded-xl border border-border bg-card px-5 py-3 text-sm text-muted-foreground">
       {t('monitor.noStationDisruptions')}
     </p>
   {/if}

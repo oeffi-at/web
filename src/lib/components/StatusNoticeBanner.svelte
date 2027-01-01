@@ -28,7 +28,7 @@
   <section role="status" aria-label={t('statusNotice.regionLabel')} class="mt-3 flex flex-col gap-2">
     {#each notices as notice (notice.id)}
       {@const timeText = formatNoticeWindow(notice, now, getLocale(), labels)}
-      <div class="flex gap-3 rounded-xl border border-link/30 bg-link/5 px-4 py-3 text-sm">
+      <div class="flex gap-3 rounded-xl border border-link/30 bg-link/5 px-5 py-3 text-sm">
         <Wrench class="size-4 mt-0.5 shrink-0 text-link" aria-hidden="true" />
         <div class="min-w-0 flex-1">
           <p class="text-xs font-semibold text-muted-foreground">

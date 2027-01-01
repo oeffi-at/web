@@ -210,7 +210,7 @@
 
 <h1 class="sr-only">{t('monitor.title')}</h1>
 
-<div class="space-y-4">
+<div class="space-y-5">
   <div class="space-y-1 pb-1">
     <p class="eyebrow">{t('nav.monitor')}</p>
     <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">{t('monitor.welcomeTitle')}</h2>
@@ -231,7 +231,7 @@
     </div>
     <Button
       variant="outline"
-      class="h-14 px-4 shrink-0"
+      class="h-14 px-5 shrink-0"
       onclick={locateNearby}
       disabled={nearbyState === 'locating' || nearbyState === 'loading'}
     >
@@ -248,7 +248,7 @@
 
   {#if search.trim().length >= MIN_QUERY_LENGTH || searchError}
     {#if searchError}
-      <div role="alert" class="rounded-md border border-destructive p-4 text-sm text-destructive">{t(searchError)}</div>
+      <div role="alert" class="rounded-md border border-destructive p-5 text-sm text-destructive">{t(searchError)}</div>
     {:else if searching}
       <div class="space-y-2" aria-live="polite">
         <span class="sr-only">{t('monitor.searching')}</span>
@@ -257,7 +257,7 @@
         {/each}
       </div>
     {:else if results.length === 0}
-      <p aria-live="polite" class="text-muted-foreground text-sm py-6 text-center">{t('monitor.noResults')}</p>
+      <p aria-live="polite" class="text-muted-foreground text-sm py-5 text-center">{t('monitor.noResults')}</p>
     {:else}
       <ul class="space-y-2">
         {#each results as station (station.id)}
@@ -310,7 +310,7 @@
           {/each}
         </ul>
       {:else if messageKey}
-        <div class="rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
+        <div class="rounded-lg border border-border bg-muted/30 px-5 py-3 text-sm text-muted-foreground">
           <p>{t(messageKey)}</p>
           {#if !['locating', 'loading'].includes(nearbyState)}
             <button
@@ -323,7 +323,7 @@
       {/if}
     </section>
   {:else}
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
       <div class="space-y-2">
         <p class="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t('monitor.recentHeading')}</p>
         {#if recentSearches.length === 0}

@@ -335,7 +335,7 @@
 </section>
 
 {#if error}
-  <div class="rounded-md border border-destructive p-4 text-sm text-destructive">{t(error)}</div>
+  <div class="rounded-md border border-destructive p-5 text-sm text-destructive">{t(error)}</div>
 {:else if linesUnknown}
   <p class="text-muted-foreground text-sm py-8 text-center">{t('stats.linesUnknown')}</p>
 {:else if loading && !stats}
@@ -344,7 +344,7 @@
     <div class="h-48 rounded-lg border bg-muted animate-pulse"></div>
   </div>
 {:else if stats}
-  <div class="space-y-6 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
+  <div class="space-y-5 transition-opacity {loading ? 'opacity-60' : ''}" aria-busy={loading}>
     <!-- ── Kennzahlen ── -->
     <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
       <div class="col-span-2 sm:col-span-3 lg:col-span-1 rounded-lg border border-border p-3">
@@ -368,7 +368,7 @@
     </section>
 
     {#if stats.data.total === 0}
-      <p class="text-muted-foreground text-sm py-6 text-center">{t('stats.empty')}</p>
+      <p class="text-muted-foreground text-sm py-5 text-center">{t('stats.empty')}</p>
     {:else}
       <!-- ── Verlauf: eine Reihe, Balken je Zeitabschnitt ── -->
       <section class="space-y-2">

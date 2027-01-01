@@ -25,7 +25,7 @@
   description={tMeta(`support.${article.summaryKey}`)}
   canonical={canonicalUrl(`/hilfe/${article.id}`)}
 />
-<div class="max-w-3xl mx-auto space-y-5 pb-6">
+<div class="max-w-3xl mx-auto space-y-5 pb-5">
   <nav aria-label="Breadcrumb">
     <a href="/hilfe" class="inline-flex min-h-11 items-center gap-1 text-sm text-link hover:underline">
       <ChevronLeft class="size-4" aria-hidden="true" />{t('support.backToHelp')}

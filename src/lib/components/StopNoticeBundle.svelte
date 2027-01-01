@@ -61,7 +61,7 @@
 
 <a
   {href}
-  class="group flex items-center gap-3 px-3 py-2.5 min-h-14 no-underline text-inherit transition-colors hover:bg-muted/40
+  class="group flex items-center gap-3 px-5 py-3 min-h-14 no-underline text-inherit transition-colors hover:bg-muted/40
          focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
   data-testid="stop-notice-row"
 >

@@ -117,7 +117,7 @@
             <Marker.Root variant="separator" class="text-xs"><Marker.Content>{month}</Marker.Content></Marker.Root>
           </li>
         {/if}
-        <li class="relative pl-6 pb-4 last:pb-0">
+        <li class="relative pl-5 pb-5 last:pb-0">
           <!-- Linie und Punkt der Timeline -->
           {#if n < visible.length - 1}
             <span class="absolute left-[4px] top-3 bottom-0 w-px bg-border" aria-hidden="true"></span>
@@ -195,7 +195,7 @@
         type="button"
         onclick={() => (showAll = !showAll)}
         aria-expanded={showAll}
-        class="ml-6 min-h-11 text-sm font-medium text-link bg-transparent border-none cursor-pointer p-0 font-[inherit]
+        class="ml-5 min-h-11 text-sm font-medium text-link bg-transparent border-none cursor-pointer p-0 font-[inherit]
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >{showAll ? t('disruption.historyShowLess') : t('disruption.historyShowAll', { count: timeline.length })}</button>
     {/if}

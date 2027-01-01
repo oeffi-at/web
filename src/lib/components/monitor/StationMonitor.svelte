@@ -446,7 +446,7 @@
   })
 </script>
 
-<div class="space-y-4">
+<div class="space-y-5">
 <div class="flex items-start justify-between gap-3">
   <div class="min-w-0">
     <p class="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -503,7 +503,7 @@
 <EditorialNoticeBanner notices={editorialNotices} />
 
 <!-- Am Handy zwei Tabs. Ab `lg` stehen beide Bereiche nebeneinander, die Tabs entfallen. -->
-<div class="lg:hidden flex gap-0.5 rounded-xl bg-muted p-1" role="tablist" aria-label={t('monitor.sectionsLabel')}>
+<div class="lg:hidden flex gap-0.5 rounded-lg bg-muted p-1" role="tablist" aria-label={t('monitor.sectionsLabel')}>
   {#each ([['departures', t('monitor.tabDepartures')], ['disruptions', t('monitor.tabDisruptions')]] as const) as [key, label] (key)}
     {@const active = section === key}
     <button
@@ -513,7 +513,7 @@
       aria-selected={active}
       aria-controls={key === 'disruptions' ? 'stoerungen' : 'abfahrten'}
       onclick={() => selectSection(key)}
-      class="flex-1 min-h-10 inline-flex items-center justify-center gap-1.5 rounded-lg text-sm cursor-pointer font-[inherit] border-none
+      class="flex-1 min-h-10 inline-flex items-center justify-center gap-1.5 rounded-md text-sm cursor-pointer font-[inherit] border-none
              transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
              {active ? 'bg-segment-active text-foreground font-semibold shadow-sm' : 'bg-transparent text-muted-foreground'}"
     >
@@ -525,7 +525,7 @@
   {/each}
 </div>
 
-<div class="lg:grid lg:grid-cols-2 lg:gap-7 lg:items-start">
+<div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-start">
 <section
   id="abfahrten"
   aria-labelledby="station-departures-heading"
@@ -542,7 +542,7 @@
     <button
       type="button"
       onclick={() => selectSection('disruptions')}
-      class="lg:hidden w-full flex items-center gap-2.5 rounded-xl border border-destructive/25 bg-destructive/[0.06] px-3 py-2.5
+      class="lg:hidden w-full flex items-center gap-2.5 rounded-xl border border-destructive/25 bg-destructive/[0.06] px-5 py-3
              text-left cursor-pointer font-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       data-testid="station-acute-strip"
     >
@@ -566,10 +566,10 @@
 {/if}
 
 {#if loadingDepartures}
-  <p class="text-sm text-muted-foreground py-4">{t('monitor.loadingDepartures')}</p>
+  <p class="text-sm text-muted-foreground py-5">{t('monitor.loadingDepartures')}</p>
 {:else if departures}
   {#if departures.platforms.length === 0}
-    <p class="text-muted-foreground text-sm py-6 text-center">{t('monitor.noDepartures')}</p>
+    <p class="text-muted-foreground text-sm py-5 text-center">{t('monitor.noDepartures')}</p>
   {:else}
     <!-- Typ-Filter-Pills — nur relevant, wenn die Haltestelle mehr als einen Verkehrsmittel-Typ bedient. -->
     {#if platformTypeCount > 1}
@@ -597,7 +597,7 @@
     {/if}
 
     {#if filteredPlatforms.length === 0}
-      <p class="text-muted-foreground text-sm py-6 text-center">{t('monitor.noDepartures')}</p>
+      <p class="text-muted-foreground text-sm py-5 text-center">{t('monitor.noDepartures')}</p>
     {/if}
 
     <!-- Eine chronologische Liste, keine Verkehrsmittel-Überschriften — die Modus-Chips oben sind reiner
@@ -626,7 +626,7 @@
           type="button"
           onclick={() => (noDeparturesExpanded = !noDeparturesExpanded)}
           aria-expanded={noDeparturesExpanded}
-          class="w-full min-h-11 flex items-center gap-2 border-none bg-transparent px-3.5 py-2.5
+          class="w-full min-h-11 flex items-center gap-2 border-none bg-transparent px-5 py-3
                  text-left text-xs cursor-pointer font-[inherit] hover:bg-muted/40 transition-colors
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
@@ -689,7 +689,7 @@
 
 <a
   href="/einbetten?station={station.id}"
-  class="flex items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 py-3 no-underline text-inherit
+  class="flex items-center gap-2.5 rounded-xl border border-border bg-card px-5 py-3 no-underline text-inherit
          hover:bg-muted/40 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 >
   <MonitorPlay class="size-4 shrink-0" aria-hidden="true" />

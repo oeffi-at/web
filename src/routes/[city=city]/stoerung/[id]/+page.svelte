@@ -385,11 +385,11 @@
      statt eines fluiden 1/3-Anteils (lg:grid-cols-3 vorher) — verhindert,
      dass die Aktionen-Spalte auf sehr breiten Screens unnötig breit wird.
      Hauptinhalt fließt jetzt ohne eigenen Karten-Rahmen (vorher
-     "rounded-xl border p-4 sm:p-5" um den gesamten Inhalt) — nur die
+     "rounded-xl border p-5 sm:p-5" um den gesamten Inhalt) — nur die
      Seitenspalte ist als `panel` gefasst (IncidentActions/IncidentMeta). ── -->
-<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] gap-4 items-start">
+<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] gap-5 items-start">
 
-  <div class="space-y-4 min-w-0">
+  <div class="space-y-5 min-w-0">
 
     <IncidentHeader {d} {view} lines={headerLines} {linesWithoutPage} incidentTitle={incident && (view.lang === 'de') ? incident.title : null} status={incident ? (incidentActive ? 'active' : 'ended') : undefined} />
 
@@ -397,7 +397,7 @@
 
     <!-- Die Meldung als Card (shadcn-Stil): aktueller Text, Von/Bis und als
          Fußzeile die Quelle (Marker). -->
-    <div class="rounded-xl border border-border bg-card p-4 sm:p-5 space-y-4" data-testid="disruption-card">
+    <div class="rounded-xl border border-border bg-card p-5 sm:p-5 space-y-5" data-testid="disruption-card">
       <!-- Vorfall: alle laufenden Meldungen mit Linien und Text direkt hier,
            beendete eingeklappt darunter — kein Klick auf andere Seiten nötig. -->
       {#if incident}
@@ -570,7 +570,7 @@
             mode="mobile"
           />
         </div>
-        <div class="hidden lg:block rounded-xl border border-border p-4">
+        <div class="hidden lg:block rounded-xl border border-border p-5">
           <LineRouteDiagram
             variant={singleVariantDirection.variants[0]}
             lineColor={diagramLineColor}
@@ -594,7 +594,7 @@
        `lg:sticky lg:top-4`: bleibt beim Scrollen des (potenziell langen)
        Hauptinhalts sichtbar. Der Header ist bewusst NICHT sticky (Phase 1),
        darum kollidiert `top-4` mit nichts. ── -->
-  <div class="space-y-4 lg:sticky lg:top-4">
+  <div class="space-y-5 lg:sticky lg:top-4">
     <IncidentActions {d} {canonical} shareTitle={view.title} />
     {#if mapSegments.length > 0}
       <ContextMapCard subtitle={mapSubtitle} segments={mapSegments} />
@@ -607,7 +607,7 @@
 <!-- ── Verlauf als vertikale Timeline, darunter die zugehörigen Meldungen
      (oeffi-api ADR-0040) als eingeklapptes Accordion — beide unter dem zweispaltigen Grid, so
      breit wie die Hauptspalte. ── -->
-<div class="mt-6 space-y-4 lg:max-w-[calc(100%-23rem)]">
+<div class="mt-5 space-y-5 lg:max-w-[calc(100%-23rem)]">
   <!-- Bei einem Vorfall stehen die Texte aller Meldungen schon oben; der
        Verlauf nur dieser einen Meldung wäre dort irreführend. -->
   {#if !incident}

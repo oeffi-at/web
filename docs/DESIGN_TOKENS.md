@@ -25,6 +25,8 @@ Farben, Schatten, Schrift und Linienfarben haben eine Quelle: `design/tokens/`. 
 - Knöpfe, Links und Ausgewähltes sind fast schwarz (`primary`, `muted`). Farbe tragen nur Linien und Meldungen, Rot nur akute Störungen.
 - `text-link` unterstreicht von selbst, weil Links dieselbe Farbe wie Text haben. In reinen Linklisten wie der Fußzeile `no-underline` setzen.
 - Karten haben einen weichen Schatten (`panel`, `shadow-raised`) statt eines Rahmens. Was über der Seite schwebt, bekommt `shadow-floating`.
+- Abstände und Rundungen folgen dem Goldenen Schnitt: 3, 5, 8, 13, 21, 34 px. Ineinander liegende Flächen laufen parallel: Radius außen − Innenabstand = Radius innen. Eine Karte (21) mit 8 Innenabstand enthält Flächen mit 13, ein Umschalter (13) mit 5 Innenabstand Segmente mit 8.
+- Karten haben innen 21 px (`p-5`), Zeilen in Karten 13 px oben und unten und 21 px seitlich (`px-5 py-3`). Dafür gibt es `1` (5), `2` (8), `3` (13), `5` (21) und `8` (34). `4`, `6`, `7` und `10` lehnt `pnpm test` bei Innenabständen und Lücken ab. Größen von Symbolen und Knöpfen (`size-4`, `h-11`) sind davon nicht betroffen.
 - Weiße Zeichen stehen auf den `tile-…`-Farben, nicht auf `destructive`: das ist im dunklen Theme eine helle Textfarbe.
 
 ## Schriftgrößen auf der Website
@@ -52,9 +54,9 @@ MaterialTheme(
 
 Bausteine heißen in App und Storybook gleich: Linien-Badge, Meldungskarte, Sammelzeile, Statusanzeige, Filter-Pillen, Button.
 
-Website und App haben dieselben Farben und Radien. Textstile und Abstände der App stehen in `design/tokens/app/`. Schatten und Weichzeichnung stehen nicht in der Kotlin-Datei, die baut die App selbst.
+Website und App haben dieselben Farben. Textstile, Abstände und Radien der App stehen in `design/tokens/app/`. Schatten und Weichzeichnung stehen nicht in der Kotlin-Datei, die baut die App selbst.
 
-`design/tokens/scale.json` beschreibt, was die Website mit Tailwind-Klassen macht, und ändert dort nichts. `pnpm test` vergleicht Radien und Überschriften-Stile mit `layout.css` und prüft, dass Schrift auf jeder Material-3-Fläche 4,5:1 erreicht.
+`design/tokens/scale.json` beschreibt, was die Website mit Tailwind-Klassen macht, und ändert dort nichts. `pnpm test` vergleicht Abstände, Radien und Überschriften-Stile mit `layout.css` und prüft, dass Schrift auf jeder Material-3-Fläche 4,5:1 erreicht.
 
 ## Was nicht dazugehört
 

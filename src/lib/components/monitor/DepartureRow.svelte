@@ -63,7 +63,7 @@
   const laterDepartures = $derived(platform.departures.slice(1))
 </script>
 
-<div class="px-3.5 py-3 flex items-center gap-3">
+<div class="px-5 py-3 flex items-center gap-3">
   {#if isNightLine(platform.line_name)}
     <span class="relative inline-flex shrink-0">
       <LineBadge marker line={platform.line_name} size="md" />

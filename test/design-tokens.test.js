@@ -120,6 +120,9 @@ test('Farben passen zu jeder Fläche, auf der sie vorkommen', () => {
 
 test('scale.json entspricht den Werten in layout.css', () => {
   const scale = JSON.parse(read('design/tokens/scale.json'))
+  for (const [key, px] of [['0\\.5', 3], ['1', 5], ['1\\.5', 5], ['2', 8], ['2\\.5', 8], ['3', 13], ['3\\.5', 13], ['5', 21], ['8', 34]]) {
+    assert.ok(css.includes(`--spacing-${key}: ${scale.space[px].$value};`), `spacing ${key}`)
+  }
   for (const [name, { $value }] of Object.entries(scale.radius).filter(([name]) => !name.startsWith('$'))) {
     assert.ok(css.includes(`--radius-${name}: ${$value};`), `radius ${name}`)
   }
@@ -189,4 +192,15 @@ test('neue Flächen-/Typo-Utilities sind definiert', () => {
 
 test('Reduced-Motion-Block bleibt erhalten', () => {
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
+})
+
+test('Innenabstände und Lücken bleiben in den Stufen des Goldenen Schnitts', () => {
+  const offScale = /(?<![\w-])(?:p[xytrbl]?|gap(?:-[xy])?|space-[xy])-(?:4|6|7|10)(?![\w.[])/g
+  const found = []
+  const src = fileURLToPath(new URL('../src/', import.meta.url))
+  for (const file of readdirSync(src, { recursive: true, encoding: 'utf-8' })) {
+    if (!file.endsWith('.svelte') || file.replaceAll('\\', '/').startsWith('lib/components/ui/')) continue
+    for (const [match] of readFileSync(src + file, 'utf-8').matchAll(offScale)) found.push(`${file}: ${match}`)
+  }
+  assert.deepEqual(found, [])
 })

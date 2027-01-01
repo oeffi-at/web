@@ -62,7 +62,7 @@
   })
 </script>
 <MetaTags title={tMeta('support.title')} description={tMeta('support.intro')} canonical={canonicalUrl('/hilfe')} />
-<div class="max-w-3xl mx-auto space-y-6 pb-6">
+<div class="max-w-3xl mx-auto space-y-5 pb-5">
   <PageIntro heading={t('support.title')} />
   <p class="text-muted-foreground">{t('support.intro')}</p>
 
@@ -92,17 +92,17 @@
       <ul class="grid gap-2 sm:grid-cols-2">
         {#each tasks as [href, key, help] (key)}
           <li class="panel flex flex-col gap-1">
-            <a href={siteHref(href)} class="inline-flex min-h-11 items-center font-semibold text-link hover:underline">{t(`support.${key}`)}</a>
+            <a href={siteHref(href)} class="-my-2 inline-flex min-h-11 items-center font-semibold text-link hover:underline">{t(`support.${key}`)}</a>
             <p class="text-sm text-muted-foreground">{t(`support.${key}Text`)}</p>
-            {#if help}<a href={helpPath(help)} class="inline-flex min-h-11 items-center self-start text-xs text-link underline">{t('support.tasksHelp')}</a>{/if}
+            {#if help}<a href={helpPath(help)} class="-mb-3 inline-flex min-h-11 items-center self-start text-xs text-link underline">{t('support.tasksHelp')}</a>{/if}
           </li>
         {/each}
       </ul>
     </section>
 
-    <section aria-labelledby="themen" class="space-y-4">
+    <section aria-labelledby="themen" class="space-y-5">
       <h2 id="themen" class="text-lg font-semibold">{t('support.topicsTitle')}</h2>
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-5 sm:grid-cols-2">
         {#each HELP_CATEGORIES as category (category)}
           <div class="panel space-y-1">
             <h3 class="font-semibold">{t(CATEGORY_LABEL[category])}</h3>
@@ -128,6 +128,6 @@
   <section class="panel space-y-1">
     <h2 class="font-semibold">{t('support.contactTitle')}</h2>
     <p class="text-sm text-muted-foreground">{t('support.contactBody')}</p>
-    <a href={helpPath('problem-melden')} class="inline-flex min-h-11 items-center text-link underline">{t('support.reportTitle')}</a>
+    <a href={helpPath('problem-melden')} class="-mb-2 inline-flex min-h-11 items-center text-link underline">{t('support.reportTitle')}</a>
   </section>
 </div>

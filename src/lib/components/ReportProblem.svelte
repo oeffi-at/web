@@ -21,5 +21,5 @@
   <p class="text-sm text-muted-foreground">{t('support.reportPrivacy')}</p>
   <p class="text-sm">{t('support.recipient')}: {#if contact}<ObfuscatedEmail user={contact.user} domain={contact.domain} />{:else}<a href="/impressum" class="text-link underline">{t('footer.imprint')}</a>{/if}</p>
   <a href="/datenschutz#kontaktaufnahme" class="text-link underline">{t('support.privacy')}</a>
-  <div><a {href} class="inline-flex min-h-11 items-center rounded-lg bg-primary text-primary-foreground px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{t('support.emailAction')}</a></div>
+  <div><a {href} class="inline-flex min-h-11 items-center rounded-lg bg-primary text-primary-foreground px-5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{t('support.emailAction')}</a></div>
 </div>

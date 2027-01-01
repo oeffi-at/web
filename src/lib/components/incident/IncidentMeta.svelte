@@ -99,7 +99,7 @@
       type="button"
       onclick={copyId}
       class="w-full inline-flex items-center justify-between gap-1.5 rounded-lg bg-muted border border-border
-             px-2.5 py-2 text-xs text-muted-foreground hover:text-foreground
+             px-3 py-2 text-xs text-muted-foreground hover:text-foreground
              cursor-pointer font-[inherit] min-h-11
              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >

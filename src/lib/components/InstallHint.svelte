@@ -132,7 +132,7 @@
       <p class="font-semibold leading-tight">{t('installHint.title')}</p>
       {#if platform === 'prompt'}
         <p class="mt-0.5 text-muted-foreground">{t('installHint.body')}</p>
-        <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
           <Button size="sm" onclick={install}>{t('installHint.install')}</Button>
           <a href="/hilfe/homescreen" class="inline-flex min-h-11 items-center text-link underline">{t('installHint.howto')}</a>
         </div>

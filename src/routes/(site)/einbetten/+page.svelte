@@ -391,7 +391,7 @@
   canonical={canonicalUrl('/einbetten')}
 />
 
-<div class="max-w-6xl mx-auto space-y-5 pb-6">
+<div class="max-w-6xl mx-auto space-y-5 pb-5">
   <PageIntro heading={t('embed.builder.title')} />
   <p class="text-muted-foreground max-w-3xl">
     {t('embed.builder.intro')}
@@ -421,7 +421,7 @@
 
   <div class="grid gap-5 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
     <!-- ── Einstellungen ── -->
-    <div class="space-y-4">
+    <div class="space-y-5">
       <fieldset class="panel space-y-2">
         <legend class="sr-only">{t('embed.builder.what')}</legend>
         <p class="text-sm font-semibold" aria-hidden="true">{t('embed.builder.what')}</p>
@@ -626,12 +626,12 @@
     </div>
 
     <!-- ── Vorschau + Code ── -->
-    <div class="space-y-4 min-w-0">
+    <div class="space-y-5 min-w-0">
       <section class="panel space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-semibold">{t('embed.builder.preview')}</h2>
           <div class="flex items-center gap-3">
-            <div class="inline-flex rounded-lg border p-0.5" role="group" aria-label={t('embed.builder.previewWidth')}>
+            <div class="inline-flex rounded-lg border p-1" role="group" aria-label={t('embed.builder.previewWidth')}>
               {#each PREVIEW_WIDTHS as option (option.label)}
                 <button
                   type="button"
@@ -661,7 +661,7 @@
             {/if}
           </div>
         </div>
-        <div class="preview-stage overflow-auto rounded-lg p-3 sm:p-6" class:preview-dark={previewDark}>
+        <div class="preview-stage overflow-auto rounded-lg p-3 sm:p-5" class:preview-dark={previewDark}>
           {#if previewSrc}
             <iframe
               bind:this={previewFrame}

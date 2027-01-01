@@ -11,7 +11,7 @@
   import ChangelogList from '#lib/components/ChangelogList.svelte'
 </script>
 <MetaTags title={tMeta('support.newsTitle')} description={tMeta('support.newsIntro')} canonical={canonicalUrl('/neuerungen')} />
-<div class="max-w-3xl mx-auto space-y-5 pb-6">
+<div class="max-w-3xl mx-auto space-y-5 pb-5">
   <PageIntro heading={t('support.newsTitle')} />
   <p class="text-muted-foreground">{t('support.newsIntro')}</p>
   <ChangelogList entries={changelog} />

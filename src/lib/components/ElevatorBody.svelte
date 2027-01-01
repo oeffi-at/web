@@ -82,7 +82,7 @@
 
   <!-- Bewusst eigener Block mit eigener Beschriftung: das ist der geplante
        Wartungstermin, nicht der Zeitraum der Störung. -->
-  <div class="rounded-lg bg-muted border border-border p-2.5">
+  <div class="rounded-lg bg-muted border border-border p-3">
     <p class="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">
       {t('disruption.elevatorServiceWindow')}
     </p>
