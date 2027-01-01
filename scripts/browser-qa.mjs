@@ -123,7 +123,7 @@ try {
     await expect(page).toHaveURL(/\/hilfe\/streckenvarianten$/)
     await expect(page.locator('h1')).toHaveText(locale === 'en' ? 'Route variants' : 'Streckenvarianten')
     await page.screenshot({ path: `${output}/${width}-${locale}-${theme}-help-topic.png`, fullPage: true })
-    for (const pathname of ['/neuerungen', '/feeds', '/wien/linie/1', '/wien/linie/2', '/wien/linie/3', '/wien', '/wien/archiv', '/wien/haltestelle/1001-qa-station']) {
+    for (const pathname of ['/neuerungen', '/feeds', '/wien/linie/1', '/wien/linie/2', '/wien/linie/3', '/wien', '/wien/archiv', '/wien/statistik', '/wien/haltestelle/1001-qa-station']) {
       await navigate(page, pathname)
       if (pathname.startsWith('/wien/haltestelle/')) {
         // Am Handy zwei Tabs, ab lg beide Bereiche nebeneinander. Der rote Streifen im Tab Abfahrten öffnet die Störungen.
@@ -144,6 +144,10 @@ try {
         await expect(bundles.first()).toHaveAttribute('href', /^\/wien\/haltestelle\/\d+-[^#]+#stoerungen$/)
         await bundles.first().screenshot({ path: `${output}/${width}-${locale}-${theme}-stop-notice-bundle.png` })
         await expect(page.locator('a[href="/wien/stoerung/qa-acute"]')).toBeVisible()
+      }
+      if (pathname === '/wien/statistik') {
+        await expect(page.getByRole('img', { name: locale === 'en' ? /per day/i : /pro Tag/i })).toBeVisible()
+        await expect(page.locator('main ol li')).toHaveCount(2)
       }
       if (pathname === '/feeds') {
         await expect(page.locator('h1')).toHaveText('Feeds')
@@ -398,6 +402,15 @@ try {
   await page.reload()
   await expect(dateButton).toHaveText(/Letzte 30 Tage/)
   await expect.poll(() => daysAgo(lastQuery()?.get('from'))).toBeGreaterThanOrEqual(30)
+
+  // Statistik ohne Treffer und bei Ausfall.
+  await page.goto(origin + '/wien/statistik')
+  await page.getByRole('button', { name: 'Geplant', exact: true }).click()
+  await expect(page.locator('main ol li')).toHaveCount(0)
+  await api.fail('/v1/disruptions/stats')
+  await page.goto(origin + '/wien/statistik')
+  await expect(page.getByText('Beim Abruf der Statistik ist ein Fehler aufgetreten.')).toBeVisible()
+  await api.reset()
 
   // API-Ausfall: Seiten ohne API-Abhängigkeit bleiben erreichbar.
   await api.fail('/v1/')
