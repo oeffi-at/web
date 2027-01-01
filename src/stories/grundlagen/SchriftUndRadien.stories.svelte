@@ -10,7 +10,7 @@
     title: 'Grundlagen/Schrift, Abstände und Radien',
     parameters: {
       controls: { disable: true },
-      docs: { description: { component: 'Eine Schrift für alles: Inter. Überschriften und Beschriftungen haben feste Stile (`page-title`, `section-label`, `eyebrow`), damit sie auf jeder Seite gleich aussehen. Alle Radien leiten sich vom Grundradius `--radius` ab. Dieselben Stufen bekommt die Android-App.\n\n**Nicht so:** Schriftgrößen in Pixel direkt in eine Komponente schreiben.' } },
+      docs: { description: { component: 'Eine Schrift für alles: Inter. Überschriften und Beschriftungen haben feste Stile (`page-title`, `section-label`, `eyebrow`), damit sie auf jeder Seite gleich aussehen. Alle Radien leiten sich vom Grundradius `--radius` ab.\n\n**Nicht so:** Schriftgrößen in Pixel direkt in eine Komponente schreiben.' } },
     },
   })
   /** Einträge einer Token-Gruppe ohne `$type` und `$description`. */

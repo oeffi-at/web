@@ -6,7 +6,8 @@ Farben, Grundradius, Schrift und Linienfarben haben eine Quelle: `design/tokens/
 | --- | --- |
 | `design/tokens/base.json` | Schrift, Grundradius, Linienfarben |
 | `design/tokens/color.light.json`, `color.dark.json` | Farben für hell und dunkel, dieselben Namen in beiden |
-| `design/tokens/scale.json` | Textstile, Abstände und Radius-Stufen der Website, für die App |
+| `design/tokens/scale.json` | Textstile, Abstände und Radius-Stufen der Website |
+| `design/tokens/app/` | Farben, Textstile, Abstände und Radien der App, dieselben Namen wie bei der Website, wo es sie dort gibt |
 | `design/tokens/material.json` | welche Farbe, Schrift und Form welche Rolle in Material 3 bekommt |
 | `src/routes/tokens.css` | erzeugt: CSS-Variablen, eingebunden in `layout.css` |
 | `src/lib/tokens.ts` | erzeugt: Linienfarben und dunkle Farben für Code ohne CSS (Badges, Karte, Share-Bilder) |
@@ -39,12 +40,14 @@ MaterialTheme(
 - Dynamische Farben (`dynamicLightColorScheme`) nicht verwenden, sonst nimmt die App die Farben des Hintergrundbilds an.
 - Farben ohne Rolle in Material 3 stehen in `OeffiColors` (Marke, Link, Erfolg, Meldungsarten), Linienfarben in `OeffiLineColors`.
 - `error` und `errorContainer` sind akuten Störungen vorbehalten, wie `destructive` auf der Website.
-- Großbuchstaben bei `sectionLabel` und `eyebrow` setzt die App selbst, `TextStyle` kennt das nicht.
+- Weiße Symbole stehen auf den `tile…`-Farben, Schrift und Symbole ohne Kachel in den `notice…`-Farben.
 - Paketname: `at.oeffi.app.design` (`PACKAGE` in `scripts/tokens-kotlin.mjs`).
 
 Bausteine heißen in App und Storybook gleich: Linien-Badge, Meldungskarte, Sammelzeile, Statusanzeige, Filter-Pillen, Button.
 
-`scale.json` beschreibt, was die Website mit Tailwind-Klassen macht, und ändert dort nichts. `pnpm test` vergleicht Radien und Überschriften-Stile mit `layout.css` und prüft, dass Schrift auf jeder Material-3-Fläche 4,5:1 erreicht.
+Die App ist wärmer gestaltet als die heutige Website und hat deshalb eigene Werte in `design/tokens/app/`. Schatten und Weichzeichnung stehen nicht in der Datei, die baut die App selbst.
+
+`design/tokens/scale.json` beschreibt, was die Website mit Tailwind-Klassen macht, und ändert dort nichts. `pnpm test` vergleicht Radien und Überschriften-Stile mit `layout.css` und prüft, dass Schrift auf jeder Material-3-Fläche 4,5:1 erreicht.
 
 ## Was nicht dazugehört
 

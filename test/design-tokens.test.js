@@ -86,7 +86,7 @@ test('oklch wird wie im Browser nach RGB umgerechnet', () => {
 
 test('App: Schrift auf jeder Material-3-Fläche erreicht 4,5:1 (WCAG AA)', async () => {
   for (const theme of /** @type {const} */ (['light', 'dark'])) {
-    const colors = materialColors(await load(['base.json', 'scale.json', 'material.json', `color.${theme}.json`]), theme)
+    const colors = materialColors(await load(['base.json', 'app/scale.json', 'material.json', `app/color.${theme}.json`]), theme)
     const pairs = Object.keys(colors).filter((name) => name.startsWith('on-')).map((name) => [name, name.slice(3)])
     const surfaces = Object.keys(colors).filter((name) => name.startsWith('surface-container'))
     pairs.push(['inverse-on-surface', 'inverse-surface'], ['inverse-primary', 'inverse-surface'], ['error', 'error-container'])
@@ -95,6 +95,25 @@ test('App: Schrift auf jeder Material-3-Fläche erreicht 4,5:1 (WCAG AA)', async
     for (const [text, surface] of pairs) {
       const ratio = contrast(colors[text], colors[surface])
       assert.ok(ratio >= 4.5, `${theme}, ${text} auf ${surface}: ${ratio.toFixed(2)}:1`)
+    }
+  }
+})
+
+test('App: Farben passen zu jeder Fläche, auf der sie vorkommen', () => {
+  const colors = (/** @type {string} */ theme) => /** @type {Record<string, { $value: string }>} */ (JSON.parse(read(`design/tokens/app/color.${theme}.json`)).color)
+  assert.deepEqual(Object.keys(colors('light')), Object.keys(colors('dark')))
+  for (const theme of ['light', 'dark']) {
+    const value = (/** @type {string} */ name) => toRgb(colors(theme)[name].$value)
+    for (const surface of ['background', 'card', 'surface-inset', 'muted']) {
+      const texts = ['foreground', 'muted-foreground', 'primary', 'destructive', 'success', 'notice-construction', 'notice-elevator', 'notice-stop-change', 'notice-planned']
+      for (const [name, min] of /** @type {[string, number][]} */ ([...texts.map((text) => [text, 4.5]), ['control-border', 3]])) {
+        const ratio = contrast(value(name), value(surface))
+        assert.ok(ratio >= min, `${theme}, ${name} auf ${surface}: ${ratio.toFixed(2)}:1`)
+      }
+    }
+    for (const tile of Object.keys(colors(theme)).filter((name) => name.startsWith('tile-'))) {
+      const ratio = contrast([255, 255, 255], value(tile))
+      assert.ok(ratio >= 3, `${theme}, weißes Symbol auf ${tile}: ${ratio.toFixed(2)}:1`)
     }
   }
 })
