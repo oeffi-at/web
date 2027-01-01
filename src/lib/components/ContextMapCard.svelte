@@ -9,7 +9,9 @@
   Eingeklappt kostet die Karte nichts: der MapLibre-Chunk (RouteMap.svelte)
   wird erst beim ersten Aufklappen per dynamischem Import geladen, die
   Routendaten holt bei Bedarf die aufrufende Seite über `onOpen`
-  (Abfahrtsmonitor: eine Route je Linie). Die Karte selbst fetcht nichts.
+  (Abfahrtsmonitor: eine Route je Linie). Gleise und Fahrwege der gezeigten
+  Linien (/strecken.json) lädt diese Komponente selbst; bis sie da sind oder
+  wenn sie fehlen, sind die Haltestellen gerade verbunden.
 
   Vollbild ist ein CSS-Overlay (`fixed inset-0`) statt der nativen Fullscreen-API
   (iOS-Safari kennt sie nur für Video): dieselbe RouteMap-Instanz bleibt bestehen,
@@ -25,6 +27,8 @@
   import X from '@lucide/svelte/icons/x'
   import { Spinner } from '#lib/components/ui/spinner/index.js'
   import type { MapSegment, MapStop } from '#lib/routeMapData.js'
+  import { fetchLineTracks } from '#lib/api/line-parts.js'
+  import type { LineTrack } from '#lib/linePath.js'
   import { t } from '#lib/i18n/index.js'
 
   interface Props {
@@ -69,6 +73,23 @@
   let enterButton = $state<HTMLButtonElement | null>(null)
   let closeButton = $state<HTMLButtonElement | null>(null)
   const bodyId = `context-map-${Math.random().toString(36).slice(2, 8)}`
+
+  let lineTracks = $state.raw<Record<string, LineTrack>>({})
+  /** Linien, deren Fahrwege geladen sind oder gerade geladen werden. */
+  const requestedLines = new Set<string>()
+  const tracedSegments = $derived(segments.map((seg) => (lineTracks[seg.lineName] ? { ...seg, track: lineTracks[seg.lineName] } : seg)))
+
+  $effect(() => {
+    if (!open) return
+    const missing = [...new Set(segments.map((seg) => seg.lineName))].filter((name) => name && !requestedLines.has(name))
+    if (missing.length === 0) return
+    for (const name of missing) requestedLines.add(name)
+    void fetchLineTracks(missing).then((tracks) => {
+      if (Object.keys(tracks).length > 0) lineTracks = { ...lineTracks, ...tracks }
+      // Leer heißt meist: gerade nicht erreichbar. Beim nächsten Aufklappen neu versuchen.
+      else for (const name of missing) requestedLines.delete(name)
+    })
+  })
 
   async function toggle() {
     open = !open
@@ -203,7 +224,7 @@
           </div>
         {:else if MapComponent && !loading && segments.length > 0}
           <MapComponent
-            {segments}
+            segments={tracedSegments}
             {focusStationId}
             onInitError={(reason) => (mapInitError = reason)}
             onStationSelect={onStationSelect ? handleStationSelect : undefined}

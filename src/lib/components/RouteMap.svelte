@@ -6,8 +6,8 @@
   RouteMap.svelte — Kontextkarte für Störungsdetail, Abfahrtsmonitor und
   Linienseite. Ersetzt die frühere DisruptionMap.svelte (Netz-GeoJSON,
   Filter, Auswahl, Abfahrten-Popover): Diese Karte zeichnet nur die Route
-  der übergebenen Segmente — geordnete Stops, Stop für Stop verbunden —,
-  betroffene Kanten rot, Haltestellen mit Namen, Umsteige-Badges darunter.
+  der übergebenen Segmente — geordnete Stops, entlang von Gleis oder Straße
+  verbunden (#lib/linePath) —, betroffene Kanten rot, Haltestellen mit Namen, Umsteige-Badges darunter.
   Das restliche Netz bleibt bewusst unsichtbar. Stationen sind klickbar
   (Popover mit Linien und „Abfahrten anzeigen"); bewusst kein Netz-Layer.
 
@@ -87,6 +87,9 @@
   let resizeObserver: ResizeObserver | null = null
   const reducedMotion = prefersReducedMotion()
 
+  /** Haltestellen, auf die die Karte zuletzt eingepasst wurde. */
+  let fittedTo: string | null = null
+
   const geo = $derived(buildRouteMapGeoJson(segments, focusStationId))
   const stopIndex = $derived(indexStops(segments))
 
@@ -124,13 +127,15 @@
         },
       },
     ])
-    const circleLayers: LayerSpecification[] = ZOOM_TIERS.map(
+    // Wichtige Haltestellen zuletzt, die Fokus-Station über allen.
+    const circleLayers: LayerSpecification[] = [...ZOOM_TIERS].reverse().map(
       (tier): LayerSpecification => ({
         id: `route-stops-circle-${tier}`,
         type: 'circle',
         source: 'route-stops',
         minzoom: tier,
         filter: tierFilter(tier),
+        layout: { 'circle-sort-key': ['case', ['get', 'focus'], 1, 0] },
         paint: {
           'circle-radius': ['case', ['get', 'focus'], 8, ['get', 'affected'], 6, ['get', 'faded'], 3.5, 5],
           'circle-color': ['case', ['get', 'focus'], dark ? '#1c1f26' : '#ffffff', ['get', 'affected'], dark ? '#1c1f26' : '#ffffff', dark ? '#e5e7eb' : '#ffffff'],
@@ -185,7 +190,7 @@
           type: 'symbol',
           source: 'route-stops',
           minzoom: FADED_LABEL_MIN_ZOOM,
-          filter: ['all', ['==', ['get', 'faded'], true], ['!=', ['get', 'labelled'], true]],
+          filter: ['all', ['==', ['get', 'faded'], true], ['!=', ['get', 'labelled'], true], ['!=', ['get', 'extra'], true]],
           layout: labelLayout,
           paint: { ...labelPaint, 'text-opacity': 0.8 },
         },
@@ -288,7 +293,7 @@
     for (const f of geo.stops.features) {
       const [lon, lat] = f.geometry.coordinates
       const id = f.properties?.id as number
-      if (f.properties?.affected) {
+      if (f.properties?.affected && !f.properties.extra) {
         const el = warningElement()
         markers.push({
           marker: new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -10] }).setLngLat([lon, lat]).addTo(map),
@@ -372,7 +377,7 @@
     return el
   }
 
-  function hitStop(point: { x: number; y: number }): number | null {
+  function hitStop(point: { x: number; y: number }): { id: number; at: [number, number] } | null {
     if (!map) return null
     const layers = CIRCLE_LAYERS.filter((id) => map!.getLayer(id))
     if (layers.length === 0) return null
@@ -384,22 +389,22 @@
       { layers },
     )
     if (hits.length === 0) return null
-    let best: { id: number; d: number } | null = null
+    let best: { id: number; at: [number, number]; d: number } | null = null
     for (const h of hits) {
       const [lon, lat] = (h.geometry as GeoJSON.Point).coordinates
       const p = map.project([lon, lat])
       const d = (p.x - point.x) ** 2 + (p.y - point.y) ** 2
-      if (!best || d < best.d) best = { id: h.properties?.id as number, d }
+      if (!best || d < best.d) best = { id: h.properties?.id as number, at: [lon, lat], d }
     }
-    return best?.id ?? null
+    return best
   }
 
-  function openPopup(id: number) {
+  function openPopup({ id, at }: { id: number; at: [number, number] }) {
     const stop = stopIndex.get(id)
     if (!map || !maplibregl || !stop) return
     closePopup()
     popup = new maplibregl.Popup({ offset: 14, maxWidth: '260px', className: 'route-map-popup' })
-      .setLngLat([stop.lon, stop.lat])
+      .setLngLat(at)
       .setDOMContent(popupContent(stop))
       .addTo(map)
   }
@@ -443,7 +448,10 @@
     ;(map.getSource('route-affected') as GeoJSONSource | undefined)?.setData(geo.affectedLines)
     ;(map.getSource('route-stops') as GeoJSONSource | undefined)?.setData(geo.stops)
     refreshMarkers()
-    fit()
+    // Kommen nur die Fahrwege dazu, bleibt der Ausschnitt, wie er ist.
+    const stops = JSON.stringify([focusStationId, [...stopIndex.keys()]])
+    if (stops !== fittedTo) fit()
+    fittedTo = stops
   }
 
   onMount(async () => {
@@ -500,8 +508,8 @@
     })
     map.on('zoom', updateMarkerVisibility)
     map.on('click', (e) => {
-      const id = hitStop(e.point)
-      if (id != null) openPopup(id)
+      const hit = hitStop(e.point)
+      if (hit) openPopup(hit)
       else closePopup()
     })
     map.on('mousemove', (e) => {
