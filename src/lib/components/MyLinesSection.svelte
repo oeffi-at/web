@@ -41,7 +41,7 @@
 </script>
 
 {#if myLines.loaded && myLines.lines.length > 0}
-  <section class="mb-5 rounded-xl border border-border bg-card p-5 space-y-3" aria-labelledby="my-lines-heading" data-testid="my-lines">
+  <section class="mb-5 panel-flush p-5 space-y-3" aria-labelledby="my-lines-heading" data-testid="my-lines">
     <div class="flex flex-wrap items-center gap-2">
       <h2 id="my-lines-heading" class="inline-flex items-center gap-1.5 text-sm font-semibold">
         <Star class="size-4 fill-amber-400 text-amber-500" aria-hidden="true" />{t('myLines.heading')}

@@ -24,12 +24,16 @@ Farben, Schatten, Schrift und Linienfarben haben eine Quelle: `design/tokens/`. 
 
 - Knöpfe, Links und Ausgewähltes sind fast schwarz (`primary`, `muted`). Farbe tragen nur Linien und Meldungen, Rot nur akute Störungen.
 - `text-link` unterstreicht von selbst, weil Links dieselbe Farbe wie Text haben. In reinen Linklisten wie der Fußzeile `no-underline` setzen.
-- Karten haben einen weichen Schatten (`panel`, `shadow-raised`) statt eines Rahmens. Was über der Seite schwebt, bekommt `shadow-floating`.
+- Karten haben einen weichen Schatten statt eines Rahmens: `panel` mit Innenabstand, `panel-flush` für Listen, deren Zeilen ihren Abstand selbst mitbringen. Karten in einer Karte haben weder Rahmen noch Schatten. Was über der Seite schwebt, bekommt `shadow-floating`.
 - Abstände und Rundungen folgen dem Goldenen Schnitt: 3, 5, 8, 13, 21, 34 px. Ineinander liegende Flächen laufen parallel: Radius außen − Innenabstand = Radius innen. Eine Karte (21) mit 8 Innenabstand enthält Flächen mit 13, ein Umschalter (13) mit 5 Innenabstand Segmente mit 8.
 - Karten haben innen 21 px (`p-5`), Zeilen in Karten 13 px oben und unten und 21 px seitlich (`px-5 py-3`). Dafür gibt es `1` (5), `2` (8), `3` (13), `5` (21) und `8` (34). `4`, `6`, `7` und `10` lehnt `pnpm test` bei Innenabständen und Lücken ab. Größen von Symbolen und Knöpfen (`size-4`, `h-11`) sind davon nicht betroffen.
 - Bedienelemente direkt auf der Seite (Filter, Suchfelder, runde Knöpfe) sind weiß mit Schatten: `bg-control shadow-control`. In Karten und Dialogen werden sie von selbst zu `surface-inset` ohne Schatten. `muted`, das dunklere Beige, tragen nur Segmentschalter, die aktive Navigation und Platzhalter.
 - Akute Störungen liegen auf `acute-surface` mit `acute-border`, nicht auf einem durchscheinenden `destructive`: auf Creme wirkt das bräunlich.
 - Weiße Zeichen stehen auf den `tile-…`-Farben, nicht auf `destructive`: das ist im dunklen Theme eine helle Textfarbe.
+
+## Wien-Motiv
+
+Himmel, Skyline und Bim im Kopf der Startseite sind `src/lib/components/WienMotiv.svelte`, dieselbe Zeichnung wie in der App. Es fährt ein Flexity. Die Farben des Motivs stehen in der Komponente und werden sonst nirgends verwendet. Das Motiv gibt es nur auf der Startseite und nur für Wien.
 
 ## Schriftgrößen auf der Website
 

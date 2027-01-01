@@ -29,7 +29,7 @@
   disabled={!mounted}
   aria-pressed={saved}
   title={saved ? t('myLines.remove', { line }) : t('myLines.add', { line })}
-  class="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-border bg-card text-sm font-medium cursor-pointer shrink-0
+  class="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-transparent bg-control shadow-control text-sm font-medium cursor-pointer shrink-0
          hover:bg-muted/50 disabled:cursor-default disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
   data-testid="my-line-toggle"
 >

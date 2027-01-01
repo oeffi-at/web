@@ -56,7 +56,7 @@
   {#if departures.length === 0}
     {#if missingForDay}<p class="text-sm text-muted-foreground py-2">{t('monitor.timetableMissing')}</p>{/if}
   {:else}
-    <ul class="rounded-xl border border-border bg-card overflow-hidden divide-y divide-border">
+    <ul class="panel-flush overflow-hidden divide-y divide-border">
       {#each departures as dep (timetableKey(dep))}
         {@const clock = timetableClock(dep.time_planned)}
         <li class="px-5 py-3 flex items-center gap-3">
