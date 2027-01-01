@@ -75,6 +75,16 @@ export interface RouteMapGeoJson {
  */
 const SAME_PLACE = 25
 
+/** So viele Linien stehen höchstens unter dem Namen, ab einer mehr wird gekürzt. */
+const MAX_LABEL_LINES = 4
+
+/** Linien unter dem Namen: „6, 11“, bei vielen „1, 6, 11 +2“. */
+export function lineLabel(names: readonly string[]): string {
+  if (names.length <= MAX_LABEL_LINES) return names.join(', ')
+  const shown = names.slice(0, MAX_LABEL_LINES - 1)
+  return `${shown.join(', ')} +${names.length - shown.length}`
+}
+
 const EMPTY_LINES: FeatureCollection<LineString> = { type: 'FeatureCollection', features: [] }
 
 function validStops(stops: readonly MapStop[]): MapStop[] {
@@ -108,6 +118,8 @@ function joinHops(hops: readonly Hop[]): LonLat[] {
 export function buildRouteMapGeoJson(
   segments: readonly MapSegment[],
   focusStationId?: number | null,
+  /** Reihenfolge der Linien in den Beschriftungen. */
+  sortLines: (names: readonly string[]) => readonly string[] = (names) => names,
 ): RouteMapGeoJson {
   const lines: Feature<LineString>[] = []
   const affectedLines: Feature<LineString>[] = []
@@ -115,8 +127,9 @@ export function buildRouteMapGeoJson(
   // wird nur einmal gezeichnet; betroffen/fokussiert gewinnt, ein Label
   // genügt schon, wenn eines der Segmente es verlangt. Liegt sie auf einer
   // weiteren Linie an anderer Stelle, kommt dort nah herangezoomt ein Punkt
-  // ohne Namen dazu.
+  // dazu. Dann steht an jedem ihrer Punkte, welche Linien dort halten.
   const stopsById = new Map<number, Feature<Point>[]>()
+  const linesAt = new Map<Feature<Point>, Set<string>>()
   // Der Ausschnitt richtet sich nach den Haltestellen selbst und springt
   // deshalb nicht, wenn die Fahrwege später dazukommen.
   const places: LonLat[] = []
@@ -164,9 +177,14 @@ export function buildRouteMapGeoJson(
         p.labelled = p.labelled || labelled
         p.badges = p.badges || badges
         p.tier = Math.min(p.tier as number, tier)
-        if (drawn.some((f) => metersBetween(f.geometry.coordinates as LonLat, at) <= SAME_PLACE)) continue
+        const distance = (f: Feature<Point>) => metersBetween(f.geometry.coordinates as LonLat, at)
+        const nearest = drawn.reduce((a, b) => (distance(b) < distance(a) ? b : a))
+        if (distance(nearest) <= SAME_PLACE) {
+          linesAt.get(nearest)!.add(seg.lineName)
+          continue
+        }
       }
-      drawn.push({
+      const dot: Feature<Point> = {
         type: 'Feature',
         properties: {
           id: s.id,
@@ -180,11 +198,17 @@ export function buildRouteMapGeoJson(
           extra: main !== undefined,
         },
         geometry: { type: 'Point', coordinates: at },
-      })
+      }
+      drawn.push(dot)
+      linesAt.set(dot, new Set([seg.lineName]))
       stopsById.set(s.id, drawn)
     }
   }
 
+  for (const drawn of stopsById.values()) {
+    if (drawn.length < 2) continue
+    for (const f of drawn) f.properties!.lines = lineLabel(sortLines([...linesAt.get(f)!]))
+  }
   const stopFeatures = [...stopsById.values()].flat()
   let bounds: RouteMapGeoJson['bounds'] = null
   if (places.length > 0) {

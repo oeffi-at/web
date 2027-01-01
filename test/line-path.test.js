@@ -6,7 +6,7 @@ import test from 'node:test'
 import { readFileSync } from 'node:fs'
 
 import { linePath, linePaths, metersBetween, roundCorners, traceLines } from '../src/lib/linePath.ts'
-import { buildRouteMapGeoJson, DETAIL_ZOOM } from '../src/lib/routeMapData.ts'
+import { buildRouteMapGeoJson, DETAIL_ZOOM, lineLabel } from '../src/lib/routeMapData.ts'
 import { MAX_LINES, pickLines, readNetwork } from '../src/lib/server/lineParts.ts'
 import { fetchLineTracks } from '../src/lib/api/line-parts.ts'
 
@@ -97,6 +97,19 @@ test('Karte: liegt eine Haltestelle auf zwei Linien weit auseinander, hat nah he
   assert.equal(dots.length, 2)
   assert.deepEqual(dots.map((f) => f.properties?.tier), [0, DETAIL_ZOOM], 'von weitem nur ein Punkt')
   assert.deepEqual(dots.map((f) => [f.properties?.focus, f.properties?.labelled, f.properties?.extra]), [[true, true, false], [false, false, true]])
+  assert.deepEqual(dots.map((f) => f.properties?.lines), ['U1', '18'], 'an jedem Punkt steht, was dort hält')
+  const others = g.stops.features.filter((f) => f.properties?.id !== hbf.id)
+  assert.ok(others.length > 0 && others.every((f) => f.properties?.lines === undefined), 'sonst genügt der Name')
+})
+
+test('Karte: Linien an einem Punkt sind sortiert, nur einmal genannt und ab fünf gekürzt', () => {
+  const near = { id: 1, name: 'Knoten', lat: 48.2, lon: 16.3 }
+  const far = { ...near, lat: 48.201 } // rund 110 m daneben
+  const seg = (/** @type {string} */ lineName, /** @type {typeof near} */ stop) => ({ lineName, color: '#000', stops: [stop] })
+  const g = buildRouteMapGeoJson([seg('11', near), seg('U1', far), seg('6', near), seg('11', near)], null, (names) => [...names].sort((a, b) => Number(a) - Number(b)))
+  assert.deepEqual(g.stops.features.map((f) => f.properties?.lines), ['6, 11', 'U1'])
+  assert.equal(lineLabel(['1', '6', '11', '18']), '1, 6, 11, 18')
+  assert.equal(lineLabel(['1', '6', '11', '18', 'O']), '1, 6, 11 +2')
 })
 
 test('Lücken einer Linie folgen den Gleisen anderer Linien derselben Art', () => {

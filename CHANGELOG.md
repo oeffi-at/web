@@ -6,7 +6,7 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 
 ### Karten folgen der Strecke
 
-- Linien auf den Karten (Linienseite, Meldung, Haltestelle) folgen Gleis oder Straße statt gerader Verbindungen, auch der rote Abschnitt einer Störung. Ecken in den Streckendaten sind zu Kurven gerundet. Die Punkte der Haltestellen sitzen auf der Linie. Liegen die Linien an einem großen Umsteigeknoten weiter als 25 Meter auseinander, hat er von weitem einen Punkt und nah herangezoomt (ab Zoom 15) je Linie einen.
+- Linien auf den Karten (Linienseite, Meldung, Haltestelle) folgen Gleis oder Straße statt gerader Verbindungen, auch der rote Abschnitt einer Störung. Ecken in den Streckendaten sind zu Kurven gerundet. Die Punkte der Haltestellen sitzen auf der Linie. Liegen die Linien an einem großen Umsteigeknoten weiter als 25 Meter auseinander, hat er von weitem einen Punkt und nah herangezoomt (ab Zoom 15) je Linie einen. Dann stehen an jedem dieser Punkte der Name und die Linien, die dort halten.
 - Neu ist `/strecken.json?linie=…`: Der Server holt das Liniennetz der API (`/v1/map`) höchstens einmal je Stunde und gibt nur die gefragten Linien weiter, für Lücken bei Umleitungen dazu einmal alle Bim-Gleise oder Busstraßen (0,7 bis 35 KB statt 340 KB). Fehlen die Daten, bleiben die geraden Verbindungen.
 
 ### Neues Aussehen (Farben, Schrift, Rundungen, Schatten)
