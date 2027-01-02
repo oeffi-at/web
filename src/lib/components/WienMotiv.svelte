@@ -4,7 +4,8 @@
 -->
 <!--
   Wien-Motiv im Kopf der Startseite: Himmel, Skyline mit Riesenrad und
-  Stephansdom, davor ein Flexity. Reine Dekoration, für Screenreader unsichtbar.
+  Stephansdom, davor ein Flexity. Der Stephansdom (136 m) überragt alles, das
+  Riesenrad (65 m) ist rund halb so hoch und steht weiter vorne. Reine Dekoration, für Screenreader unsichtbar.
 
   Der Himmel reicht über die ganze Fensterbreite und hinter den Seitenkopf
   (+layout.svelte) bis an den oberen Rand. `children` steht darüber, auf der
@@ -21,34 +22,30 @@
     <svg viewBox="0 0 900 150">
       <defs>
         <g id="wien-motiv-haeuser"><g fill="var(--far)">
-      <path d="M0 150V96h34v-14h30v20h26V74l16-10 16 10v34h30V92h40v58zM330 150V104h26V84h34v24h22V90h30v60zM610 150V98h30V80l18-12 18 12v28h26V92h38v20h30V86h40v24h34V98h56v52z"/>
-      <path transform="translate(0 37) scale(1 .75)" d="M560 150l3-104 2-30 2 30 3 104zM553 52h24l-4 10h-16z"/>
+      <path transform="translate(0 45) scale(1 .7)" d="M0 150V96h34v-14h30v20h26V74l16-10 16 10v34h30V92h40v58zM330 150V104h26V84h34v24h22V90h30v60zM610 150V98h30V80l18-12 18 12v28h26V92h38v20h30V86h40v24h34V98h56v52z"/>
       </g></g>
       </defs>
       {#each [-1800, -900, 0, 900, 1800] as x (x)}<use href="#wien-motiv-haeuser" {x} />{/each}
-      <g transform="translate(76 43.500) scale(.71)">
+      <!-- Donauturm, weit hinten, nur einmal -->
+      <path fill="var(--far)" d="M764 150l2.500-98 1-26h1l1 26 2.500 98zM758 48h20l-3.500 9h-13z"/>
+      <!-- Riesenrad: 65 m hoch, 15 Waggons -->
       <g stroke="var(--mid)" fill="none">
-      <circle cx="262" cy="84" r="50" stroke-width="3.5"/>
-      <circle cx="262" cy="84" r="42" stroke-width="1.5"/>
-      <path d="M262 34v100M212 84h100M227 49l70 70M297 49l-70 70" stroke-width="1.5"/>
-      <path d="M262 84l-30 66M262 84l30 66" stroke-width="4"/>
+      <circle cx="262" cy="94" r="48" stroke-width="3"/>
+      <circle cx="262" cy="94" r="41" stroke-width="1.300"/>
+      <path d="M262 94l-28 56M262 94l28 56" stroke-width="4"/>
+      {#each { length: 15 } as _, i (i)}<path d="M262 94v-48" stroke-width="1" transform="rotate({i * 24} 262 94)"/>{/each}
       </g>
       <g fill="var(--wheel)">
-      <rect x="255" y="27" width="14" height="11" rx="2"/>
-      <rect x="255" y="130" width="14" height="11" rx="2"/>
-      <rect x="205" y="79" width="14" height="11" rx="2"/>
-      <rect x="305" y="79" width="14" height="11" rx="2"/>
-      <rect x="220" y="43" width="14" height="11" rx="2"/>
-      <rect x="290" y="43" width="14" height="11" rx="2"/>
-      <rect x="220" y="114" width="14" height="11" rx="2"/>
-      <rect x="290" y="114" width="14" height="11" rx="2"/>
-      </g>
+      {#each { length: 15 } as _, i (i)}<rect x="-5" y="-4" width="10" height="8" rx="1.500" transform="rotate({i * 24} 262 94) translate(262 46) rotate({-i * 24})"/>{/each}
       </g>
       <g fill="var(--mid)">
-      <path transform="translate(0 45) scale(1 .7)" d="M598 150V74l5-22 4-36 2-8 2 8 4 36 5 22v18l34-26 34 26h12v58z"/>
+      <!-- Stephansdom von Norden: Südturm 136 m, rechts davon Dach und Heidenturm -->
+      <path d="M596 150V84l1.500-8 1.500 8V56l1.500-8 1.500 8V30l1.500-9 1.500 9L609.300-23v-7h1.400v7L615 30l1.500-9 1.500 9v26l1.500-8 1.500 8v28l1.500-8 1.500 8v20h60V74l5-16 5 16v76z"/>
       <path d="M340 150v-34h28l8-12h34l8 12h24v34zM470 150v-28h40v-14h34v42zM40 150v-30h44v-16h40v24h34v22zM730 150v-32h36v-12h44v20h50v24z"/>
       </g>
-      <path transform="translate(0 45) scale(1 .7)" d="M620 92l34-26 34 26z" fill="var(--roof)"/>
+      <path d="M622 104V68h56l6 8v28z" fill="var(--roof)"/>
+      <path d="M622 82l7-7 7 7 7-7 7 7 7-7 7 7 7-7 7 7 6-6" stroke="var(--light)" stroke-opacity=".55" stroke-width="2" fill="none"/>
+      <path d="M624 105l7-13 7 13zM639 105l7-13 7 13zM654 105l7-13 7 13zM669 105l7-13 7 13z" fill="var(--mid)"/>
       <g fill="var(--light)">
       <rect x="352" y="122" width="6" height="9"/>
       <rect x="386" y="112" width="6" height="9"/>
