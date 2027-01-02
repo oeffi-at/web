@@ -3,9 +3,14 @@
   SPDX-License-Identifier: AGPL-3.0-only
 -->
 <!--
-  Wien-Motiv im Kopf der Startseite: Himmel, Skyline mit Riesenrad,
-  Stephansdom, Karlskirche und Gründerzeithäusern, davor ein Flexity. Der Stephansdom (136 m) überragt alles, das
-  Riesenrad (65 m) ist rund halb so hoch und steht weiter vorne. Reine Dekoration, für Screenreader unsichtbar.
+  Wien-Motiv im Kopf der Startseite: Himmel, Wiener Skyline, davor ein Flexity.
+  Reine Dekoration, für Screenreader unsichtbar.
+
+  Von links: Rathaus, Votivkirche, Riesenrad, Hochhäuser an der Donau mit
+  Donauturm und DC Tower, Stephansdom, Karlskirche, Spittelau, dahinter
+  Kahlenberg und Leopoldsberg. Die Reihenfolge ist frei, damit Riesenrad,
+  Donauturm und Dom auch am Handy im Bild sind. Was weiter weg steht, ist
+  kleiner und blasser; der Stephansdom (136 m) überragt alles.
 
   Der Himmel reicht über die ganze Fensterbreite und hinter den Seitenkopf
   (+layout.svelte) bis an den oberen Rand. `children` steht darüber, auf der
@@ -26,6 +31,19 @@
       </g></g>
       </defs>
       {#each [-1800, -900, 0, 900, 1800] as x (x)}<use href="#wien-motiv-haeuser" {x} />{/each}
+      <!-- Ganz hinten: Kahlenberg mit Sender und Leopoldsberg mit Kirche -->
+      <path d="M600 150c90-6 130-40 210-52 50-8 80-4 120-16 40-10 70-10 100 0 34 12 60 8 92 6 40-2 60 16 96 30 50 18 120 26 200 32zM1000 75.500l.8-25h1l.8 25zM1108 89v-6h3v-5l1.500-3 1.500 3v5h7v6z" fill="var(--far)" fill-opacity=".55"/>
+      <!-- Hochhäuser an der Donau im selben Maßstab: Millennium Tower 202 m, Donauturm 252 m, DC Tower 1 250 m, DC Tower 2, IZD Tower -->
+      <g fill="var(--mid)" fill-opacity=".6">
+      <path d="M338 150V76c0-2 3-3 7-3s7 1 7 3v74zM346 150V70c0-2 3-3 6-3s6 1 6 3v80zM351.300 67l.4-12h.6l.4 12z"/>
+      <path d="M389.500 150l1.300-72h-1.800l-3.500-3v-2.500h1.500v-2.200h1v-2.300h8v2.300h1v2.200h1.500v2.500l-3.500 3h-1.800l1.300 72zM390.800 68l.6-12h1.200l.6 12zM391.500 56l.2-24h.6l.2 24z"/>
+      <path d="M426 150V47h9l7 2.500V150zM429.700 47l.2-14h.6l.2 14zM452 150V66l6-2h8v86zM477 150V74h13v76z"/>
+      </g>
+      <path d="M435 47v103M428.500 52l4 6-4 6 4 6-4 6 4 6-4 6M458 64v86M480.300 76v20M483.500 76v20M486.700 76v20M342 78v18M352 71v25" stroke="var(--mid)" stroke-opacity=".5" stroke-width=".9" fill="none"/>
+      <!-- Spittelau mit goldener Kugel -->
+      <path d="M948 150v-30h10v-4h22v34zM951 120l.8-58h4.400l.8 58zM950.500 64v-3h7v3zM952.500 61v-4h3v4z" fill="var(--mid)"/>
+      <circle cx="954" cy="82" r="6.500" fill="var(--light)"/>
+      <path d="M948 82h12M954 75.500v13" stroke="var(--mid)" stroke-opacity=".5" stroke-width=".8"/>
       <!-- Riesenrad: 65 m hoch, 15 Waggons -->
       <g stroke="var(--mid)" fill="none">
       <circle cx="262" cy="94" r="48" stroke-width="3"/>
@@ -43,18 +61,45 @@
       <path d="M536 97V60h61v37zM624 105V76h32l8 29z" fill="var(--roof)"/>
       <path d="M537 76l6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7 6-7 5 6M625 90l6-7 6 7 6-7 6 7 6-7 4 5" stroke="var(--light)" stroke-opacity=".55" stroke-width="2" fill="none"/>
       <path d="M537 98l7-13 7 13zM552 98l7-13 7 13zM567 98l7-13 7 13zM582 98l7-13 7 13zM625 106l6-11 6 11zM638 106l6-11 6 11zM651 106l6-11 6 11z" fill="var(--mid)"/>
-      <!-- Karlskirche: grüne Kuppel, davor frei die zwei Säulen -->
-      <g fill="var(--mid)">
-      <path d="M716 150v-34h-1.500v-2.500h25v2.500H738v10h70v-10h-1.500v-2.500h25v2.500H830v34zM717 113.500c1-7 4-10 7-10h6c3 0 6 3 7 10zM809 113.500c1-7 4-10 7-10h6c3 0 6 3 7 10zM757 128V88h32v40zM755 88v-2.500h36V88z"/>
-      <path d="M770 60v-6h6v6zM772.400 51v-7h1.200v7z"/>
+      <!-- Karlskirche, um die Mitte gespiegelt: Seitentürme, Triumphsäulen, Tambour, Kuppel, Portikus -->
+      <g transform="translate(773 0)">
+      <path d="M-28 150v-37h56v37zM-20 113V95.500h40V113zM-4.300 74v-9h8.600v9z" fill="var(--mid)"/>
+      <path d="M-16.500 93.500C-17.500 82-10 74-4.500 73.500h9C10 74 17.500 82 16.500 93.500zM-4.500 65c.3-3 2-4.500 3.700-5V55H.8v5c1.700.5 3.400 2 3.700 5z" fill="var(--roof)"/>
+      <path d="M-20.800 96v-2.600h41.600V96z" fill="var(--mid)"/>
+      <path d="M-9 93c0-7 2-13.500 5-18.500M9 93c0-7-2-13.500-5-18.500" stroke="var(--mid)" stroke-width=".8" fill="none"/>
+      <circle cx="0" cy="88.500" r="3.800" fill="var(--mid)"/>
+      <circle cx="0" cy="88.500" r="2" fill="var(--far)"/>
+      <path d="M-2.400 110v-7.500a2.400 2.400 0 0 1 4.800 0v7.500zM-14.500 110v-7a1.700 1.700 0 0 1 3.400 0v7zM11.100 110v-7a1.700 1.700 0 0 1 3.400 0v7zM-1.200 73.500V68a1.200 1.200 0 0 1 2.400 0v5.500z" fill="var(--far)"/>
+      <path d="M-28 113.500h56" stroke="var(--far)" stroke-width="1"/>
+      {#each [1, -1] as seite (seite)}<g transform="scale({seite} 1)">
+      <path d="M36 150v-37h22.500v37zM37 113c0-4 3-3.500 4-7l1-5h10.500l1 5c1 3.500 4 3 4 7z" fill="var(--mid)"/>
+      <path d="M40.500 101.500c2-1 2.500-3 3-5h7.500c.5 2 1 4 3 5z" fill="var(--roof)"/>
+      <path d="M46.600 97v-5h1.300v5z" fill="var(--mid)"/>
+      <path d="M43 150v-12a4.300 4.300 0 0 1 8.600 0v12zM45 122v-4.500h4.600v4.500zM45.600 109.500v-2a1.700 1.700 0 0 1 3.400 0v2z" fill="var(--far)"/>
+      <path d="M36 113.200h23M36 126h23" stroke="var(--far)" stroke-width="1"/>
+      <path d="M24.500 149v-12.500h2V84h-2v-4.500h2.700V72h7v7.500h2.700V84h-2v52.500h2V149z" fill="var(--mid)" stroke="var(--far)" stroke-width="1"/>
+      <path d="M26.700 72c0-3 1.500-4.500 4-5 2.500.5 4 2 4 5z" fill="var(--roof)"/>
+      </g>{/each}
+      <path d="M26.700 94l8-3.500M26.700 104l8-3.500M26.700 114l8-3.500M26.700 124l8-3.500M26.700 134l8-3.500M-34.700 94l8-3.500M-34.700 104l8-3.500M-34.700 114l8-3.500M-34.700 124l8-3.500M-34.700 134l8-3.500" stroke="var(--far)" stroke-width="1"/>
+      <path d="M-20.500 126.500L0 116.500l20.500 10z" fill="var(--mid)" stroke="var(--far)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M-17 146v-17h4.500v17zM-10.500 146v-17h4.500v17zM-3.500 146v-17h7v17zM6 146v-17h4.500v17zM12.500 146v-17H17v17z" fill="var(--far)"/>
       </g>
-      <path d="M757.500 85.500c0-15 6-23 15.500-26 9.500 3 15.500 11 15.500 26zM769.500 54.500c.5-2 2-3.500 3.500-4 1.500.5 3 2 3.500 4z" fill="var(--roof)"/>
-      <path d="M763 95a3 3 0 0 1 6 0v11h-6zM777 95a3 3 0 0 1 6 0v11h-6zM723 124a4 4 0 0 1 8 0v14h-8zM815 124a4 4 0 0 1 8 0v14h-8z" fill="var(--far)"/>
-      <path d="M740.500 126h13v24h-13zM792.500 126h13v24h-13z" fill="var(--far)"/>
-      <path d="M743.500 146V77h7v69zM742 77v-2.500h10V77zM744.500 74.500c0-4 1-6.500 2.500-7.500 1.500 1 2.500 3.500 2.500 7.500zM742 150v-4h10v4zM795.500 146V77h7v69zM794 77v-2.500h10V77zM796.500 74.500c0-4 1-6.500 2.500-7.500 1.500 1 2.500 3.500 2.500 7.500zM794 150v-4h10v4z" fill="var(--mid)"/>
-      <path d="M743.500 91l7-4M743.500 102l7-4M743.500 113l7-4M743.500 124l7-4M743.500 135l7-4M795.500 91l7-4M795.500 102l7-4M795.500 113l7-4M795.500 124l7-4M795.500 135l7-4" stroke="var(--far)" stroke-width="1.200"/>
-      <path d="M757 150v-22l16-9 16 9v22z" fill="var(--mid)"/>
-      <path d="M757 128.500h32M761.500 129v21M767.500 129v21M778.500 129v21M784.500 129v21M773 120l15 8.500M773 120l-15 8.500" stroke="var(--far)" stroke-width="1.200" fill="none"/>
+      <!-- Rathaus: Mittelturm 104 m mit Rathausmann, vier Nebentürme -->
+      <g transform="translate(-78 0)">
+      <path d="M-44 150v-30h88v30zM-44 120l4-8h80l4 8zM-7 150V82h14v68zM-8 82v-2.500l1-5 1 5h12l1-5 1 5V82zM-5 79.500l3.500-19h3l3.500 19zM-.5 60.500v-9h1v9zM-1.300 53.500h2.600v2h-2.600z" fill="var(--mid)"/>
+      {#each [-37, -19, 19, 37] as x (x)}<path transform="translate({x} 0)" d="M-4 150v-46h8v46zM-5 104v-1.500h10v1.500zM-4 102.500l3.500-15h1l3.500 15z" fill="var(--mid)"/>{/each}
+      <circle cx="0" cy="90" r="2.800" fill="var(--far)"/>
+      <path d="M-4 112v-12h2.200v12zM1.800 112v-12h2.200v12zM-1.100 112v-12h2.200v12z" fill="var(--far)"/>
+      <path d="M-44 121h88M-44 136h88" stroke="var(--far)" stroke-width="1"/>
+      {#each [-31, -26, -14, -9.500, 9.500, 14, 26, 31] as x (x)}<path transform="translate({x} 0)" d="M-1.500 133v-6l1.500-2.500 1.500 2.500v6zM-1.700 150v-7a1.700 1.700 0 0 1 3.400 0v7z" fill="var(--far)"/>{/each}
+      </g>
+      <!-- Votivkirche: zwei Türme 99 m -->
+      <g transform="translate(4 0)">
+      <path d="M-20 150v-28h40v28zM-9 124v-12l9-12 9 12v12z" fill="var(--mid)"/>
+      {#each [-12, 12] as x (x)}<path transform="translate({x} 0)" d="M-6 150V96l1-5 1 5v-8l1-5 1 5L-.5 58v-5h1v5L2 88l1-5 1 5v8l1-5 1 5v54z" fill="var(--mid)"/><path transform="translate({x} 0)" d="M-1.700 108V98L0 94.500 1.700 98v10zM-1.700 126v-10l1.700-3 1.700 3v10z" fill="var(--far)"/>{/each}
+      <circle cx="0" cy="118" r="3.400" fill="var(--far)"/>
+      <path d="M-2.800 150v-12l2.800-4.500 2.800 4.500v12zM-14 150v-9l2-3 2 3v9zM10 150v-9l2-3 2 3v9z" fill="var(--far)"/>
+      </g>
       <!-- Gründerzeithäuser vorne -->
       <path d="M40 150V121h-1.5v-2.5h45v2.5h-1.5V150zM40.5 118.5l3-9h35l3 9zM52 110.5v-6h4v6zM83 150V113h-1.5v-2.5h49v2.5h-1.5V150zM83.5 110.5l3-9h39l3 9zM93 102.5v-6h4v6zM116 150V105.5h14V150zM116 105.5c0-5 2-9 5-11l1.300-4h1.400l1.300 4c3 2 5 6 5 11zM122.4 91.5v-7h1.200v7zM340 150V118h-1.5v-2.5h55v2.5h-1.5V150zM340.5 115.5l3-9h45l3 9zM354 107.5v-6h4v6zM374 107.5v-6h4v6zM393 150V114h-1.5v-2.5h49v2.5h-1.5V150zM393.5 111.5l7-9h31l7 9zM413 103.5v-6h4v6zM470 150V119h-1.5v-2.5h55v2.5h-1.5V150zM470.5 116.5l3-9h45l3 9zM482 108.5v-6h4v6zM671 150V120h-1.5v-2.5h43v2.5h-1.5V150zM671.5 117.5l3-9h33l3 9zM693 109.5v-6h4v6zM838 150V114h-1.5v-2.5h51v2.5h-1.5V150zM838.5 111.5l3-9h41l3 9zM868 103.5v-6h4v6zM837 150V106.5h14V150zM837 106.5c0-5 2-9 5-11l1.300-4h1.400l1.300 4c3 2 5 6 5 11zM843.4 92.5v-7h1.200v7zM887 150V121h-1.5v-2.5h45v2.5h-1.5V150zM887.5 118.5l3-9h35l3 9zM899 110.5v-6h4v6zM913 110.5v-6h4v6z" fill="var(--mid)"/>
       <path d="M40 121.8h42M83 113.8h46M340 118.8h52M393 114.8h46M470 119.8h52M671 120.8h40M838 114.8h48M887 121.8h42" stroke="var(--far)" stroke-width="1"/>
