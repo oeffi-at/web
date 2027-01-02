@@ -13,6 +13,7 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 
 - Die Website übernimmt die Farben der App: warme Cremetöne statt Blaugrau, dunkel ein warmes Braunschwarz. Knöpfe, Links und die aktive Navigation sind fast schwarz, Links im Text unterstrichen. Rot steht nur noch für akute Störungen.
 - Die Startseite zeigt im Kopf Himmel, Wiener Skyline und einen Flexity, im dunklen Aussehen bei Nacht. Die Navigation am Desktop schwebt als Pille, die Linie unter dem Seitenkopf entfällt.
+- Die Startseite zeigt am Desktop (ab 1024 Pixel) links die Meldungen und rechts die gewählte Meldung, zuerst die oberste. Ein Klick wechselt rechts die Meldung und übernimmt ihre Adresse, Zurück, Neuladen und Öffnen in einem neuen Tab funktionieren wie bei einem normalen Link. Am Handy ändert sich nichts. Nach dem Klick auf eine Meldungsart beginnt die Liste wieder oben.
 - Karten und Listen haben überall einen weichen Schatten statt eines Rahmens.
 - Meldungsarten und der aktive Menüpunkt haben zart gefüllte Symbole, Aufzugsmeldungen ein eigenes Aufzug-Symbol statt zweier Pfeile, auch auf den Share-Bildern. Lucide ist auf 1.98.0 aktualisiert.
 - Filter, Suchfelder und runde Knöpfe sind weiß mit weichem Schatten, Felder in Karten hellcreme. Akute Störungen liegen auf einem klaren hellen Rot.

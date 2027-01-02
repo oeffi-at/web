@@ -9,6 +9,7 @@
   import { get } from 'svelte/store'
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
+  import { MediaQuery } from 'svelte/reactivity'
   import * as Alert from '#lib/components/ui/alert/index.js'
   import AlertCircleIcon from '@lucide/svelte/icons/alert-circle'
   import TriangleAlert from '@lucide/svelte/icons/triangle-alert'
@@ -19,6 +20,7 @@
   import NoticeCategoryRow from '#lib/components/NoticeCategoryRow.svelte'
   import ActiveFilterChips from '#lib/components/ActiveFilterChips.svelte'
   import FilterPanel from '#lib/components/FilterPanel.svelte'
+  import MeldungPane from './MeldungPane.svelte'
   import MetaTags from '#lib/components/MetaTags.svelte'
   import FilterPills from '#lib/components/FilterPills.svelte'
   import FilterBar from '#lib/components/FilterBar.svelte'
@@ -105,7 +107,8 @@
     const params = toSearchParams(URL_DIMS)
     const next = params.toString()
     if (next === page.url.searchParams.toString()) return
-    goto(next ? `?${next}` : page.url.pathname, { replace: true, reset: false })
+    // Voller Pfad: bei geöffneter Meldung steht deren Adresse in der Adresszeile (selectNotice).
+    goto(next ? `${page.url.pathname}?${next}` : page.url.pathname, { replace: true, reset: false }).then(scrollToResults)
   })
 
   // ── Serverseitig gerenderte Daten (oeffi-api ADR-0051) ──
@@ -321,6 +324,45 @@
   // (RelatedGroupItem), die Karte selbst rendert das Panel per Snippet.
   const acuteEntries = $derived(acuteGroup ? groupWithRelated(acuteGroup.items, neighbours) : [])
   const acuteEntryByLead = $derived(new Map(acuteEntries.map((entry) => [entry.lead.id, entry])))
+
+  // ── Ab `lg` zwei Spalten: links die Liste, rechts die gewählte Meldung ──
+  // Ein Klick auf eine Meldung öffnet sie rechts (Shallow Routing): In der
+  // Adresszeile steht die Adresse der Meldung, Neuladen und Teilen führen auf
+  // ihre Seite, Zurück geht zur vorigen Auswahl. Ohne Auswahl steht rechts der
+  // erste Eintrag. Ohne akute Meldung und Filter gibt es nichts
+  // vorzuschlagen, dann bleibt es bei der einspaltigen Übersicht.
+  const wide = new MediaQuery('width >= 64rem', false)
+  const firstNoticeId = $derived(
+    noticeTypeFilterActive
+      ? (disruptionGroups[0] ? groupWithRelated(disruptionGroups[0].items, neighbours)[0]?.lead.id : undefined)
+      : acuteEntries[0]?.lead.id,
+  )
+  const paneId = $derived(page.state.meldung ?? firstNoticeId)
+  const selectedId = $derived(wide.current ? paneId : undefined)
+  const paneStamp = $derived(allDisruptions.find((d) => d.id === paneId)?.last_changed_at ?? '')
+
+  // Die Zeile „Bauarbeiten“ steht weit unten, die gefilterte Liste beginnt oben.
+  // Gescrollt wird erst nach dem goto des Filters, das die Position sonst zurücksetzt.
+  let results = $state<HTMLElement>()
+  let showResultsTop = false
+  function openNoticeType(type: NoticeType) {
+    showResultsTop = true
+    appState.selectedNoticeTypes = new Set([type])
+  }
+  function scrollToResults() {
+    if (showResultsTop && results && results.getBoundingClientRect().top < 0) results.scrollIntoView({ block: 'start' })
+    showResultsTop = false
+  }
+
+  function selectNotice(event: MouseEvent) {
+    if (!wide.current || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]')
+    const prefix = cityHref('/stoerung/')
+    if (!link || link.target || link.dataset.ownPage !== undefined || !link.pathname.startsWith(prefix)) return
+    event.preventDefault()
+    const meldung = decodeURIComponent(link.pathname.slice(prefix.length))
+    if (meldung !== page.state.meldung) goto(link.href, { shallow: true, state: { meldung } })
+  }
 </script>
 
 <MetaTags
@@ -570,7 +612,7 @@
         <!-- Rechts nur die Zeit. „Update" steht als Kennzeichen in der
              Kontextzeile, die Bestätigungszahl nur noch auf der Detailseite —
              drei Angaben nebeneinander sprengten die Zeile am Handy. -->
-        <DisruptionListItem {d} destructive={group.meta.destructive} accentVar={group.meta.accentVar} withDescription stationLabel={stationLabel(d)} updated={hasTextUpdate(d)} badgeLines={chainLines}>
+        <DisruptionListItem {d} selected={d.id === selectedId} destructive={group.meta.destructive} accentVar={group.meta.accentVar} withDescription stationLabel={stationLabel(d)} updated={hasTextUpdate(d)} badgeLines={chainLines}>
           {#snippet meta()}
             {@const when = hasTextUpdate(d) ? d.description_changed_at : d.start_time}
             {#if when}{formatRelative(when)}{/if}
@@ -582,6 +624,10 @@
     </div>
   {/snippet}
 
+  <!-- Der Klick wird nur abgefangen, bedient werden weiterhin die Links selbst. -->
+  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+  <div bind:this={results} class="scroll-mt-14 {paneId ? 'lg:grid lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-start lg:gap-5' : ''}" onclick={selectNotice}>
+  <div class="min-w-0">
   {#if noticeTypeFilterActive}
     <!-- ── Gefilterter Zustand (Klick auf eine NoticeCategoryRow oder
          Meldungsart-Auswahl im Filterfenster — dieselbe
@@ -608,11 +654,12 @@
           modeCountItems={acuteEntries.map((entry) => ({ impacts: [entry.lead, ...entry.members, ...entry.incidentMembers].flatMap((d) => d.impacts) }))}
           {lineModeByName}
           preview={ACUTE_PREVIEW}
+          stacked
         >
           {#snippet item(lead)}
             <RelatedGroupItem group={acuteEntryByLead.get(lead.id)!}>
               {#snippet item(d, chainLines)}
-                <DisruptionListItem {d} variant="acute" withDescription stationLabel={stationLabel(d)} updated={hasTextUpdate(d)} badgeLines={chainLines}>
+                <DisruptionListItem {d} variant="acute" selected={d.id === selectedId} withDescription stationLabel={stationLabel(d)} updated={hasTextUpdate(d)} badgeLines={chainLines}>
                   {#snippet meta()}
                     {@const when = hasTextUpdate(d) ? d.description_changed_at : d.start_time}
                     {#if when}{formatRelative(when)}{/if}
@@ -643,8 +690,8 @@
       </ul>
     {/if}
 
-    <!-- Ab `lg` stehen Haltestellenhinweise und weitere Meldungen nebeneinander. -->
-    <div class="grid gap-x-5 gap-y-2 lg:grid-cols-2 lg:items-start">
+    <!-- Ohne rechte Spalte stehen Haltestellenhinweise und weitere Meldungen ab `lg` nebeneinander. -->
+    <div class="grid grid-cols-1 gap-x-5 gap-y-2 {paneId ? '' : 'lg:grid-cols-2 lg:items-start'}">
     <!-- ── Hinweise an Haltestellen: eine Zeile je Haltestelle, nur Name,
          Art und betroffene Linien (kein Meldungstitel) ── -->
     {#if stopNoticeBundles.length > 0}
@@ -663,7 +710,7 @@
         <SectionHeader
           label={t('home.stopNoticesHeading')}
           Icon={MapPinned}
-          detail={stopNoticesSummary(stopNotices.length, stopNoticeBundles.length)}
+          detail={selectedId ? undefined : stopNoticesSummary(stopNotices.length, stopNoticeBundles.length)}
           action={showAllStopNotices}
         />
         <div class="panel-flush overflow-hidden divide-y divide-border/60" data-testid="stop-notices">
@@ -686,7 +733,7 @@
             count={group.items.length}
             type={group.type}
             accentVar={group.meta.accentVar}
-            onclick={() => (appState.selectedNoticeTypes = new Set([group.type]))}
+            onclick={() => openNoticeType(group.type)}
           />
         {/each}
         </div>
@@ -694,6 +741,9 @@
     {/if}
     </div>
   {/if}
+  </div>
+  {#if paneId}<MeldungPane id={paneId} stamp={paneStamp} load={wide.current} />{/if}
+  </div>
 {/if}
 
 <!-- ── Filter Panel: Verkehrsmittel/Status/Zeitraum/Meldungsgruppe/Linien in einer Fläche ── -->

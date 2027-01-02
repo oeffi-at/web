@@ -83,9 +83,11 @@
         Linien und Zeit oben, darunter Titel und Kontext über die volle
         Breite, ohne Meldungsart-Symbol (der Block sagt bereits „Störung“). */
     variant?: 'default' | 'acute'
+    /** Steht gerade in der rechten Spalte der Startseite. */
+    selected?: boolean
     meta: Snippet
   }
-  let { d, destructive = true, maxLines = 4, withDescription = false, flatOnDesktop = false, stationLabel, accentVar, hideLines = [], badgeLines, updated = false, variant = 'default', meta }: Props = $props()
+  let { d, destructive = true, maxLines = 4, withDescription = false, flatOnDesktop = false, stationLabel, accentVar, hideLines = [], badgeLines, updated = false, variant = 'default', selected = false, meta }: Props = $props()
 
   // Sichtbare Sprache (disruptionLocalization.ts): Titel, Kurztext und
   // KI-Kennzeichnung aus einer Ansicht; `d` selbst bleibt deutsch.
@@ -154,10 +156,11 @@
      stehen Badges, Titel und Meta wieder in einer Zeile (per `order`). -->
 <a
   href={cityHref(`/stoerung/${d.id}`)}
+  aria-current={selected ? 'true' : undefined}
   class="group flex flex-col gap-1.5 no-underline text-inherit transition-colors hover:bg-muted/40
          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
          py-3
-         {variant === 'acute' ? 'h-full rounded-lg bg-card px-3 dark:bg-surface-inset' : flatOnDesktop ? 'max-sm:panel-flush px-5 sm:border-b sm:border-border sm:px-1' : 'panel-flush px-5'}"
+         {variant === 'acute' ? `h-full rounded-lg px-3 ${selected ? 'bg-card ring-2 ring-inset ring-foreground dark:bg-surface-inset' : 'bg-card dark:bg-surface-inset'}` : flatOnDesktop ? 'max-sm:panel-flush px-5 sm:border-b sm:border-border sm:px-1' : `panel-flush px-5 ${selected ? 'ring-2 ring-inset ring-foreground' : ''}`}"
 >
 {#if variant === 'acute'}
   <div class="flex items-center gap-2 min-h-[22px]">

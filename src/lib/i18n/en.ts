@@ -575,6 +575,10 @@ const en: Dictionary = {
     },
   },
   home: {
+    // Rechte Spalte am Desktop: die links gewählte Meldung.
+    paneLabel: 'Selected notice',
+    paneFailed: 'This notice cannot be loaded right now.',
+    paneOpen: 'Open on its own page',
     eyebrow: 'Vienna public transport. Always informed.',
     heading: 'Current disruptions in {{city}}',
     searchPlaceholder: 'Search report, line or category',

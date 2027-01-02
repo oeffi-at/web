@@ -623,6 +623,10 @@ const de = {
     },
   },
   home: {
+    // Rechte Spalte am Desktop: die links gewählte Meldung.
+    paneLabel: 'Gewählte Meldung',
+    paneFailed: 'Die Meldung lässt sich gerade nicht laden.',
+    paneOpen: 'Auf eigener Seite öffnen',
     // `title` bleibt der SEO-Titel (MetaTags) — der sichtbare Seitenkopf
     // sichtbarer Kicker über der H1 (PageIntro), vorher
     // leerer String — die visuelle Referenz zeigt durchgängig einen kurzen,

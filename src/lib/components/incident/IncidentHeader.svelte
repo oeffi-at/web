@@ -38,8 +38,10 @@
     incidentTitle?: string | null
     /** Status des Vorfalls statt der einzelnen Meldung. */
     status?: DisplayStatus
+    /** Überschrift der Seite (1) oder der rechten Spalte auf der Startseite (2). */
+    level?: 1 | 2
   }
-  let { d, view, lines, linesWithoutPage = new Set(), incidentTitle = null, status }: Props = $props()
+  let { d, view, lines, linesWithoutPage = new Set(), incidentTitle = null, status, level = 1 }: Props = $props()
   const category = $derived(categoryLabel(d.category, getLocale()))
 
 </script>
@@ -53,9 +55,9 @@
     </div>
   {/if}
   {#if incidentTitle}
-    <h1 class="text-xl sm:text-2xl font-bold leading-snug" lang="de">{incidentTitle}</h1>
+    <svelte:element this={`h${level}`} class="text-xl sm:text-2xl font-bold leading-snug" lang="de">{incidentTitle}</svelte:element>
   {:else}
-    <h1 class="text-xl sm:text-2xl font-bold leading-snug" lang={view.lang === 'de' ? 'de' : 'en'}>{view.title}</h1>
+    <svelte:element this={`h${level}`} class="text-xl sm:text-2xl font-bold leading-snug" lang={view.lang === 'de' ? 'de' : 'en'}>{view.title}</svelte:element>
   {/if}
   <p class="flex items-center gap-2 flex-wrap text-xs text-muted-foreground">
     <NoticeTypeIcon type={noticeType(d)} stopNotice={isAttachedStopNotice(d)} showLabel />
