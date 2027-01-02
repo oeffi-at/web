@@ -3,8 +3,8 @@
   SPDX-License-Identifier: AGPL-3.0-only
 -->
 <!--
-  Wien-Motiv im Kopf der Startseite: Himmel, Skyline mit Riesenrad und
-  Stephansdom, davor ein Flexity. Der Stephansdom (136 m) überragt alles, das
+  Wien-Motiv im Kopf der Startseite: Himmel, Skyline mit Riesenrad,
+  Stephansdom, Karlskirche und Gründerzeithäusern, davor ein Flexity. Der Stephansdom (136 m) überragt alles, das
   Riesenrad (65 m) ist rund halb so hoch und steht weiter vorne. Reine Dekoration, für Screenreader unsichtbar.
 
   Der Himmel reicht über die ganze Fensterbreite und hinter den Seitenkopf
@@ -22,12 +22,10 @@
     <svg viewBox="0 0 900 150">
       <defs>
         <g id="wien-motiv-haeuser"><g fill="var(--far)">
-      <path transform="translate(0 45) scale(1 .7)" d="M0 150V96h34v-14h30v20h26V74l16-10 16 10v34h30V92h40v58zM330 150V104h26V84h34v24h22V90h30v60zM610 150V98h30V80l18-12 18 12v28h26V92h38v20h30V86h40v24h34V98h56v52z"/>
+      <path d="M0 150V118h-1.5v-2.5h47v2.5h-1.5V150zM0.5 115.5l3-9h37l3 9zM10 107.5v-6h4v6zM30 107.5v-6h4v6zM44 150V112h-1.5v-2.5h39v2.5h-1.5V150zM44.5 109.5l7-9h21l7 9zM64 101.5v-6h4v6zM80 150V116h-1.5v-2.5h53v2.5h-1.5V150zM80.5 113.5l3-9h43l3 9zM108 105.5v-6h4v6zM79 150V108.5h14V150zM79 108.5c0-5 2-9 5-11l1.300-4h1.400l1.300 4c3 2 5 6 5 11zM85.4 94.5v-7h1.200v7zM130 150V121h-1.5v-2.5h43v2.5h-1.5V150zM130.5 118.5l3-9h33l3 9zM142 110.5v-6h4v6zM156 110.5v-6h4v6zM170 150V113h-1.5v-2.5h49v2.5h-1.5V150zM170.5 110.5l3-9h39l3 9zM178 102.5v-6h4v6zM204 102.5v-6h4v6zM216 150V119h-1.5v-2.5h41v2.5h-1.5V150zM216.5 116.5l7-9h23l7 9zM225 108.5v-6h4v6zM254 150V115h-1.5v-2.5h55v2.5h-1.5V150zM254.5 112.5l3-9h45l3 9zM266 104.5v-6h4v6zM293 150V107.5h14V150zM293 107.5c0-5 2-9 5-11l1.300-4h1.400l1.300 4c3 2 5 6 5 11zM299.4 93.5v-7h1.200v7zM306 150V120h-1.5v-2.5h45v2.5h-1.5V150zM306.5 117.5l3-9h35l3 9zM324 109.5v-6h4v6zM348 150V111h-1.5v-2.5h39v2.5h-1.5V150zM348.5 108.5l3-9h29l3 9zM356 100.5v-6h4v6zM372 100.5v-6h4v6zM384 150V117h-1.5v-2.5h51v2.5h-1.5V150zM384.5 114.5l7-9h33l7 9zM414 106.5v-6h4v6zM432 150V114h-1.5v-2.5h47v2.5h-1.5V150zM432.5 111.5l3-9h37l3 9zM456 103.5v-6h4v6zM431 150V106.5h14V150zM431 106.5c0-5 2-9 5-11l1.300-4h1.400l1.300 4c3 2 5 6 5 11zM437.4 92.5v-7h1.200v7zM476 150V120h-1.5v-2.5h43v2.5h-1.5V150zM476.5 117.5l3-9h33l3 9zM486 109.5v-6h4v6zM516 150V112h-1.5v-2.5h53v2.5h-1.5V150zM516.5 109.5l3-9h43l3 9zM530 101.5v-6h4v6zM552 101.5v-6h4v6zM566 150V118h-1.5v-2.5h39v2.5h-1.5V150zM566.5 115.5l7-9h21l7 9zM588 107.5v-6h4v6zM602 150V115h-1.5v-2.5h49v2.5h-1.5V150zM602.5 112.5l3-9h39l3 9zM612 104.5v-6h4v6zM635 150V107.5h14V150zM635 107.5c0-5 2-9 5-11l1.300-4h1.400l1.300 4c3 2 5 6 5 11zM641.4 93.5v-7h1.200v7zM648 150V121h-1.5v-2.5h45v2.5h-1.5V150zM648.5 118.5l3-9h35l3 9zM674 110.5v-6h4v6zM690 150V113h-1.5v-2.5h51v2.5h-1.5V150zM690.5 110.5l3-9h41l3 9zM698 102.5v-6h4v6zM722 102.5v-6h4v6zM738 150V119h-1.5v-2.5h41v2.5h-1.5V150zM738.5 116.5l7-9h23l7 9zM750 108.5v-6h4v6zM776 150V116h-1.5v-2.5h47v2.5h-1.5V150zM776.5 113.5l3-9h37l3 9zM802 105.5v-6h4v6zM775 150V108.5h14V150zM775 108.5c0-5 2-9 5-11l1.300-4h1.400l1.300 4c3 2 5 6 5 11zM781.4 94.5v-7h1.200v7zM820 150V120h-1.5v-2.5h45v2.5h-1.5V150zM820.5 117.5l3-9h35l3 9zM834 109.5v-6h4v6zM862 150V114h-1.5v-2.5h41v2.5h-1.5V150zM862.5 111.5l3-9h31l3 9zM884 103.5v-6h4v6z"/>
       </g></g>
       </defs>
       {#each [-1800, -900, 0, 900, 1800] as x (x)}<use href="#wien-motiv-haeuser" {x} />{/each}
-      <!-- Donauturm, weit hinten, nur einmal -->
-      <path fill="var(--far)" d="M764 150l2.500-98 1-26h1l1 26 2.500 98zM758 48h20l-3.500 9h-13z"/>
       <!-- Riesenrad: 65 m hoch, 15 Waggons -->
       <g stroke="var(--mid)" fill="none">
       <circle cx="262" cy="94" r="48" stroke-width="3"/>
@@ -41,23 +39,25 @@
       <g fill="var(--mid)">
       <!-- Stephansdom von Süden: links Heidenturm und Langhaus, Südturm 136 m, rechts Chor -->
       <path d="M526 150V68l5-16 5 16v28h60V84l1.500-8 1.500 8V56l1.500-8 1.500 8V30l1.500-9 1.500 9L609.300-23v-7h1.400v7L615 30l1.500-9 1.500 9v26l1.500-8 1.500 8v28l1.500-8 1.500 8v20h42v46z"/>
-      <path d="M340 150v-34h28l8-12h34l8 12h24v34zM470 150v-28h40v-14h34v42zM40 150v-30h44v-16h40v24h34v22zM730 150v-32h36v-12h44v20h50v24z"/>
       </g>
       <path d="M536 97V60h61v37zM624 105V76h32l8 29z" fill="var(--roof)"/>
       <path d="M537 76l6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7 6-7 5 6M625 90l6-7 6 7 6-7 6 7 6-7 4 5" stroke="var(--light)" stroke-opacity=".55" stroke-width="2" fill="none"/>
       <path d="M537 98l7-13 7 13zM552 98l7-13 7 13zM567 98l7-13 7 13zM582 98l7-13 7 13zM625 106l6-11 6 11zM638 106l6-11 6 11zM651 106l6-11 6 11z" fill="var(--mid)"/>
-      <g fill="var(--light)">
-      <rect x="352" y="122" width="6" height="9"/>
-      <rect x="386" y="112" width="6" height="9"/>
-      <rect x="484" y="128" width="6" height="8"/>
-      <rect x="522" y="116" width="6" height="9"/>
-      <rect x="532" y="116" width="6" height="9"/>
-      <rect x="60" y="126" width="6" height="9"/>
-      <rect x="98" y="112" width="6" height="9"/>
-      <rect x="744" y="124" width="6" height="9"/>
-      <rect x="784" y="114" width="6" height="9"/>
-      <rect x="796" y="114" width="6" height="9"/>
+      <!-- Karlskirche: grüne Kuppel zwischen zwei Säulen -->
+      <g fill="var(--mid)">
+      <path d="M730 150v-32h86v32zM729 118c1-7 5-9 8-9h6c3 0 7 2 8 9zM795 118c1-7 5-9 8-9h6c3 0 7 2 8 9zM756 120V88h34v32zM754 88v-2.500h38V88z"/>
+      <path d="M750.500 150V77h6v73zM749 77v-2.500h9V77zM751 74.500c0-4 1-6 2.500-7 1.500 1 2.500 3 2.500 7zM789.500 150V77h6v73zM788 77v-2.500h9V77zM790 74.500c0-4 1-6 2.500-7 1.500 1 2.500 3 2.500 7z"/>
+      <path d="M770 60v-6h6v6zM772.400 51v-7h1.200v7z"/>
       </g>
+      <path d="M757.500 85.500c0-15 6-23 15.500-26 9.500 3 15.500 11 15.500 26zM769.500 54.500c.5-2 2-3.500 3.500-4 1.500.5 3 2 3.500 4z" fill="var(--roof)"/>
+      <path d="M763 97a3 3 0 0 1 6 0v10h-6zM777 97a3 3 0 0 1 6 0v10h-6z" fill="var(--far)"/>
+      <path d="M758 150v-22l15-8 15 8v22z" fill="var(--mid)"/>
+      <path d="M758 128h30M762 129v21M768 129v21M778 129v21M784 129v21M773 120l15 8M773 120l-15 8" stroke="var(--far)" stroke-width="1.200" fill="none"/>
+      <!-- Gründerzeithäuser vorne -->
+      <path d="M40 150V121h-1.5v-2.5h45v2.5h-1.5V150zM40.5 118.5l3-9h35l3 9zM52 110.5v-6h4v6zM83 150V113h-1.5v-2.5h49v2.5h-1.5V150zM83.5 110.5l3-9h39l3 9zM93 102.5v-6h4v6zM116 150V105.5h14V150zM116 105.5c0-5 2-9 5-11l1.300-4h1.400l1.300 4c3 2 5 6 5 11zM122.4 91.5v-7h1.200v7zM340 150V118h-1.5v-2.5h55v2.5h-1.5V150zM340.5 115.5l3-9h45l3 9zM354 107.5v-6h4v6zM374 107.5v-6h4v6zM393 150V114h-1.5v-2.5h49v2.5h-1.5V150zM393.5 111.5l7-9h31l7 9zM413 103.5v-6h4v6zM470 150V119h-1.5v-2.5h55v2.5h-1.5V150zM470.5 116.5l3-9h45l3 9zM482 108.5v-6h4v6zM674 150V120h-1.5v-2.5h43v2.5h-1.5V150zM674.5 117.5l3-9h33l3 9zM696 109.5v-6h4v6zM832 150V114h-1.5v-2.5h51v2.5h-1.5V150zM832.5 111.5l3-9h41l3 9zM862 103.5v-6h4v6zM831 150V106.5h14V150zM831 106.5c0-5 2-9 5-11l1.300-4h1.400l1.300 4c3 2 5 6 5 11zM837.4 92.5v-7h1.200v7zM881 150V121h-1.5v-2.5h45v2.5h-1.5V150zM881.5 118.5l3-9h35l3 9zM893 110.5v-6h4v6zM907 110.5v-6h4v6z" fill="var(--mid)"/>
+      <path d="M40 121.8h42M83 113.8h46M340 118.8h52M393 114.8h46M470 119.8h52M674 120.8h40M832 114.8h48M881 121.8h42" stroke="var(--far)" stroke-width="1"/>
+      <path d="M43.7 126h4v6h-4zM59 126h4v6h-4zM43.7 136h4v6h-4zM51.3 136h4v6h-4zM59 136h4v6h-4zM66.7 136h4v6h-4zM74.3 136h4v6h-4zM87.3 118h4v6h-4zM95.7 118h4v6h-4zM104 118h4v6h-4zM120.7 118h4v6h-4zM87.3 128h4v6h-4zM95.7 128h4v6h-4zM104 128h4v6h-4zM112.3 128h4v6h-4zM120.7 128h4v6h-4zM87.3 138h4v6h-4zM95.7 138h4v6h-4zM104 138h4v6h-4zM112.3 138h4v6h-4zM120.7 138h4v6h-4zM352 123h4v6h-4zM360 123h4v6h-4zM368 123h4v6h-4zM376 123h4v6h-4zM384 123h4v6h-4zM405.7 119h4v6h-4zM414 119h4v6h-4zM422.3 119h4v6h-4zM430.7 119h4v6h-4zM474 124h4v6h-4zM482 124h4v6h-4zM490 124h4v6h-4zM498 124h4v6h-4zM506 124h4v6h-4zM514 124h4v6h-4zM678.8 125h4v6h-4zM687.6 125h4v6h-4zM696.4 125h4v6h-4zM705.2 125h4v6h-4zM678.8 135h4v6h-4zM705.2 135h4v6h-4zM836.7 119h4v6h-4zM845.3 119h4v6h-4zM854 119h4v6h-4zM862.7 119h4v6h-4zM871.3 119h4v6h-4zM836.7 129h4v6h-4zM845.3 129h4v6h-4zM854 129h4v6h-4zM862.7 129h4v6h-4zM871.3 129h4v6h-4zM836.7 139h4v6h-4zM845.3 139h4v6h-4zM854 139h4v6h-4zM862.7 139h4v6h-4zM871.3 139h4v6h-4zM900 126h4v6h-4zM907.7 126h4v6h-4zM915.3 126h4v6h-4zM884.7 136h4v6h-4zM892.3 136h4v6h-4zM900 136h4v6h-4zM907.7 136h4v6h-4z" fill="var(--far)"/>
+      <path d="M51.3 126h4v6h-4zM66.7 126h4v6h-4zM74.3 126h4v6h-4zM112.3 118h4v6h-4zM344 123h4v6h-4zM397.3 119h4v6h-4zM687.6 135h4v6h-4zM696.4 135h4v6h-4zM884.7 126h4v6h-4zM892.3 126h4v6h-4zM915.3 136h4v6h-4z" fill="var(--light)"/>
       <path d="M-1800 78H2700" stroke="var(--wire)" stroke-width="1" />
       <g class="bim"><rect x="174" y="92" width="34" height="5" fill="#77737a" rx="1.2"/>
       <rect x="214" y="92" width="24" height="5" fill="#77737a" rx="1.2"/>
