@@ -43,7 +43,7 @@ Website und App verwenden [Lucide](https://lucide.dev) (ISC). Die Zuordnung steh
 
 ## Wien-Motiv
 
-Himmel, Skyline und Bim im Kopf der Startseite sind `src/lib/components/WienMotiv.svelte`, dieselbe Zeichnung wie in der App. Es fährt ein Flexity. Die Farben des Motivs stehen in der Komponente und werden sonst nirgends verwendet. Das Motiv gibt es nur auf der Startseite und nur für Wien.
+Himmel, Skyline und Bim im Kopf der Startseite sind `src/lib/components/WienMotiv.svelte`, dieselbe Zeichnung wie in der App. Es fährt ein Flexity. Die Skyline zeigt nur echte Wiener Bauwerke: Rathaus, Votivkirche, Riesenrad, Donauturm und DC Tower, Stephansdom, Karlskirche, Spittelau und den Kahlenberg. Der Dom ist das höchste im Bild, Entferntes ist kleiner und blasser. Die Bauwerke stehen in vier Ebenen hintereinander, nicht auf einer Linie: vorne dunklere Dächer und Parkbäume, hinten die Hügel. Die Häuser dazwischen sind Gründerzeithäuser mit Gesims, Mansarddach und Eckkuppel, keine Kästen. Die Farben des Motivs stehen in der Komponente und werden sonst nirgends verwendet. Das Motiv gibt es nur auf der Startseite und nur für Wien.
 
 ## Schriftgrößen auf der Website
 
