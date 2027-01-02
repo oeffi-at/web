@@ -39,13 +39,13 @@
       {#each { length: 15 } as _, i (i)}<rect x="-5" y="-4" width="10" height="8" rx="1.500" transform="rotate({i * 24} 262 94) translate(262 46) rotate({-i * 24})"/>{/each}
       </g>
       <g fill="var(--mid)">
-      <!-- Stephansdom von Norden: Südturm 136 m, rechts davon Dach und Heidenturm -->
-      <path d="M596 150V84l1.500-8 1.500 8V56l1.500-8 1.500 8V30l1.500-9 1.500 9L609.300-23v-7h1.400v7L615 30l1.500-9 1.500 9v26l1.500-8 1.500 8v28l1.500-8 1.500 8v20h60V74l5-16 5 16v76z"/>
+      <!-- Stephansdom von Süden: links Heidenturm und Langhaus, Südturm 136 m, rechts Chor -->
+      <path d="M526 150V68l5-16 5 16v28h60V84l1.500-8 1.500 8V56l1.500-8 1.500 8V30l1.500-9 1.500 9L609.300-23v-7h1.400v7L615 30l1.500-9 1.500 9v26l1.500-8 1.500 8v28l1.500-8 1.500 8v20h42v46z"/>
       <path d="M340 150v-34h28l8-12h34l8 12h24v34zM470 150v-28h40v-14h34v42zM40 150v-30h44v-16h40v24h34v22zM730 150v-32h36v-12h44v20h50v24z"/>
       </g>
-      <path d="M622 104V68h56l6 8v28z" fill="var(--roof)"/>
-      <path d="M622 82l7-7 7 7 7-7 7 7 7-7 7 7 7-7 7 7 6-6" stroke="var(--light)" stroke-opacity=".55" stroke-width="2" fill="none"/>
-      <path d="M624 105l7-13 7 13zM639 105l7-13 7 13zM654 105l7-13 7 13zM669 105l7-13 7 13z" fill="var(--mid)"/>
+      <path d="M536 97V60h61v37zM624 105V76h32l8 29z" fill="var(--roof)"/>
+      <path d="M537 76l6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7 6-7 5 6M625 90l6-7 6 7 6-7 6 7 6-7 4 5" stroke="var(--light)" stroke-opacity=".55" stroke-width="2" fill="none"/>
+      <path d="M537 98l7-13 7 13zM552 98l7-13 7 13zM567 98l7-13 7 13zM582 98l7-13 7 13zM625 106l6-11 6 11zM638 106l6-11 6 11zM651 106l6-11 6 11z" fill="var(--mid)"/>
       <g fill="var(--light)">
       <rect x="352" y="122" width="6" height="9"/>
       <rect x="386" y="112" width="6" height="9"/>
