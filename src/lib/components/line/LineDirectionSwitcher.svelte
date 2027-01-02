@@ -15,14 +15,16 @@
     directions: Pick<MonitorLineRouteDirection, 'code' | 'label' | 'to'>[]
     selectedCode: string
     onselect: (code: string) => void
+    /** Füllt die ganze Breite, alle Richtungen gleich breit. */
+    stretch?: boolean
   }
 
-  let { directions, selectedCode, onselect }: Props = $props()
+  let { directions, selectedCode, onselect, stretch = false }: Props = $props()
 </script>
 
 {#if directions.length > 1}
   <div
-    class="inline-flex flex-wrap rounded-lg bg-muted p-1 gap-1"
+    class="{stretch ? 'flex' : 'inline-flex flex-wrap'} rounded-lg bg-muted p-1 gap-1"
     role="group"
     aria-label={t('line.directionSwitcher')}
   >
@@ -32,7 +34,7 @@
         type="button"
         aria-pressed={active}
         onclick={() => onselect(direction.code)}
-        class="min-h-11 rounded-md px-3 text-sm font-medium transition-colors
+        class="{stretch ? 'flex-1 min-w-0 py-1' : ''} min-h-11 rounded-md px-3 text-sm font-medium transition-colors
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
                {active ? 'bg-segment-active text-foreground shadow-sm font-semibold' : 'text-muted-foreground hover:text-foreground'}"
       >

@@ -40,9 +40,11 @@ export const load: PageLoad = async ({ params }) => {
   // error(503) zu verwerfen (Kernfunktion ist der Streckenverlauf, nicht
   // die Störungsübersicht) — degradiert still zu [].
   let disruptions: Awaited<ReturnType<typeof fetchLineDisruptions>>['disruptions'] = []
+  let disruptionsLoaded = false
   let operator: Awaited<ReturnType<typeof fetchLineDisruptions>>['operator'] = null
   try {
     ;({ disruptions, operator } = await fetchLineDisruptions(route.line.name))
+    disruptionsLoaded = true
   } catch (e) {
     console.error('fetchLineDisruptions failed:', e)
   }
@@ -54,5 +56,5 @@ export const load: PageLoad = async ({ params }) => {
     console.error('fetchLineEditorialNotices failed:', e)
   }
 
-  return { route, disruptions, notices, operator }
+  return { route, disruptions, disruptionsLoaded, notices, operator }
 }
