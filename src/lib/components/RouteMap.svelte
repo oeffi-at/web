@@ -6,8 +6,8 @@
   RouteMap.svelte — Kontextkarte für Störungsdetail, Abfahrtsmonitor und
   Linienseite. Ersetzt die frühere DisruptionMap.svelte (Netz-GeoJSON,
   Filter, Auswahl, Abfahrten-Popover): Diese Karte zeichnet nur die Route
-  der übergebenen Segmente — geordnete Stops, Stop für Stop verbunden —,
-  betroffene Kanten rot, Haltestellen mit Namen, Umsteige-Badges darunter.
+  der übergebenen Segmente — geordnete Stops, entlang von Gleis oder Straße
+  verbunden (#lib/linePath) —, betroffene Kanten rot, Haltestellen mit Namen, Umsteige-Badges darunter.
   Das restliche Netz bleibt bewusst unsichtbar. Stationen sind klickbar
   (Popover mit Linien und „Abfahrten anzeigen"); bewusst kein Netz-Layer.
 
@@ -22,7 +22,7 @@
 <script lang="ts">
   import { cityHref } from '#lib/site/current.js'
   import { onMount, onDestroy } from 'svelte'
-  import type { Map as MlMap, Marker, Popup, FilterSpecification, SymbolLayerSpecification, GeoJSONSource, LayerSpecification, SourceSpecification } from 'maplibre-gl'
+  import type { Map as MlMap, Marker, Popup, ExpressionSpecification, FilterSpecification, SymbolLayerSpecification, GeoJSONSource, LayerSpecification, SourceSpecification } from 'maplibre-gl'
   import { t } from '#lib/i18n/index.js'
   import { lineColor, lineTextColor } from '#lib/lineColor.js'
   import { classifyMonitorLineName, isNightLine } from '#lib/lineModes.js'
@@ -40,6 +40,7 @@
   } from '#lib/mapStyle.js'
   import {
     buildRouteMapGeoJson,
+    DETAIL_ZOOM,
     indexStops,
     ZOOM_TIERS,
     type MapSegment,
@@ -72,9 +73,14 @@
   /** Blasse Nachbarhaltestellen tragen erst ab hier Namen (Kollisionen). */
   const FADED_LABEL_MIN_ZOOM = 14
   const HIT_RADIUS = 14
+  /** Abstand der Badges vom Punkt: unter dem Namen (12px-Text, ein bis zwei Zeilen). */
+  const BADGE_OFFSET = 34
+  /** Nah herangezoomt steht bei großen Stationen noch eine Zeile mit Linien dazwischen. */
+  const BADGE_OFFSET_LINES = 52
   /** Startzoom, wenn eine Fokus-Station (Abfahrtsmonitor) gesetzt ist. */
   const FOCUS_ZOOM = 13
-  const CIRCLE_LAYERS = ZOOM_TIERS.map((tier) => `route-stops-circle-${tier}`)
+  const STOP_TIERS = [...ZOOM_TIERS, DETAIL_ZOOM]
+  const CIRCLE_LAYERS = STOP_TIERS.map((tier) => `route-stops-circle-${tier}`)
 
   let container: HTMLDivElement
   let map: MlMap | null = null
@@ -82,12 +88,16 @@
   let basemaps: typeof import('@protomaps/basemaps') | null = null
   let mapReady = $state(false)
   let themeObserver: MutationObserver | null = null
-  let markers: { marker: Marker; el: HTMLElement; alwaysVisible: boolean }[] = []
+  let markers: { marker: Marker; el: HTMLElement; alwaysVisible: boolean; belowLines?: boolean }[] = []
   let popup: Popup | null = null
   let resizeObserver: ResizeObserver | null = null
   const reducedMotion = prefersReducedMotion()
 
-  const geo = $derived(buildRouteMapGeoJson(segments, focusStationId))
+  /** Haltestellen, auf die die Karte zuletzt eingepasst wurde. */
+  let fittedTo: string | null = null
+
+  const sortLines = (names: readonly string[]) => sortLinesByType(names, classifyMonitorLineName, isNightLine)
+  const geo = $derived(buildRouteMapGeoJson(segments, focusStationId, sortLines))
   const stopIndex = $derived(indexStops(segments))
 
   function ownStyle(data: RouteMapGeoJson): { sources: Record<string, SourceSpecification>; layers: LayerSpecification[] } {
@@ -124,13 +134,15 @@
         },
       },
     ])
-    const circleLayers: LayerSpecification[] = ZOOM_TIERS.map(
+    // Wichtige Haltestellen zuletzt, die Fokus-Station über allen.
+    const circleLayers: LayerSpecification[] = [...STOP_TIERS].reverse().map(
       (tier): LayerSpecification => ({
         id: `route-stops-circle-${tier}`,
         type: 'circle',
         source: 'route-stops',
         minzoom: tier,
         filter: tierFilter(tier),
+        layout: { 'circle-sort-key': ['case', ['get', 'focus'], 1, 0] },
         paint: {
           'circle-radius': ['case', ['get', 'focus'], 8, ['get', 'affected'], 6, ['get', 'faded'], 3.5, 5],
           'circle-color': ['case', ['get', 'focus'], dark ? '#1c1f26' : '#ffffff', ['get', 'affected'], dark ? '#1c1f26' : '#ffffff', dark ? '#e5e7eb' : '#ffffff'],
@@ -141,8 +153,10 @@
         },
       }),
     )
+    // Hat die Station mehrere Punkte, steht unter dem Namen, welche Linien hier halten.
+    const nameAndLines: ExpressionSpecification = ['concat', ['get', 'name'], '\n', ['get', 'lines']]
     const labelLayout: SymbolLayerSpecification['layout'] = {
-      'text-field': ['get', 'name'],
+      'text-field': ['step', ['zoom'], ['get', 'name'], DETAIL_ZOOM, ['case', ['has', 'lines'], nameAndLines, ['get', 'name']]],
       'text-font': ['Noto Sans Medium'],
       'text-size': 12,
       'text-anchor': 'top',
@@ -171,12 +185,24 @@
           paint: { 'line-color': RED, 'line-width': 6 },
         },
         ...circleLayers,
+        // Bei Platzmangel gewinnt die zuletzt genannte Beschriftung: Fokus und Strecke zuerst.
         {
-          id: 'route-stops-label',
+          // Weitere Punkte einer großen Station. Sie liegen oft dicht beisammen,
+          // deshalb weicht die Beschriftung auf eine freie Seite aus.
+          id: 'route-stops-label-extra',
           type: 'symbol',
           source: 'route-stops',
-          filter: ['==', ['get', 'labelled'], true],
-          layout: labelLayout,
+          minzoom: DETAIL_ZOOM,
+          filter: ['==', ['get', 'extra'], true],
+          layout: {
+            'text-field': nameAndLines,
+            'text-font': ['Noto Sans Medium'],
+            'text-size': 12,
+            'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
+            'text-radial-offset': 0.9,
+            'text-justify': 'auto',
+            'text-max-width': 8,
+          },
           paint: labelPaint,
         },
         {
@@ -185,9 +211,17 @@
           type: 'symbol',
           source: 'route-stops',
           minzoom: FADED_LABEL_MIN_ZOOM,
-          filter: ['all', ['==', ['get', 'faded'], true], ['!=', ['get', 'labelled'], true]],
+          filter: ['all', ['==', ['get', 'faded'], true], ['!=', ['get', 'labelled'], true], ['!=', ['get', 'extra'], true]],
           layout: labelLayout,
           paint: { ...labelPaint, 'text-opacity': 0.8 },
+        },
+        {
+          id: 'route-stops-label',
+          type: 'symbol',
+          source: 'route-stops',
+          filter: ['==', ['get', 'labelled'], true],
+          layout: labelLayout,
+          paint: labelPaint,
         },
       ],
     }
@@ -247,7 +281,7 @@
 
   /** Linien-Badges in Typ-Reihenfolge (Nacht zuletzt), max. 3 + klickbares „+N", das alle zeigt. */
   function badgesElement(names: readonly string[], max = MAX_BADGES): HTMLElement {
-    const sorted = sortLinesByType(names, classifyMonitorLineName, isNightLine)
+    const sorted = sortLines(names)
     const el = document.createElement('div')
     el.style.display = 'flex'
     el.style.flexWrap = 'wrap'
@@ -288,7 +322,7 @@
     for (const f of geo.stops.features) {
       const [lon, lat] = f.geometry.coordinates
       const id = f.properties?.id as number
-      if (f.properties?.affected) {
+      if (f.properties?.affected && !f.properties.extra) {
         const el = warningElement()
         markers.push({
           marker: new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -10] }).setLngLat([lon, lat]).addTo(map),
@@ -298,23 +332,26 @@
       }
       const transfers = stopIndex.get(id)?.transfers
       if (transfers?.length && f.properties?.labelled && f.properties?.badges) {
-        // Unterhalb des Namenslabels (12px-Text, ein bis zwei Zeilen).
         const el = badgesElement(transfers)
         markers.push({
-          marker: new maplibregl.Marker({ element: el, anchor: 'top', offset: [0, 34] }).setLngLat([lon, lat]).addTo(map),
+          marker: new maplibregl.Marker({ element: el, anchor: 'top', offset: [0, BADGE_OFFSET] }).setLngLat([lon, lat]).addTo(map),
           el,
           alwaysVisible: f.properties?.focus === true,
+          belowLines: f.properties?.lines !== undefined,
         })
       }
     }
     updateMarkerVisibility()
   }
 
-  /** Überlagerte Badge-Marker beim Herauszoomen ausblenden; Warnzeichen und Fokus-Station bleiben. */
+  /** Badge-Marker an den Zoom anpassen: herausgezoomt ausblenden; Warnzeichen und Fokus-Station bleiben. */
   function updateMarkerVisibility() {
     if (!map) return
-    const show = map.getZoom() >= BADGE_MIN_ZOOM
-    for (const m of markers) m.marker.getElement().style.display = m.alwaysVisible || show ? '' : 'none'
+    const zoom = map.getZoom()
+    for (const m of markers) {
+      m.marker.getElement().style.display = m.alwaysVisible || zoom >= BADGE_MIN_ZOOM ? '' : 'none'
+      if (m.belowLines) m.marker.setOffset([0, zoom >= DETAIL_ZOOM ? BADGE_OFFSET_LINES : BADGE_OFFSET])
+    }
   }
 
   // ── Stations-Popover ──
@@ -372,7 +409,7 @@
     return el
   }
 
-  function hitStop(point: { x: number; y: number }): number | null {
+  function hitStop(point: { x: number; y: number }): { id: number; at: [number, number] } | null {
     if (!map) return null
     const layers = CIRCLE_LAYERS.filter((id) => map!.getLayer(id))
     if (layers.length === 0) return null
@@ -384,22 +421,22 @@
       { layers },
     )
     if (hits.length === 0) return null
-    let best: { id: number; d: number } | null = null
+    let best: { id: number; at: [number, number]; d: number } | null = null
     for (const h of hits) {
       const [lon, lat] = (h.geometry as GeoJSON.Point).coordinates
       const p = map.project([lon, lat])
       const d = (p.x - point.x) ** 2 + (p.y - point.y) ** 2
-      if (!best || d < best.d) best = { id: h.properties?.id as number, d }
+      if (!best || d < best.d) best = { id: h.properties?.id as number, at: [lon, lat], d }
     }
-    return best?.id ?? null
+    return best
   }
 
-  function openPopup(id: number) {
+  function openPopup({ id, at }: { id: number; at: [number, number] }) {
     const stop = stopIndex.get(id)
     if (!map || !maplibregl || !stop) return
     closePopup()
     popup = new maplibregl.Popup({ offset: 14, maxWidth: '260px', className: 'route-map-popup' })
-      .setLngLat([stop.lon, stop.lat])
+      .setLngLat(at)
       .setDOMContent(popupContent(stop))
       .addTo(map)
   }
@@ -443,7 +480,10 @@
     ;(map.getSource('route-affected') as GeoJSONSource | undefined)?.setData(geo.affectedLines)
     ;(map.getSource('route-stops') as GeoJSONSource | undefined)?.setData(geo.stops)
     refreshMarkers()
-    fit()
+    // Kommen nur die Fahrwege dazu, bleibt der Ausschnitt, wie er ist.
+    const stops = JSON.stringify([focusStationId, [...stopIndex.keys()]])
+    if (stops !== fittedTo) fit()
+    fittedTo = stops
   }
 
   onMount(async () => {
@@ -500,8 +540,8 @@
     })
     map.on('zoom', updateMarkerVisibility)
     map.on('click', (e) => {
-      const id = hitStop(e.point)
-      if (id != null) openPopup(id)
+      const hit = hitStop(e.point)
+      if (hit) openPopup(hit)
       else closePopup()
     })
     map.on('mousemove', (e) => {

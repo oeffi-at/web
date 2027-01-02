@@ -4,6 +4,11 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 
 ## Unveröffentlicht
 
+### Karten folgen der Strecke
+
+- Linien auf den Karten (Linienseite, Meldung, Haltestelle) folgen Gleis oder Straße statt gerader Verbindungen, auch der rote Abschnitt einer Störung. Ecken in den Streckendaten sind zu Kurven gerundet. Die Punkte der Haltestellen sitzen auf der Linie. Liegen die Linien an einem großen Umsteigeknoten weiter als 25 Meter auseinander, hat er von weitem einen Punkt und nah herangezoomt (ab Zoom 15) je Linie einen. Dann stehen an jedem dieser Punkte der Name und die Linien, die dort halten.
+- Neu ist `/strecken.json?linie=…`: Der Server holt das Liniennetz der API (`/v1/map`) höchstens einmal je Stunde und gibt nur die gefragten Linien weiter, für Lücken bei Umleitungen dazu einmal alle Bim-Gleise oder Busstraßen (0,7 bis 35 KB statt 340 KB). Fällt die API aus, fragt er höchstens einmal je Minute erneut und nutzt das letzte Netz bis zu 24 Stunden weiter. Fehlen die Daten, bleiben die geraden Verbindungen.
+
 ### Neues Aussehen (Farben, Schrift, Rundungen, Schatten)
 
 - Die Website übernimmt die Farben der App: warme Cremetöne statt Blaugrau, dunkel ein warmes Braunschwarz. Knöpfe, Links und die aktive Navigation sind fast schwarz, Links im Text unterstrichen. Rot steht nur noch für akute Störungen.
