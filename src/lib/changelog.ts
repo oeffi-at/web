@@ -38,26 +38,51 @@ export function changelogDate(date: string, locale: string): string {
 
 export const changelog: ChangelogEntry[] = [
   {
-    date: '2026-12-20',
-    title: { de: 'Verbindungssuche', en: 'Journey planner' },
+    date: '2027-01-02',
+    title: { de: 'Neues Aussehen', en: 'New look' },
     changes: {
       de: [
-        'Unter „Route“ findest du jetzt Verbindungen mit U-Bahn, Bim, Bus und S-Bahn. Start und Ziel können Haltestellen, Adressen oder dein Standort sein.',
-        'Aktuelle Störungen stehen direkt bei der betroffenen Fahrt. Auf jeder Haltestellenseite startest du die Suche mit „von hier“ oder „hierher“.',
-        'Die Verbindungen berechnen die Wiener Linien. Die Zeiten sind Fahrplanzeiten ohne Echtzeit. ÖBB-Regional- und Fernzüge wie REX oder Railjet sind nicht enthalten, S-Bahnen schon.',
-        'Deinen Standort fragt die Seite nur ab, wenn du „Mein Standort“ antippst. Er wird auf etwa 10 Meter gerundet und nicht gespeichert.',
+        'öffi.at hat neue Farben: warme Cremetöne im hellen und ein warmes Braunschwarz im dunklen Aussehen. Rot steht nur noch für akute Störungen.',
+        'Die Startseite zeigt im Kopf die Wiener Skyline mit einer Bim, im dunklen Aussehen bei Nacht.',
+        'Meldungsarten sind an neuen Symbolen zu erkennen, Aufzugsmeldungen haben jetzt ein eigenes.',
+        'Eingebettete Anzeigen im Stil „öffi.at“ übernehmen die neuen Farben automatisch.',
       ],
       en: [
-        'Under “Route” you can now find journeys by metro, tram, bus and S-Bahn. Start and destination can be stops, addresses or your location.',
-        'Current disruptions are shown right at the affected ride. On every stop page you can start a search with “from here” or “to here”.',
-        'Journeys are calculated by Wiener Linien. Times are scheduled times without real-time data. ÖBB regional and long-distance trains such as REX or Railjet are not included; S-Bahn trains are.',
-        'The site only asks for your location when you tap “My location”. It is rounded to about 10 metres and not stored.',
+        'öffi.at has new colours: warm cream tones in light mode and a warm brownish black in dark mode. Red is now used only for acute disruptions.',
+        'The header of the home page shows the Vienna skyline with a tram, at night in dark mode.',
+        'Notice types have new icons, and lift notices now have their own.',
+        'Embedded displays in the “öffi.at” style use the new colours automatically.',
       ],
     },
-    href: '/verbindung',
   },
   {
-    date: '2026-12-20',
+    date: '2027-01-02',
+    title: { de: 'Karten folgen der Strecke', en: 'Maps follow the route' },
+    changes: {
+      de: [
+        'Linien verlaufen auf den Karten jetzt entlang von Gleis und Straße statt in geraden Strichen, auch der betroffene Abschnitt einer Störung.',
+        'An großen Umsteigeknoten siehst du beim Heranzoomen, welche Linien an welcher Stelle halten.',
+      ],
+      en: [
+        'On the maps, lines now follow tracks and roads instead of straight lines, including the section affected by a disruption.',
+        'At large interchanges, zoom in to see which lines stop where.',
+      ],
+    },
+  },
+  {
+    date: '2027-01-02',
+    title: { de: 'Kleine Schrift besser lesbar', en: 'Small text easier to read' },
+    changes: {
+      de: [
+        'Sehr kleine Texte sind jetzt größer, zum Beispiel in der Statistik, bei Hinweisen auf Aufzugsausfälle und in der Navigation auf schmalen Handys.',
+      ],
+      en: [
+        'Very small text is now larger, for example in the statistics, in notes about lifts out of service and in the navigation on narrow phones.',
+      ],
+    },
+  },
+  {
+    date: '2026-12-31',
     title: { de: 'öffi.at ist umgezogen', en: 'öffi.at has moved' },
     changes: {
       de: [
@@ -76,7 +101,26 @@ export const changelog: ChangelogEntry[] = [
     href: '/hilfe/homescreen',
   },
   {
-    date: '2026-12-20',
+    date: '2026-12-31',
+    title: { de: 'Verbindungssuche', en: 'Journey planner' },
+    changes: {
+      de: [
+        'Unter „Route“ findest du jetzt Verbindungen mit U-Bahn, Bim, Bus und S-Bahn. Start und Ziel können Haltestellen, Adressen oder dein Standort sein.',
+        'Aktuelle Störungen stehen direkt bei der betroffenen Fahrt. Auf jeder Haltestellenseite startest du die Suche mit „von hier“ oder „hierher“.',
+        'Die Verbindungen berechnen die Wiener Linien. Die Zeiten sind Fahrplanzeiten ohne Echtzeit. ÖBB-Regional- und Fernzüge wie REX oder Railjet sind nicht enthalten, S-Bahnen schon.',
+        'Deinen Standort fragt die Seite nur ab, wenn du „Mein Standort“ antippst. Er wird auf etwa 10 Meter gerundet und nicht gespeichert.',
+      ],
+      en: [
+        'Under “Route” you can now find journeys by metro, tram, bus and S-Bahn. Start and destination can be stops, addresses or your location.',
+        'Current disruptions are shown right at the affected ride. On every stop page you can start a search with “from here” or “to here”.',
+        'Journeys are calculated by Wiener Linien. Times are scheduled times without real-time data. ÖBB regional and long-distance trains such as REX or Railjet are not included; S-Bahn trains are.',
+        'The site only asks for your location when you tap “My location”. It is rounded to about 10 metres and not stored.',
+      ],
+    },
+    href: '/verbindung',
+  },
+  {
+    date: '2026-12-31',
     title: { de: 'Züge in eingebetteten Abfahrtstafeln', en: 'Trains in embedded departure boards' },
     changes: {
       de: [
@@ -91,7 +135,7 @@ export const changelog: ChangelogEntry[] = [
     href: '/widgets',
   },
   {
-    date: '2026-12-13',
+    date: '2026-12-31',
     title: { de: 'Züge im Abfahrtsmonitor', en: 'Trains in the departure board' },
     changes: {
       de: [
@@ -106,7 +150,7 @@ export const changelog: ChangelogEntry[] = [
     href: '/abfahrtsmonitor',
   },
   {
-    date: '2026-12-13',
+    date: '2026-12-31',
     title: { de: 'Fahrplanzeiten, wenn die Echtzeit fehlt', en: 'Timetable when real-time data is missing' },
     changes: {
       de: [
@@ -119,7 +163,7 @@ export const changelog: ChangelogEntry[] = [
     href: '/abfahrtsmonitor',
   },
   {
-    date: '2026-12-13',
+    date: '2026-12-31',
     title: { de: 'Mein öffi', en: 'My öffi' },
     changes: {
       de: [
@@ -134,7 +178,7 @@ export const changelog: ChangelogEntry[] = [
     href: '/einstellungen',
   },
   {
-    date: '2026-12-13',
+    date: '2026-12-31',
     title: { de: 'Einstellungen per Link übertragen', en: 'Transfer settings with a link' },
     changes: {
       de: [
@@ -151,7 +195,7 @@ export const changelog: ChangelogEntry[] = [
     href: '/einstellungen',
   },
   {
-    date: '2026-12-13',
+    date: '2026-12-31',
     title: { de: 'Zwei neue Stile für eingebettete Abfahrten', en: 'Two new styles for embedded departures' },
     changes: {
       de: [
@@ -166,6 +210,38 @@ export const changelog: ChangelogEntry[] = [
       ],
     },
     href: '/widgets',
+  },
+  {
+    date: '2026-12-31',
+    title: { de: 'Offener Quellcode', en: 'Open source' },
+    changes: {
+      de: [
+        'Der Quellcode der Website und der Schnittstelle ist jetzt auf GitHub öffentlich. Du kannst nachlesen, wie öffi.at funktioniert, und ihn unter der Lizenz AGPL-3.0 selbst verwenden.',
+        'Fehler und Vorschläge lassen sich dort direkt melden.',
+      ],
+      en: [
+        'The source code of the website and its API is now public on GitHub. You can see how öffi.at works and use the code yourself under the AGPL-3.0 licence.',
+        'You can also report bugs and suggestions there.',
+      ],
+    },
+    href: '/lizenzen',
+  },
+  {
+    date: '2026-12-31',
+    title: { de: 'Linienfarben wie im Fahrplan', en: 'Line colours as in the timetable' },
+    changes: {
+      de: ['U-Bahn, Straßenbahn und Bus tragen jetzt die Farben aus den Fahrplandaten der Wiener Linien. Das gilt auf allen Seiten, in der Karte und in eingebetteten Anzeigen.'],
+      en: ['Metro, tram and bus lines now use the colours from the Wiener Linien timetable data. This applies to all pages, the map and embedded displays.'],
+    },
+    href: '/linien',
+  },
+  {
+    date: '2026-12-31',
+    title: { de: 'Linienfilter besser lesbar', en: 'Line filter easier to read' },
+    changes: {
+      de: ['Abgewählte Linien im Filter und im Archiv sind jetzt grau mit Rand statt halb durchsichtig und haben mehr Kontrast.'],
+      en: ['Deselected lines in the filter and the archive are now grey with a border instead of semi-transparent, and have more contrast.'],
+    },
   },
   {
     date: '2026-12-11',
