@@ -57,6 +57,18 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: '2027-01-02',
+    title: { de: 'Startseite am Desktop', en: 'Home page on desktop' },
+    changes: {
+      de: [
+        'Auf großen Bildschirmen stehen links die Meldungen und rechts die gewählte Meldung mit allen Details. Ein Klick in der Liste wechselt die Meldung, ohne die Startseite zu verlassen.',
+      ],
+      en: [
+        'On large screens, the notices are on the left and the selected notice with all its details is on the right. Click one in the list to switch notices without leaving the home page.',
+      ],
+    },
+  },
+  {
+    date: '2027-01-02',
     title: { de: 'Karten folgen der Strecke', en: 'Maps follow the route' },
     changes: {
       de: [
