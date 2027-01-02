@@ -27,3 +27,18 @@ export async function fetchLineTracks(
     return {}
   }
 }
+
+/**
+ * Lädt je Linie nur einmal. Linien, die in der Antwort fehlen (Fehler oder
+ * noch ohne Strecke), fragt der nächste Aufruf erneut ab.
+ */
+export function createTrackLoader(fetchFn: typeof fetch = fetch) {
+  const requested = new Set<string>()
+  return async (lineNames: readonly string[]): Promise<Record<string, LineTrack>> => {
+    const missing = [...new Set(lineNames)].filter((name) => name && !requested.has(name))
+    for (const name of missing) requested.add(name)
+    const tracks = await fetchLineTracks(missing, fetchFn)
+    for (const name of missing) if (!Object.hasOwn(tracks, name)) requested.delete(name)
+    return tracks
+  }
+}

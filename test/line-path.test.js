@@ -7,8 +7,8 @@ import { readFileSync } from 'node:fs'
 
 import { linePath, linePaths, metersBetween, roundCorners, traceLines } from '../src/lib/linePath.ts'
 import { buildRouteMapGeoJson, DETAIL_ZOOM, lineLabel } from '../src/lib/routeMapData.ts'
-import { MAX_LINES, pickLines, readNetwork } from '../src/lib/server/lineParts.ts'
-import { fetchLineTracks } from '../src/lib/api/line-parts.ts'
+import { createNetworkSource, FRESH_MS, MAX_STALE_MS, RETRY_MS, MAX_LINES, pickLines, readNetwork } from '../src/lib/server/lineParts.ts'
+import { createTrackLoader, fetchLineTracks } from '../src/lib/api/line-parts.ts'
 
 // Echte Daten der API (2027-01-01): Teilstücke aus /v1/map, Hauptverlauf aus /v1/lines/{line}/route.
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/line-parts.json', import.meta.url), 'utf8'))
@@ -165,4 +165,52 @@ test('Ohne Antwort des Servers bleibt die Karte bei geraden Verbindungen', async
   assert.deepEqual(await fetchLineTracks(['U1'], /** @type {typeof fetch} */ (async () => { throw new TypeError('offline') })), {})
   assert.deepEqual(await fetchLineTracks([], answer(Response.json({}))), {})
   assert.equal(urls.length, 3)
+})
+
+test('Fehlt eine Linie in der Antwort, fragt nur sie der nächste Aufruf erneut', async () => {
+  /** @type {string[]} */
+  const urls = []
+  const known = { U1: { parts: [], kind: null } }
+  /** @type {Record<string, unknown>[]} */
+  const answers = [known, {}, { 2: { parts: [], kind: null } }]
+  const load = createTrackLoader(/** @type {typeof fetch} */ (async (url) => { urls.push(String(url)); return Response.json({ lines: answers.shift(), shared: {} }) }))
+  assert.deepEqual(Object.keys(await load(['U1', '2', 'U1'])), ['U1'])
+  assert.deepEqual(await load(['U1', '2']), {})
+  assert.deepEqual(Object.keys(await load(['U1', '2'])), ['2'])
+  assert.deepEqual(await load(['U1', '2']), {})
+  assert.deepEqual(urls, ['/strecken.json?linie=2&linie=U1', '/strecken.json?linie=2', '/strecken.json?linie=2'])
+})
+
+test('Fällt die API aus, fragt der Server höchstens einmal je Minute und nutzt das letzte Netz weiter', async (t) => {
+  const log = t.mock.method(console, 'error', () => {})
+  let time = 1_000
+  let calls = 0
+  let answer = () => new Response('', { status: 503 })
+  const get = createNetworkSource({ apiBase: 'https://api.example/', now: () => time, fetchFn: async (url) => { assert.equal(url, 'https://api.example/v1/map'); calls++; return answer() } })
+
+  assert.deepEqual(await Promise.all([get(), get()]), [null, null])
+  assert.equal(await get(), null)
+  assert.deepEqual([calls, log.mock.callCount()], [1, 1])
+
+  // Ein Netz ohne Linien zählt als Fehlschlag.
+  answer = () => Response.json({ data: { network: { features: [] } } })
+  time += RETRY_MS
+  assert.equal(await get(), null)
+  assert.equal(await get(), null)
+  assert.equal(calls, 2)
+
+  answer = () => Response.json({ data: { network: { features: [{ properties: { name: 'X', mode: 'tram' }, geometry: { type: 'MultiLineString', coordinates: [[[1, 2], [3, 4]]] } }] } } })
+  time += RETRY_MS
+  assert.deepEqual([...(await get())?.lines.keys() ?? []], ['X'])
+  time += FRESH_MS - 1
+  await get()
+  assert.equal(calls, 3)
+
+  answer = () => { throw new TypeError('offline') }
+  time += 1
+  assert.ok((await get())?.lines.has('X'), 'das letzte Netz gilt weiter')
+  await get()
+  assert.equal(calls, 4)
+  time += MAX_STALE_MS
+  assert.equal(await get(), null)
 })

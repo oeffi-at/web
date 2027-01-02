@@ -61,3 +61,51 @@ export function pickLines(network: LineNetwork, names: readonly string[]): LineP
   }
   return out
 }
+
+/** So lange gilt das Netz. Es ändert sich nur mit dem Import der API. */
+export const FRESH_MS = 60 * 60_000
+/** Nach einem Fehlschlag fragt der Server so lange nicht erneut. */
+export const RETRY_MS = 60_000
+/** So alt darf das letzte Netz höchstens sein, wenn die API ausfällt. */
+export const MAX_STALE_MS = 24 * 60 * 60_000
+const TIMEOUT_MS = 10_000
+
+/**
+ * Das Netz der API, für alle Anfragen geteilt. Ist sie nicht erreichbar oder
+ * hat sie noch kein Netz, gilt das letzte bekannte weiter, sonst `null`.
+ */
+export function createNetworkSource(options: { apiBase: string; now?: () => number; fetchFn?: typeof fetch }) {
+  const now = options.now ?? Date.now
+  const fetchFn = options.fetchFn ?? fetch
+  const url = `${options.apiBase.replace(/\/$/, '')}/v1/map`
+  let entry: { network: LineNetwork; loadedAt: number } | null = null
+  let pending: Promise<LineNetwork | null> | null = null
+  let nextTryAt = 0
+
+  async function refresh(): Promise<LineNetwork | null> {
+    try {
+      const res = await fetchFn(url, { signal: AbortSignal.timeout(TIMEOUT_MS) })
+      if (!res.ok) throw new Error(`GET /v1/map: HTTP ${res.status}`)
+      const network = readNetwork(await res.json())
+      if (network.lines.size === 0) throw new Error('GET /v1/map: keine Linien')
+      entry = { network, loadedAt: now() }
+      nextTryAt = now() + FRESH_MS
+    } catch (e) {
+      console.error('Liniennetz nicht abrufbar:', e)
+      nextTryAt = now() + RETRY_MS
+    }
+    return known()
+  }
+
+  function known(): LineNetwork | null {
+    return entry && now() - entry.loadedAt <= MAX_STALE_MS ? entry.network : null
+  }
+
+  return function getNetwork(): Promise<LineNetwork | null> {
+    if (now() < nextTryAt) return Promise.resolve(known())
+    pending ??= refresh().finally(() => {
+      pending = null
+    })
+    return pending
+  }
+}

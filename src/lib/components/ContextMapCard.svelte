@@ -27,7 +27,7 @@
   import X from '@lucide/svelte/icons/x'
   import { Spinner } from '#lib/components/ui/spinner/index.js'
   import type { MapSegment, MapStop } from '#lib/routeMapData.js'
-  import { fetchLineTracks } from '#lib/api/line-parts.js'
+  import { createTrackLoader } from '#lib/api/line-parts.js'
   import type { LineTrack } from '#lib/linePath.js'
   import { t } from '#lib/i18n/index.js'
 
@@ -75,19 +75,13 @@
   const bodyId = `context-map-${Math.random().toString(36).slice(2, 8)}`
 
   let lineTracks = $state.raw<Record<string, LineTrack>>({})
-  /** Linien, deren Fahrwege geladen sind oder gerade geladen werden. */
-  const requestedLines = new Set<string>()
+  const loadTracks = createTrackLoader()
   const tracedSegments = $derived(segments.map((seg) => (lineTracks[seg.lineName] ? { ...seg, track: lineTracks[seg.lineName] } : seg)))
 
   $effect(() => {
     if (!open) return
-    const missing = [...new Set(segments.map((seg) => seg.lineName))].filter((name) => name && !requestedLines.has(name))
-    if (missing.length === 0) return
-    for (const name of missing) requestedLines.add(name)
-    void fetchLineTracks(missing).then((tracks) => {
+    void loadTracks(segments.map((seg) => seg.lineName)).then((tracks) => {
       if (Object.keys(tracks).length > 0) lineTracks = { ...lineTracks, ...tracks }
-      // Leer heißt meist: gerade nicht erreichbar. Beim nächsten Aufklappen neu versuchen.
-      else for (const name of missing) requestedLines.delete(name)
     })
   })
 
