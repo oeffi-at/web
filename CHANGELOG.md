@@ -4,6 +4,11 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 
 ## Unveröffentlicht
 
+### Neuerungen
+
+- Neue Karten zu diesem Release. Sie tragen vorläufig den 2.1.2027, beim Release in `src/lib/changelog.ts` auf den Tag der Veröffentlichung setzen.
+- Alle Karten zu v2.7.0 tragen das Datum der Veröffentlichung (31.12.2026), die Karte zum Umzug steht zuerst. Nachgetragen: „Offener Quellcode“, „Linienfarben wie im Fahrplan“, „Linienfilter besser lesbar“.
+
 ### Karten folgen der Strecke
 
 - Linien auf den Karten (Linienseite, Meldung, Haltestelle) folgen Gleis oder Straße statt gerader Verbindungen, auch der rote Abschnitt einer Störung. Ecken in den Streckendaten sind zu Kurven gerundet. Die Punkte der Haltestellen sitzen auf der Linie. Liegen die Linien an einem großen Umsteigeknoten weiter als 25 Meter auseinander, hat er von weitem einen Punkt und nah herangezoomt (ab Zoom 15) je Linie einen. Dann stehen an jedem dieser Punkte der Name und die Linien, die dort halten.
@@ -33,6 +38,10 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 ### Intern (Aufräumen im Design-System)
 
 - 24 ungenutzte Bausteine von shadcn-svelte, `NoticeRow` und `DisruptionBodyDetail` entfernt, dazu die Pakete `layerchart` und `vaul-svelte`. Schriftgrößen haben nur noch benannte Stufen, neu ist `text-card-title` (15 px). Der Paketname in `OeffiTokens.kt` ist `at.oeffi.app.design`.
+
+## v2.7.0 – 2026-12-31
+
+Release mit `bump: minor`. Braucht `oeffi-at/api` v2.11.0.
 
 ### Abgewählte Linien im Filter
 
@@ -69,7 +78,7 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 
 ### Neu (Verbindungssuche: Abschluss)
 
-- Verbindungssuche: Seite in der Sitemap, Neuerungen-Karte „Verbindungssuche“ (20.12.2026, beim Release auf den Tag des Einschaltens von `ROUTING_ENABLED` setzen). Barrierefreiheit: Haltestellen-Links in den Verbindungen unterstrichen (axe `link-in-text-block`), Fokus bleibt nach der Auswahl eines Vorschlags oder des Standorts im Feld (auf „anderen Ort wählen“).
+- Verbindungssuche: Seite in der Sitemap, Neuerungen-Karte „Verbindungssuche“ (setzt `ROUTING_ENABLED` in der API voraus). Barrierefreiheit: Haltestellen-Links in den Verbindungen unterstrichen (axe `link-in-text-block`), Fokus bleibt nach der Auswahl eines Vorschlags oder des Standorts im Feld (auf „anderen Ort wählen“).
 
 ### Neu (Verbindungssuche: Adresse und Standort)
 
@@ -81,7 +90,7 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 - Haltestellenseite: „Verbindung von hier / hierher“ öffnet die Suche mit der Haltestelle als Start oder Ziel (Plan F2).
 - `openapi/openapi.json` und `schema.d.ts` auf den Stand von oeffi-api#117.
 
-### Neu (Neuerungen-Karte vom 20.12.2026, Umzugstag)
+### Neu (Züge in eingebetteten Abfahrtstafeln)
 
 - Einbett-Stile `bahnhof` und `flughafen`: ÖBB-Züge aus `GET /v1/stations/{id}/timetable?operator=oebb` (3 h, alle 5 min) in derselben Zeitfolge wie die Live-Abfahrten (`departureRowsWithTrains` in `rows.ts`), immer „laut Fahrplan“. Bahnhof: Zugnummer und bis zu drei „über“-Halte klein unter dem Ziel, Linienspalte breiter bei Linien über 4 Zeichen. Flughafen: Zugzeilen wechseln im Seitentakt zwischen Ziel/Hinweis und „ÜBER …“/Zugnummer; die Linienspalte wächst auf breiten Tafeln bis 5 Felder (ÖBB-Linien wie `REX62`). Zugnummer entfällt, wenn sie nur die Linie wiederholt. Solange Züge zu sehen sind, nennt die Fußzeile „Fahrplan: ÖBB-Personenverkehr AG“ (CC BY 4.0, Lizenzen-Seite ergänzt). Ohne Endpunkt (404) oder bei Fehler bleiben die Tafeln wie bisher. Vorschau mit Beispielzug.
 
@@ -93,7 +102,7 @@ Setzt `oeffi-at/api` mit `GET /v1/stations/{id}/timetable` voraus (oeffi-api#110
 
 - Haltestellenseite: eigener Block „Züge“ unter den Abfahrten der Wiener Linien mit den geplanten ÖBB-Abfahrten (Uhrzeit, Linie, Zugnummer, Richtung, „über“-Halte, Gleis), gekennzeichnet als Fahrplan ohne Echtzeit. Wird alle 5 Minuten neu geladen; vergangene Abfahrten fallen laufend weg. Erscheint nur, wenn Züge kommen und der Filter „Alle“ oder „Zug“ gewählt ist.
 - Haltestellenseite: Fällt die Echtzeit der Wiener Linien aus, stehen unter der Fehlermeldung die Abfahrten laut Fahrplan. Fehlt für den Tag ein Fahrplan (z. B. nach dem Fahrplanwechsel), steht das dort.
-- Lizenzen: Soll-Fahrplan der ÖBB-Personenverkehr AG (CC BY 4.0) ergänzt, Fahrpläne bei den Wiener-Linien-Daten genannt. Neuerungen: zwei Karten vom 13.12.2026.
+- Lizenzen: Soll-Fahrplan der ÖBB-Personenverkehr AG (CC BY 4.0) ergänzt, Fahrpläne bei den Wiener-Linien-Daten genannt. Neuerungen: zwei Karten.
 - `openapi/openapi.json` und `schema.d.ts` auf den Stand von oeffi-api#110.
 - „Mein öffi“: `/einstellungen` heißt in Menü, Fußzeile und Überschrift „Mein öffi“ und zeigt alle lokal gespeicherten Daten: Linien, Lieblingshaltestellen (jetzt einzeln entfernbar), Sprache und Darstellung (inkl. „wie das Gerät“), Verlauf, bestätigte Störungen, dazu „Alle Daten auf deinem Gerät löschen“ (#161)
 - Sicherung Format v2 (`OEFFI2.…`, Datei `version: 2`): zusätzlich Sprache und Darstellung, Verlauf nur per Häkchen. Version 1 wird weiter gelesen und lässt Sprache, Darstellung und Verlauf unberührt. Neues Modul `src/lib/localProfile.ts` mit allen Schlüsseln (#161)
@@ -103,7 +112,7 @@ Setzt `oeffi-at/api` mit `GET /v1/stations/{id}/timetable` voraus (oeffi-api#110
 - Datenschutzerklärung (Stand 13.12.2026), Hilfeartikel „Meine Linien“ und Neuerungen angepasst (#161)
 - Einbett-Stile `bahnhof` (Abfahrtstafel am Bahnhof) und `flughafen` (Fallblattanzeiger) für die Abfahrtsanzeige: eine Zeile je Abfahrt mit nur einer Uhrzeit (tatsächlich, ohne Echtzeit die Planzeit mit Kennzeichen, `departureRows` in `rows.ts`), feste dunkle Gestaltung, nur Abfahrten (Störungsanzeige fällt auf `oeffi` zurück). Flughafen mit Klappmodulen (`FlapCell`/`FlapText`, `flap.ts`) und Hinweiszeile. Konfigurator, Vorschau und `/widgets` kennen beide; Vorbilder und Abweichungen in `docs/EMBED_STYLES.md`. Keine API-Änderung nötig.
 
-### Umzug auf öffi.at/wien (eigenes Release, geplant für 20.12.2026)
+### Umzug auf öffi.at/wien
 
 Die App für Wien zieht von `wien.öffi.at` auf `öffi.at/wien`, als Grundlage für weitere Städte unter `öffi.at/<stadt>`. Beschreibung: `docs/STAEDTE.md`. Die API braucht nur geänderte Konfiguration (`ALLOWED_ORIGINS`, `PUBLIC_SITE_URL`), keinen neuen Code.
 
@@ -118,7 +127,7 @@ Die App für Wien zieht von `wien.öffi.at` auf `öffi.at/wien`, als Grundlage f
 - Schalter `VITE_CITY_PATHS`: Stadt im Pfad ist die Vorgabe, `false` baut die frühere Adressform. `pnpm build` schreibt die Adressform nach `build/site.json`, `server.js` liest sie von dort (#169, #170)
 - `pnpm test:seo` prüft den Stand in der neuen Adressform samt Weiterleitungen (#170)
 - Hilfeartikel „Warum gibt es öffi.at nur für Wien?“ (`/hilfe/andere-staedte`, Deutsch und Englisch), in der Fußzeile als „Andere Städte“ verlinkt: nur offen lizenzierte Daten (#170)
-- Neuerungen: Karte „öffi.at ist umgezogen“ vom 20.12.2026. Verschiebt sich der Umzug, das Datum in `src/lib/changelog.ts` und hier anpassen.
+- Neuerungen: Karte „öffi.at ist umgezogen“.
 
 ## v2.6.0 – 2026-12-11
 
