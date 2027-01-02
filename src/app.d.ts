@@ -8,7 +8,10 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** Startseite am Desktop: ID der Meldung in der rechten Spalte. */
+			meldung?: string;
+		}
 		// interface Platform {}
 	}
 }

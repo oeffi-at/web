@@ -25,7 +25,7 @@
 }
 
 /* In Karten und Dialogen liegen sie auf Weiß und sind deshalb leicht abgesetzt. */
-:where(.panel, .panel-flush, .bg-card, .bg-popover) {
+:where(.panel, .panel-flush, .panel-large, .bg-card, .bg-popover) {
 	--control: var(--surface-inset);
 	--control-shadow: 0 0 #0000;
 }
@@ -176,6 +176,32 @@
 	background-color: var(--surface-2);
 	border-radius: var(--panel-radius);
 	box-shadow: var(--elevation-raised);
+}
+
+/* Große Karte mit Karten darin (rechte Spalte der Startseite): 34 außen, 21 Abstand, 13 innen.
+   Ohne Layer, damit die Regel vor den Utilities der inneren Karten gilt. */
+@utility panel-large {
+	background-color: var(--surface-2);
+	border-radius: var(--radius-2xl);
+	box-shadow: var(--elevation-raised);
+	padding: 1.3125rem;
+}
+.panel-large :is(.panel, .panel-flush) {
+	--control: var(--card);
+	background-color: var(--surface-inset);
+	border-radius: var(--radius-lg);
+	box-shadow: none;
+}
+.panel-large .panel-flush .bg-surface-inset {
+	background-color: var(--card);
+}
+
+/* Lädt rechts eine andere Meldung, soll die Liste links stehen bleiben. Scroll Anchoring
+   hielte stattdessen die Fußzeile fest und schöbe die Seite nach unten. */
+@media (width >= 64rem) {
+	:root:has([data-testid='notice-pane']) {
+		overflow-anchor: none;
+	}
 }
 
 /* Zarte Füllung in der Farbe des Symbols: aktive Menüpunkte und Meldungsarten.

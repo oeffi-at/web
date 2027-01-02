@@ -43,7 +43,9 @@
     affectedSummary,
   } from '#lib/incidentRoute.js'
 
-  let { data }: PageProps = $props();
+  // `embedded`: rechte Spalte der Startseite am Desktop (MeldungPane.svelte) —
+  // ohne Seitendaten (Titel, JSON-LD) und Brotkrume, alles in einer Spalte.
+  let { data, embedded = false }: PageProps & { embedded?: boolean } = $props();
   const d = $derived(data.disruption);
   // Linien ohne Linienseite (aus dem Loader, also schon im SSR-HTML wirksam).
   const linesWithoutPage = $derived(new Set(data.linesWithoutPage));
@@ -325,6 +327,7 @@
 
 </script>
 
+{#if !embedded}
 <MetaTags
   title={cityPageTitle(metaTitle, 'disruption')}
   description={metaDesc}
@@ -337,6 +340,7 @@
   image={ogImage}
   imageAlt={metaTitle}
 />
+{/if}
 
 <svelte:head>
   <!--
@@ -345,7 +349,7 @@
     – escaping the slash (a standard JSON-in-<script> mitigation) prevents
     it from prematurely closing this tag, regardless of feed content.
   -->
-  {@html `<script type="application/ld+json">${JSON.stringify(newsArticleJsonLd).replace(/</g, '\\u003c')}</script>`}
+  {#if !embedded}{@html `<script type="application/ld+json">${JSON.stringify(newsArticleJsonLd).replace(/</g, '\\u003c')}</script>`}{/if}
 </svelte:head>
 
 <!-- ── Breadcrumb: ersetzt die vorherige
@@ -353,6 +357,7 @@
      auf einer geteilten/indexierten Seite nicht vorhersagbar war. Ein
      echter Link statt eines Buttons — braucht kein JavaScript, funktioniert
      auch ohne Hydration. ── -->
+{#if !embedded}
 <nav aria-label={t('disruption.breadcrumbLabel')} class="pb-1 text-sm text-muted-foreground flex items-center gap-1.5 flex-wrap min-w-0">
   <a
     href={cityHref('/')}
@@ -362,6 +367,7 @@
   <span aria-hidden="true">›</span>
   <span class="text-foreground truncate" lang={crumbCategory.lang}>{crumbCategory.text}</span>
 </nav>
+{/if}
 
 <EditorialNoticeBanner {notices} />
 
@@ -387,11 +393,11 @@
      Hauptinhalt fließt jetzt ohne eigenen Karten-Rahmen (vorher
      "rounded-xl border p-5 sm:p-5" um den gesamten Inhalt) — nur die
      Seitenspalte ist als `panel` gefasst (IncidentActions/IncidentMeta). ── -->
-<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] gap-5 items-start">
+<div class="grid grid-cols-1 gap-5 items-start {embedded ? '' : 'lg:grid-cols-[minmax(0,1fr)_22rem]'}">
 
   <div class="space-y-5 min-w-0">
 
-    <IncidentHeader {d} {view} lines={headerLines} {linesWithoutPage} incidentTitle={incident && (view.lang === 'de') ? incident.title : null} status={incident ? (incidentActive ? 'active' : 'ended') : undefined} />
+    <IncidentHeader {d} {view} level={embedded ? 2 : 1} lines={headerLines} {linesWithoutPage} incidentTitle={incident && (view.lang === 'de') ? incident.title : null} status={incident ? (incidentActive ? 'active' : 'ended') : undefined} />
 
     <TranslationNotice {d} {view} {canonical} {showOriginal} ontoggle={toggleOriginal} />
 
@@ -560,7 +566,7 @@
              verbietet. showTransfers=false: Umsteigebadges sind hier
              Rauschen gegenüber der Kernfrage "wo/wie betrifft mich das". -->
         <!-- CSS statt JS-Breitenabfrage: kein DOM-Wechsel bei der Hydration. -->
-        <div class="lg:hidden">
+        <div class="{embedded ? '' : 'lg:hidden'}">
           <LineRouteDiagram
             variant={singleVariantDirection.variants[0]}
             lineColor={diagramLineColor}
@@ -570,6 +576,7 @@
             mode="mobile"
           />
         </div>
+        {#if !embedded}
         <div class="hidden lg:block rounded-xl border border-border p-5">
           <LineRouteDiagram
             variant={singleVariantDirection.variants[0]}
@@ -581,6 +588,7 @@
             mode="desktop"
           />
         </div>
+        {/if}
       </div>
     {/if}
 
@@ -594,7 +602,7 @@
        `lg:sticky lg:top-4`: bleibt beim Scrollen des (potenziell langen)
        Hauptinhalts sichtbar. Der Header ist bewusst NICHT sticky (Phase 1),
        darum kollidiert `top-4` mit nichts. ── -->
-  <div class="space-y-5 lg:sticky lg:top-4">
+  <div class="space-y-5 {embedded ? '' : 'lg:sticky lg:top-4'}">
     <IncidentActions {d} {canonical} shareTitle={view.title} />
     {#if mapSegments.length > 0}
       <ContextMapCard subtitle={mapSubtitle} segments={mapSegments} />
@@ -607,7 +615,7 @@
 <!-- ── Verlauf als vertikale Timeline, darunter die zugehörigen Meldungen
      (oeffi-api ADR-0040) als eingeklapptes Accordion — beide unter dem zweispaltigen Grid, so
      breit wie die Hauptspalte. ── -->
-<div class="mt-5 space-y-5 lg:max-w-[calc(100%-23rem)]">
+<div class="mt-5 space-y-5 {embedded ? '' : 'lg:max-w-[calc(100%-23rem)]'}">
   <!-- Bei einem Vorfall stehen die Texte aller Meldungen schon oben; der
        Verlauf nur dieser einen Meldung wäre dort irreführend. -->
   {#if !incident}

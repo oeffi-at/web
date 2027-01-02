@@ -57,7 +57,7 @@ test('detail page: title, body, history and share come from one localized view',
   assert.match(detailPage, /<DisruptionHistory \{d\} \{view\} \/>/)
   assert.match(detailPage, /<TranslationNotice [^>]*ontoggle=\{toggleOriginal\}/)
   const header = read('lib/components/incident/IncidentHeader.svelte')
-  assert.match(header, /<h1[^>]*>\{view\.title\}<\/h1>/)
+  assert.match(header, /<svelte:element this=\{`h\$\{level\}`\}[^>]*>\{view\.title\}<\/svelte:element>/)
   assert.doesNotMatch(header, /\{d\.title\}/)
 })
 

@@ -144,6 +144,28 @@ try {
         await expect(bundles.first()).toHaveAttribute('href', /^\/wien\/haltestelle\/\d+-[^#]+#stoerungen$/)
         await bundles.first().screenshot({ path: `${output}/${width}-${locale}-${theme}-stop-notice-bundle.png` })
         await expect(page.locator('a[href="/wien/stoerung/qa-acute"]')).toBeVisible()
+        // Ab lg steht rechts die gewählte Meldung, zuerst die oberste der Liste. Darunter öffnet ein Klick die Seite.
+        const pane = page.getByTestId('notice-pane')
+        if (width < 1024) await expect(pane).toBeHidden()
+        else {
+          const title = pane.locator('h2').first()
+          await expect(title).toHaveText('QA acute')
+          await expect(page.locator('h1')).toHaveCount(1)
+          const second = page.locator('[data-testid="acute-panel"] a[href*="/stoerung/"]').nth(1)
+          const target = await second.getAttribute('href')
+          await second.click()
+          await expect(page).toHaveURL(origin + target)
+          await expect(second).toHaveAttribute('aria-current', 'true')
+          await expect(title).not.toHaveText('QA acute')
+          await page.screenshot({ path: `${output}/${width}-${locale}-${theme}-notice-pane.png` })
+          // Ein Filter gilt für die Übersicht, nicht für die Adresse der Meldung.
+          await page.locator('main button', { hasText: locale === 'en' ? 'Construction' : 'Bauarbeiten' }).click()
+          await expect(page).toHaveURL(/\/wien\?/)
+          await expect(title).toHaveText('QA construction')
+          await expect(page.locator('a[href="/wien/stoerung/qa-construction"]').first()).toBeInViewport()
+          await page.goBack()
+          await navigate(page, '/wien')
+        }
       }
       if (pathname === '/wien/statistik') {
         await expect(page.getByRole('img', { name: locale === 'en' ? /per day/i : /pro Tag/i })).toBeVisible()
