@@ -888,6 +888,7 @@ const en: Dictionary = {
     affectedStations: '{{count}} stations affected · marked on the route',
     otherNoticesHeading: 'More notices',
     routeHeading: 'Route',
+    allLines: 'All lines',
   },
   // Umzug der gespeicherten Daten von der früheren Adresse (#lib/site/handoverClient.ts).
   handover: {

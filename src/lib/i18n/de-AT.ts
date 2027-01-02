@@ -992,6 +992,7 @@ const de = {
     affectedStations: '{{count}} Stationen betroffen · im Linienverlauf markiert',
     otherNoticesHeading: 'Weitere Meldungen',
     routeHeading: 'Linienverlauf',
+    allLines: 'Alle Linien',
   },
   // Umzug der gespeicherten Daten von der früheren Adresse (#lib/site/handoverClient.ts).
   handover: {

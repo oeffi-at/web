@@ -181,7 +181,7 @@ try {
         await expect(page.locator('[data-testid="stop-notices"] a[href$="#stoerungen"]')).toHaveCount(1)
         await expect(page.getByTestId('line-acute')).toBeVisible()
       }
-      if (pathname.startsWith('/wien/linie/')) await expect(page.locator(width < 1024 ? 'main ol' : 'main .panel-flush').filter({ visible: true }).first()).toBeVisible()
+      if (pathname.startsWith('/wien/linie/')) await expect(page.locator('main ol').filter({ visible: true }).first()).toBeVisible()
       if (pathname === '/wien/linie/2' || pathname === '/wien/linie/3') {
         const select = page.locator('#line-variant')
         await expect(select).toHaveValue('private-pattern-1')
@@ -251,6 +251,13 @@ try {
     await expect(page.locator('#line-variant')).toHaveCount(0)
     await expect(page.getByText(new RegExp(text)).filter({ visible: true }).first()).toBeVisible()
   }
+  // Lange Linie: zwei Spalten, aufgeklappte Abfahrten lassen jede Haltestelle in ihrer Spalte.
+  await navigate(page, '/wien/linie/7')
+  const left = async (/** @type {string} */ name) => (await page.getByTestId('line-route').getByRole('button', { name, exact: true }).boundingBox())?.x ?? NaN
+  const columns = [await left('Haltestelle 12'), await left('Haltestelle 13')]
+  expect(columns[1] - columns[0]).toBeGreaterThan(200)
+  await page.getByTestId('line-route').getByRole('button', { name: 'Haltestelle 2', exact: true }).click()
+  expect([await left('Haltestelle 12'), await left('Haltestelle 13')]).toEqual(columns)
   await navigate(page, '/wien/linie/2')
   const select = page.locator('#line-variant')
   await select.focus()

@@ -127,7 +127,7 @@ test('labels use endpoints, preserve long descriptions and disambiguate without 
 test('line diagram and map read the selected variant; variant select is accessible and reset per direction', () => {
   const src = read('src/routes/[city=city]/linie/[slug]/+page.svelte')
   assert.match(src, /selectedVariant \? \[selectedVariant\] : \[\]/)
-  assert.equal([...src.matchAll(/variant=\{selectedVariant\}/g)].length, 2)
+  assert.equal([...src.matchAll(/variant=\{selectedVariant\}/g)].length, 1)
   assert.match(src, /\{#key variantScope\}\s*<LineVariantSelect/)
   const diagram = read('src/lib/components/line/LineRouteDiagram.svelte')
   assert.doesNotMatch(diagram, /each direction\.variants/)
@@ -143,6 +143,8 @@ test('responsive diagrams switch via CSS, never via a MediaQuery DOM swap (SSR/h
   for (const file of ['src/routes/[city=city]/linie/[slug]/+page.svelte', 'src/routes/[city=city]/stoerung/[id]/+page.svelte']) {
     const src = read(file)
     assert.doesNotMatch(src, /IsMobile|MediaQuery|mobileDiagram/, file)
+    // Die Linienseite zeigt auf allen Breiten dieselbe senkrechte Liste.
+    if (file.includes('/linie/')) continue
     assert.match(src, /class="[^"]*\blg:hidden\b[^"]*"[\s\S]*?mode="mobile"/, file)
     assert.match(src, /class="[^"]*\bhidden lg:block\b[^"]*"[\s\S]*?mode="desktop"/, file)
   }

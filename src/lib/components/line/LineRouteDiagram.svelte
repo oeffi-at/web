@@ -27,6 +27,8 @@
     /** forwarded to LineRouteDesktopTrack only (mobile
         has no fixed slot grid) — narrower default for the incident diagram. */
     slotWidth?: number
+    /** Nur `mode="mobile"`: ab `lg` zwei Spalten, wenn die Linie mehr als 14 Haltestellen hat. */
+    columns?: boolean
   }
 
   let {
@@ -40,6 +42,7 @@
     contextStops = 3,
     showTransfers = true,
     slotWidth,
+    columns = false,
   }: Props = $props()
 
 
@@ -70,7 +73,13 @@
   {:else if variant.stops.length > 0}
     {@const visibleStops = focusedStops(variant.stops)}
     {#if mode === 'mobile'}
-      <ol class="relative flex flex-col pl-5 ml-1.5">
+      <!-- Raster statt CSS-Spalten: aufgeklappte Abfahrten verschieben keine Haltestelle in die andere Spalte. -->
+      <ol
+        class="relative flex flex-col pl-5 ml-1.5 {columns && visibleStops.length > 14
+          ? 'lg:grid lg:grid-flow-col lg:grid-cols-2 lg:gap-x-8 lg:[grid-template-rows:repeat(var(--zeilen),auto)]'
+          : ''}"
+        style:--zeilen={Math.ceil(visibleStops.length / 2)}
+      >
         {#each visibleStops as stop (stop.station_id + '-' + stop.order)}
           <LineRouteStop {stop} {lineColor} affected={affectedStationIds.has(stop.station_id)} {showTransfers} />
         {/each}

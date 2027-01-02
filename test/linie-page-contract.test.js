@@ -35,9 +35,10 @@ test('eine Störung trägt nur bei, wenn preferDirectionCode tatsächlich griff 
   assert.match(src, /res\.rendering\?\.directionCode\s*!==\s*selectedDirection\.code/)
 })
 
-test('LineRouteDiagram-Aufrufe (mobile + desktop) nutzen die neue Auflösung', () => {
+test('das Diagramm nutzt die neue Auflösung, auf allen Breiten dasselbe', () => {
   const occurrences = [...src.matchAll(/affectedStationIds=\{affectedStationIdsForSelectedDirection\}/g)]
-  assert.equal(occurrences.length, 2, 'erwartet genau zwei Verwendungen (mobile + desktop)')
+  assert.equal(occurrences.length, 1)
+  assert.equal([...src.matchAll(/<LineRouteDiagram/g)].length, 1)
 })
 
 test('Diagramm-Panel-Kopfzeile nennt nur die Richtung, keine erfundene "Letzte Aktualisierung"', () => {
@@ -70,4 +71,10 @@ test('Linienseite: Störungsabschnitte in der Karte wie im Diagramm, Störungsli
   // Beschreibung aus derselben lokalisierten Ansicht wie der Titel (ADR-0034).
   assert.match(page, /\bwithDescription\b/)
   assert.match(page, /stationLabel=\{stationLabel\(d\)\}/)
+})
+
+test('„keine akute Störung“ steht nur da, wenn der Abruf geklappt hat', () => {
+  assert.match(src, /\{#if data\.disruptionsLoaded && acuteDisruptions\.length === 0\}/)
+  const load = readFileSync(fileURLToPath(new URL('../src/routes/[city=city]/linie/[slug]/+page.ts', import.meta.url)), 'utf-8')
+  assert.match(load, /await fetchLineDisruptions\(route\.line\.name\)\)\s*disruptionsLoaded = true/)
 })

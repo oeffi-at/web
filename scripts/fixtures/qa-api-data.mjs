@@ -54,6 +54,8 @@ function lineRoute(name) {
   if (name === '4') variants.splice(0, variants.length, { ...variant(0), ambiguous: true })
   if (name === '5') variants.splice(0, variants.length, { ...variant(0), stops: [] })
   if (name === '6') variants.splice(0)
+  // Lange Linie: ab lg zwei Spalten.
+  if (name === '7') variants.splice(0, variants.length, { ...variant(1, 'primary'), label: null, stops: Array.from({ length: 24 }, (_, j) => ({ ...variant(1).stops[0], station_id: 1700 + j, name: `Haltestelle ${j + 1}`, order: j, lat: 48.2 + j * .002, lon: 16.36 + j * .002, transfers: lines.slice(0, j % 6).map(l => l.name) })) })
   const direction = { code: '1', label: 'Start 1 → Ende 1', from: 'Start 1', to: 'Ende 1', directed: true, primary_basis: 'lowest_pattern_id_mirrored', variants }
   return { line: { name, mode: 'tram', color: '#e31b36' }, directions: [direction, { ...direction, code: '2', label: 'Start 80 → Ende 80', from: 'Start 80', to: 'Ende 80', variants: [variant(80, 'primary')] }], unassigned_variants: name === '3' ? [variant(99)] : [] }
 }

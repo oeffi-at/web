@@ -3,13 +3,11 @@
   SPDX-License-Identifier: AGPL-3.0-only
 -->
 <!--
-  Schematischer Linienverlauf, als zusammenhängendes Linienobjekt gestaltet
-  (PR5.1-Hardening): eine durchgehende, echt gefärbte Achse statt einer
-  Liste loser Datensätze. Mobile und Desktop zeigen beide dieselbe eine
-  gewählte Richtung, umgeschaltet über denselben LineDirectionSwitcher —
-  nur die Markup-Struktur pro Richtung unterscheidet sich (vertikale
-  Timeline vs. horizontaler Netzplan, siehe LineRouteDiagram.svelte's
-  `mode`-Prop), kein Duplikat der eigentlichen Diagramm-Logik.
+  Linienseite. Ab `lg` zwei Spalten wie im Entwurf: links Linie und Meldungen,
+  rechts der Linienverlauf mit Karte; darunter (schmal) alles untereinander.
+  Der Verlauf ist überall dieselbe senkrechte Liste in der echten Linienfarbe,
+  lange Linien stehen ab `lg` in zwei Spalten (LineRouteDiagram `columns`).
+  Den waagrechten Netzplan (`mode="desktop"`) zeigt nur noch die Meldungsseite.
 
   lineColor kommt bewusst NICHT aus route.line.color (oeffi-api ADR-0025:
   das ist ein modes.color_default-Wert, EIN Farbwert pro Verkehrsmittel-Typ,
@@ -43,7 +41,9 @@
   import StatusChip from '#lib/components/StatusChip.svelte'
   import ContextMapCard from '#lib/components/ContextMapCard.svelte'
   import Clock from '@lucide/svelte/icons/clock'
+  import ChevronLeft from '@lucide/svelte/icons/chevron-left'
   import ChevronRight from '@lucide/svelte/icons/chevron-right'
+  import CircleCheck from '@lucide/svelte/icons/circle-check'
   import { lineNameToSlug } from '#lib/lineSlug.js'
   import { lineColor as resolveLineColor } from '#lib/lineColor.js'
   import { isNightLine } from '#lib/lineModes.js'
@@ -57,10 +57,7 @@
   import { NOTICE_GROUP_META, NOTICE_GROUP_ORDER } from '#lib/noticeGroups.js'
   import EditorialNoticeBanner from '#lib/components/EditorialNoticeBanner.svelte'
   import { t, tMeta } from '#lib/i18n/index.js'
-  import type { MonitorLineRouteStop } from '#lib/types/index.js'
   import type { MapSegment } from '#lib/routeMapData.js'
-  import LineRouteStopDepartures from '#lib/components/line/LineRouteStopDepartures.svelte'
-  import X from '@lucide/svelte/icons/x'
   import { resolveIncidentRoute } from '#lib/incidentRoute.js'
   import { directionDisplayLabel } from '#lib/directionLabel.js'
 
@@ -200,19 +197,6 @@
     }
     return ids
   })
-
-  // Ein einziges, fest verankertes Detailpanel für den Linienplan (Desktop)
-  // statt eines frei schwebenden Popups pro Station — der State lebt hier,
-  // nicht in LineRouteDesktopTrack.
-  let selectedStop = $state<MonitorLineRouteStop | null>(null)
-  $effect(() => {
-    void variantScope
-    void selectedVariant
-    selectedStop = null
-  })
-  function selectStop(stop: MonitorLineRouteStop) {
-    selectedStop = selectedStop?.station_id === stop.station_id ? null : stop
-  }
 </script>
 
 <MetaTags title={metaTitle} description={metaDescription} {canonical} />
@@ -221,6 +205,14 @@
   {@html `<script type="application/ld+json">${JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c')}</script>`}
 </svelte:head>
 
+<a
+  href={cityHref('/linien')}
+  class="inline-flex items-center gap-1 min-h-11 -ml-1 pr-1 text-sm font-medium no-underline text-inherit rounded hover:underline
+         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+><ChevronLeft class="size-4" aria-hidden="true" />{t('line.allLines')}</a>
+
+<div class="lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-5 lg:items-start">
+<div>
 <div class="flex items-center gap-3.5 pt-1">
   {#if isNightLine(lineName)}
     <span class="relative inline-flex shrink-0">
@@ -245,7 +237,7 @@
   <!-- „Meine Linien“ (Task E1): Linie merken, nur im Browser. -->
   <MyLineToggle line={lineName} />
   {#if acuteDisruptions.length > 0}
-    <span class="hidden sm:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-acute-surface text-destructive text-xs font-semibold shrink-0">
+    <span class="hidden sm:inline-flex lg:hidden items-center gap-1.5 h-7 px-2.5 rounded-full bg-acute-surface text-destructive text-xs font-semibold shrink-0">
       <span class="size-1.5 rounded-full bg-destructive" aria-hidden="true"></span>
       {acuteDisruptions.length === 1 ? t('monitor.acuteCountOne') : t('monitor.acuteCount', { count: acuteDisruptions.length })}
     </span>
@@ -253,6 +245,14 @@
 </div>
 
 <EditorialNoticeBanner {notices} />
+
+<!-- Nur wenn der Abruf geklappt hat: ein Fehler ist keine Entwarnung. -->
+{#if data.disruptionsLoaded && acuteDisruptions.length === 0}
+  <p class="mt-5 panel flex items-center gap-3 text-sm" data-testid="line-no-acute">
+    <CircleCheck class="size-5 shrink-0 text-success" aria-hidden="true" />
+    {t('home.noAcute')}
+  </p>
+{/if}
 
 {#if disruptions.length > 0}
   <h2 class="sr-only">
@@ -264,7 +264,7 @@
     <!-- Akute Störungen so auffällig wie auf der Startseite (gemeinsamer Block). -->
     <div class="mt-5" data-testid="line-acute">
       <!-- Ohne hideLines: sonst stünde in der Karte nur der rote Punkt ohne Badge. -->
-      <AcuteDisruptionsPanel items={acuteDisruptions} preview={3}>
+      <AcuteDisruptionsPanel items={acuteDisruptions} preview={3} stacked>
         {#snippet extra(d)}
           {#if d.location_scope === 'stations' && d.affected_stations.length > 0}
             <span class="px-1 text-xs text-muted-foreground">
@@ -275,7 +275,7 @@
       </AcuteDisruptionsPanel>
     </div>
   {/if}
-  <div class="mt-5 grid gap-x-8 gap-y-5 lg:grid-cols-2 lg:items-start">
+  <div class="mt-5 grid grid-cols-1 gap-y-5">
     {#if stopNoticeBundles.length > 0 || otherGroups.length > 0}
       <div class="contents">
         {#if stopNoticeBundles.length > 0}
@@ -346,92 +346,47 @@
   </div>
 {/if}
 
-<h2 class="section-label text-muted-foreground mt-5 mb-2 px-0.5">{t('line.routeHeading')}</h2>
-<div class="flex flex-wrap items-center gap-3 justify-between lg:justify-start">
-  <div>
-    {#if selectedDirection}
-      <LineDirectionSwitcher
-        directions={route.directions}
-        selectedCode={selectedDirection.code}
-        onselect={(code) => { selectedDirectionCode = code; variantSelection = null }}
-      />
-    {/if}
-  </div>
 </div>
 
-{#key variantScope}
-  <LineVariantSelect {choices} selectedKey={selectedChoice?.key ?? ''} onselect={selectVariant} />
-{/key}
-
-{#if mapSegments.length > 0}
-  <div class="mt-3">
-    <ContextMapCard subtitle={t('map.cardSubtitleLine')} segments={mapSegments} />
-  </div>
-{/if}
-
-<!-- Mobile und Desktop per CSS (lg:hidden / hidden lg:block), nicht per
-     JS-Breitenabfrage: der Server kennt die Bildschirmbreite nicht, ein
-     JS-Umschalten würde bei der Hydration den DOM-Baum austauschen. -->
-<div class="mt-3 lg:hidden panel-flush px-5 py-3">
-  {#if selectedVariant}
-    <LineRouteDiagram
-      variant={selectedVariant}
-      {lineColor}
-      affectedStationIds={affectedStationIdsForSelectedDirection}
-      mode="mobile"
+<section class="mt-5 lg:mt-1 lg:col-start-2 lg:row-start-1 lg:row-span-2 panel-large" aria-labelledby="line-route-heading" data-testid="line-route">
+  <h2 id="line-route-heading" class="m-0 mb-3 text-lg font-semibold">{t('line.routeHeading')}</h2>
+  {#if selectedDirection}
+    <LineDirectionSwitcher
+      stretch
+      directions={route.directions}
+      selectedCode={selectedDirection.code}
+      onselect={(code) => { selectedDirectionCode = code; variantSelection = null }}
     />
   {/if}
-</div>
 
-<!-- Desktop: dieselbe gewählte Richtung wie mobil, nur als Netzplan statt
-     vertikaler Timeline (LineRouteDiagram mode="desktop") — kein Duplikat
-     der Richtungslogik, nur eine andere Markup-Struktur. `panel-flush` (Phase 1) statt des wiederholten "rounded-xl border" —
-     flush statt panel, weil Kopfzeile/Diagramm/Detailpanel je eigenes
-     Padding mit unterschiedlichen Trennlinien brauchen. Kopfzeile nennt nur
-     die Richtung, KEINE "Letzte Aktualisierung"-Zeile: die Routendaten
-     werden einmal beim Seitenaufbau geladen, es gibt keinen echten
-     Zeitstempel dafür — eine erfundene Angabe wäre genau die
-     verbotene Scheinpräzision. -->
-<div class="mt-5 hidden lg:block panel-flush">
-  {#if selectedVariant}
-    <div class="px-5 pt-3 pb-2.5 border-b border-border">
-      <p class="section-label text-muted-foreground">
-        {diagramHeading}
-      </p>
+  {#key variantScope}
+    <LineVariantSelect {choices} selectedKey={selectedChoice?.key ?? ''} onselect={selectVariant} />
+  {/key}
+
+  {#if mapSegments.length > 0}
+    <div class="mt-3">
+      <ContextMapCard subtitle={t('map.cardSubtitleLine')} segments={mapSegments} />
     </div>
-    <div class="p-5">
+  {/if}
+
+  {#if selectedVariant}
+    <!-- Mit Umschalter steht die Richtung schon auf dem gewählten Knopf. -->
+    <h3 class={route.directions.length > 1 ? 'sr-only' : 'section-label text-muted-foreground mt-5'}>{diagramHeading}</h3>
+    <div class="mt-5">
       <LineRouteDiagram
         variant={selectedVariant}
         {lineColor}
         affectedStationIds={affectedStationIdsForSelectedDirection}
-        mode="desktop"
-        selectedStopId={selectedStop?.station_id ?? null}
-        onSelectStop={selectStop}
+        mode="mobile"
+        columns
       />
     </div>
+  {:else}
+    <p class="mt-5 mb-0 text-sm text-muted-foreground">{t('support.emptyRoute')}</p>
   {/if}
+</section>
 
-  {#if selectedStop}
-    <div class="p-5 border-t border-border">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-sm font-semibold">{selectedStop.name}</span>
-        <button
-          type="button"
-          onclick={() => (selectedStop = null)}
-          aria-label={t('filter.close')}
-          class="text-muted-foreground hover:text-foreground rounded
-                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          <X class="size-4" aria-hidden="true" />
-        </button>
-      </div>
-      <LineRouteStopDepartures stop={selectedStop} />
-    </div>
-  {/if}
-</div>
-
-{#if !selectedVariant}<p class="mt-5 text-sm text-muted-foreground">{t('support.emptyRoute')}</p>{/if}
-
+<div class="lg:col-start-1 lg:row-start-2">
 <!-- Zwei große CTA-Panels (`panel`-Utility
      statt des wiederholten "rounded-xl border p-5"). Beide Ziele existieren
      bereits real, keine neue Seite/kein neuer Endpoint. Die frühere dritte
@@ -439,7 +394,7 @@
      auf Aufzugs-Kategorien) ist ersatzlos entfallen (Phase 6) —
      Aufzugsstörungen dieser Linie stehen bereits vollständig in der
      Störungsliste oben auf der Seite. -->
-<ul class="mt-5 panel-flush divide-y divide-border overflow-hidden sm:grid sm:divide-y-0 sm:divide-x {data.operator ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}">
+<ul class="mt-5 panel-flush divide-y divide-border overflow-hidden sm:max-lg:grid sm:max-lg:divide-y-0 sm:max-lg:divide-x {data.operator ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}">
   {#each [
     { href: cityHref('/abfahrtsmonitor'), Icon: Clock, title: t('line.departuresTileTitle'), subtitle: t('line.departuresTileSubtitle') },
     { href: archiveHref, Icon: Archive, title: t('line.disruptionsTileTitle'), subtitle: t('line.disruptionsTileSubtitle') },
@@ -501,3 +456,5 @@
     </div>
   </div>
 {/if}
+</div>
+</div>
