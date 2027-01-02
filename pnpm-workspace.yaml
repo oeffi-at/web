@@ -6,6 +6,10 @@ onlyBuiltDependencies:
   - esbuild
 overrides:
   # Sicherheits-Pins für transitive Abhängigkeiten, deren Eltern exakte Versionen festlegen
-  'js-yaml@>=4.0.0 <4.3.2': ^4.3.2
+  'js-yaml@>=4.0.0 <4.3.3': ^4.3.3
   'fflate@>=0.7.0 <0.7.5': ^0.7.5
   'postcss-selector-parser@<6.1.5': ^6.1.5
+  # Nur über svgo (Entwicklung), dessen Bereiche die behobenen Versionen noch ausschließen
+  css-select: ^7.0.0
+  css-what: ^8.1.0
+  domutils: ^4.1.2
