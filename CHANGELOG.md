@@ -27,6 +27,11 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 - Farben gibt es nur noch einmal für Website und App (`design/tokens/color.*.json`), dazu neu Schatten. Der Grundradius `--radius` ist durch feste Stufen ersetzt.
 - Fehlerseite, Farbe der Browserleiste und Einbettungen im Stil öffi.at folgen den neuen Farben.
 
+### Intern (Abhängigkeiten)
+
+- Alle Pakete auf den neuesten Stand innerhalb ihrer Hauptversion gebracht, darunter SvelteKit 3.7, Svelte 5.64, Vite 8.4, MapLibre 6.23 (samt Kopie in `static/vendor/maplibre/`), jsdom 31.3 und Satori 0.67. pnpm 12.31.
+- Gemeldete Schwachstellen in pnpm, `js-yaml`, `domutils` und `css-what` sind damit behoben. Alle vier werden nur beim Entwickeln und Bauen verwendet.
+
 ### Intern (Werte für die Android-App)
 
 - Die App bekommt eigene Farben, Textstile, Abstände und Radien in `design/tokens/app/`: warme Cremetöne, größere Rundungen, Schriftgrößen von 13 bis 33. `OeffiTokens.kt` ist daraus erzeugt. Die Website ändert sich nicht.
