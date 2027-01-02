@@ -60,7 +60,7 @@
 </script>
 
 {#if items.length > 0}
-  <Accordion.Root type="single" class="rounded-xl border border-border bg-card" data-testid="related-accordion">
+  <Accordion.Root type="single" class="panel-flush" data-testid="related-accordion">
     <Accordion.Item value="related" class="border-b-0">
       <Accordion.Trigger class="px-5 py-3 hover:no-underline" level={2}>
         <span class="flex flex-col items-start gap-0.5 text-left">

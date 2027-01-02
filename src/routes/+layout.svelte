@@ -151,25 +151,22 @@
   {@render children()}
 {:else}
 <ModeWatcher disableHeadScriptInjection />
-<div class="min-h-screen bg-background text-foreground flex flex-col">
+<div class="min-h-screen bg-background text-foreground flex flex-col overflow-x-clip">
 
   <!-- ── Header ──
-       border-b sitzt auf dem äußeren, vollbreiten Wrapper statt nur auf
-       page-shell, damit die Trennlinie zum Seiteninhalt kantenübergreifend
-       sichtbar bleibt und der Header nicht optisch mit dem Content
-       verschmilzt (Redesign V2, Abschnitt "Navigation und Seitenrahmen").
-       zusätzlich `bg-background/80 backdrop-blur-sm`
-       statt eines rein transparenten Wrappers. Bewusst NICHT
+       Ohne eigene Fläche und Trennlinie: auf der Startseite liegt der
+       Himmel des Wien-Motivs dahinter, die Navigation schwebt als Pille
+       darüber (wie in der App). Bewusst NICHT
        sticky/fixed: die Startseite hat bereits eine eigene `fixed top-0
        z-30`-Kompaktleiste, die genau dann erscheint, wenn der Header aus
        dem Sichtfenster gescrollt ist (`filterStuck`/`stickySentinel`,
        (app)/+page.svelte) — ein zusätzlich fixierter Header läge exakt auf
        derselben Position und würde sie verdecken.
-       `relative z-40`: `backdrop-blur` erzeugt einen eigenen Stacking-Context,
+       `relative z-40` erzeugt einen eigenen Stacking-Context,
        das `z-50` des Such-Dropdowns gilt sonst nur innerhalb des Headers und
        positionierte Seiteninhalte (z. B. die sticky Sidebar der Störungsseite)
        würden darüber gemalt. Bewusst unter den `z-50`-Dialogen/Sheets. -->
-  <div class="relative z-40 border-b border-border bg-background/80 backdrop-blur-sm">
+  <div class="relative z-40">
     <header class="page-shell flex items-center justify-between pt-3 pb-2">
       <a
         href={cityHref('/')}
@@ -186,7 +183,7 @@
            Abfahrtsmonitor) sichtbar Inhalte überlappte. Mobile behält die Bottom-Navigation unverändert.
            Aktiver Zustand: ruhige Fläche mit dunkler Schrift, Rot bleibt
            den Störungen vorbehalten. -->
-      <nav aria-label={t('nav.label')} class="hidden sm:flex items-center gap-1">
+      <nav aria-label={t('nav.label')} class="hidden sm:flex items-center gap-0.5 rounded-full bg-floating p-1 shadow-floating backdrop-blur-md">
         {#each NAV_ITEMS as item (item.href)}
           {@const active = currentPath() === item.href || (item.href === '/abfahrtsmonitor' && currentPath().startsWith('/haltestelle/'))}
           {@const Icon = item.Icon}
@@ -194,7 +191,7 @@
             href={siteHref(item.href)}
             title={item.label()}
             aria-current={active ? 'page' : undefined}
-            class="relative flex items-center gap-1.5 px-3 py-2 text-sm font-medium no-underline
+            class="relative flex items-center gap-1.5 h-10 px-3 text-sm font-medium no-underline
                    transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-full
                    {active ? 'text-foreground font-semibold bg-muted' : 'text-muted-foreground hover:text-foreground hover:bg-muted'}"
           >
@@ -270,7 +267,7 @@
     </header>
   </div>
 
-  <div class="page-shell">
+  <div class="relative z-10 page-shell">
     <HandoverNotice />
     <StatusNoticeBanner notices={statusNotices} now={statusNoticesNow} />
     <EditorialNoticeBanner notices={globalNotices} />

@@ -397,7 +397,7 @@
 
     <!-- Die Meldung als Card (shadcn-Stil): aktueller Text, Von/Bis und als
          Fußzeile die Quelle (Marker). -->
-    <div class="rounded-xl border border-border bg-card p-5 sm:p-5 space-y-5" data-testid="disruption-card">
+    <div class="panel-flush p-5 sm:p-5 space-y-5" data-testid="disruption-card">
       <!-- Vorfall: alle laufenden Meldungen mit Linien und Text direkt hier,
            beendete eingeklappt darunter — kein Klick auf andere Seiten nötig. -->
       {#if incident}

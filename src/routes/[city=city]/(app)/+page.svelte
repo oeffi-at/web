@@ -4,7 +4,7 @@
 -->
 <script lang="ts">
   import { canonicalUrl } from '#lib/site/paths.js'
-  import { cityHref, cityName, cityTextMeta } from '#lib/site/current.js'
+  import { cityHref, cityName, cityTextMeta, currentCity } from '#lib/site/current.js'
   import { onMount, onDestroy } from 'svelte'
   import { get } from 'svelte/store'
   import { goto } from '$app/navigation'
@@ -13,6 +13,7 @@
   import AlertCircleIcon from '@lucide/svelte/icons/alert-circle'
   import TriangleAlert from '@lucide/svelte/icons/triangle-alert'
   import { Spinner } from '#lib/components/ui/spinner/index.js'
+  import WienMotiv from '#lib/components/WienMotiv.svelte'
   import PageIntro from '#lib/components/PageIntro.svelte'
   import DisruptionListItem from '#lib/components/DisruptionListItem.svelte'
   import NoticeCategoryRow from '#lib/components/NoticeCategoryRow.svelte'
@@ -337,9 +338,10 @@
   <!-- ── Seitenkopf + Status: Ebene 1 — sichtbarer Titel statt sr-only-h1,
        Meldungsanzahl/Aktualisierungszeit/Quellenstatus direkt darunter in
        einer kompakten Zeile (Redesign V2, Seite 1, Punkte 1-2). ── -->
+{#snippet intro()}
   <PageIntro heading={t('home.heading', { city: cityName() })}>
     {#snippet kicker()}
-      <span class="flex items-center gap-1.5" aria-live="polite">
+      <span class="flex items-center gap-1.5 text-foreground" aria-live="polite">
         {#if awaitingFirstList}
           <Spinner class="size-3" />
           {t('home.updating')}
@@ -358,6 +360,10 @@
       </span>
     {/snippet}
   </PageIntro>
+{/snippet}
+
+  <!-- Das Motiv zeigt Wien, andere Städte haben nur den Titel. -->
+  {#if currentCity() === 'wien'}<WienMotiv>{@render intro()}</WienMotiv>{:else}{@render intro()}{/if}
 
   <!-- Live-Status-Warnung als eigene, klar umrandete Box statt als
        Text-Anhängsel an die Zeitangabe (ging darin optisch unter). -->
@@ -620,11 +626,11 @@
     {:else if stopNoticeBundles.length > 0}
       <!-- Ohne den Satz begänne die Seite mit den Haltestellenhinweisen und
            läse sich, als wären sie die akuten Störungen. -->
-      <p class="mb-5 rounded-xl border border-border bg-card px-5 py-3 text-sm text-muted-foreground">{t('home.noAcute')}</p>
+      <p class="mb-5 panel-flush px-5 py-3 text-sm text-muted-foreground">{t('home.noAcute')}</p>
     {/if}
 
     {#if campaigns.length > 0}
-      <ul class="mb-5 space-y-1 rounded-xl border border-border bg-card px-5 py-3 text-sm" aria-label={t('home.campaignLabel')}>
+      <ul class="mb-5 space-y-1 panel-flush px-5 py-3 text-sm" aria-label={t('home.campaignLabel')}>
         {#each campaigns as campaign (campaign.id)}
           <li>
             <span class="text-muted-foreground">{t(campaign.provider === 'wiener-linien' ? 'home.campaignLabel' : 'home.campaignLabelOther')}:</span>
@@ -660,7 +666,7 @@
           detail={stopNoticesSummary(stopNotices.length, stopNoticeBundles.length)}
           action={showAllStopNotices}
         />
-        <div class="rounded-xl border border-border bg-card overflow-hidden divide-y divide-border/60" data-testid="stop-notices">
+        <div class="panel-flush overflow-hidden divide-y divide-border/60" data-testid="stop-notices">
           {#each shownBundles as bundle (bundle.key)}
             <StopNoticeBundle {bundle} />
           {/each}
@@ -673,7 +679,7 @@
     {#if otherGroups.length > 0}
       <div>
         <SectionHeader label={t('home.otherNoticesHeading')} />
-        <div class="rounded-xl border border-border bg-card overflow-hidden [&>button:last-child]:border-b-0">
+        <div class="panel-flush overflow-hidden [&>button:last-child]:border-b-0">
         {#each otherGroups as group (group.type)}
           <NoticeCategoryRow
             label={group.meta.label()}
