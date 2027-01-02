@@ -195,7 +195,7 @@
                    transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-full
                    {active ? 'text-foreground font-semibold bg-muted' : 'text-muted-foreground hover:text-foreground hover:bg-muted'}"
           >
-            <Icon class="size-4" aria-hidden="true" />
+            <Icon class="size-4 {active && !item.openShape ? 'icon-tint' : ''}" aria-hidden="true" />
             <!-- Sechs Ziele passen zwischen 640 und 1023 px nur als Icons (Beschriftung bleibt für Screenreader). -->
             <span class="sr-only lg:not-sr-only">{item.label()}</span>
           </a>

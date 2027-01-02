@@ -33,13 +33,15 @@ export interface NavItem {
   href: string
   label: () => string
   Icon: Component
+  /** Offene Form: bleibt auch aktiv ohne Füllung (`icon-tint`), sie würde quer über die Linien laufen. */
+  openShape?: boolean
 }
 
 export const NAV_ITEMS: NavItem[] = [
   { href: '/', label: () => t('nav.current'), Icon: TriangleAlert },
   { href: '/abfahrtsmonitor', label: () => t('nav.monitor'), Icon: Clock },
   { href: '/verbindung', label: () => t('nav.journey'), Icon: Signpost },
-  { href: '/linien', label: () => t('nav.lines'), Icon: Route },
+  { href: '/linien', label: () => t('nav.lines'), Icon: Route, openShape: true },
   { href: '/archiv', label: () => t('nav.archive'), Icon: Archive },
-  { href: '/statistik', label: () => t('nav.stats'), Icon: ChartColumn },
+  { href: '/statistik', label: () => t('nav.stats'), Icon: ChartColumn, openShape: true },
 ]
