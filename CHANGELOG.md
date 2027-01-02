@@ -12,6 +12,9 @@ Versionen entsprechen den Release-Tags `vX.Y.Z`. Die Version in `package.json` s
 ### Neues Aussehen (Farben, Schrift, Rundungen, Schatten)
 
 - Die Website übernimmt die Farben der App: warme Cremetöne statt Blaugrau, dunkel ein warmes Braunschwarz. Knöpfe, Links und die aktive Navigation sind fast schwarz, Links im Text unterstrichen. Rot steht nur noch für akute Störungen.
+- Die Startseite zeigt im Kopf Himmel, Wiener Skyline und einen Flexity, im dunklen Aussehen bei Nacht. Die Navigation am Desktop schwebt als Pille, die Linie unter dem Seitenkopf entfällt.
+- Karten und Listen haben überall einen weichen Schatten statt eines Rahmens.
+- Meldungsarten und der aktive Menüpunkt haben zart gefüllte Symbole, Aufzugsmeldungen ein eigenes Aufzug-Symbol statt zweier Pfeile, auch auf den Share-Bildern. Lucide ist auf 1.98.0 aktualisiert.
 - Filter, Suchfelder und runde Knöpfe sind weiß mit weichem Schatten, Felder in Karten hellcreme. Akute Störungen liegen auf einem klaren hellen Rot.
 - Abstände und Rundungen folgen dem Goldenen Schnitt (3, 5, 8, 13, 21, 34 Pixel). Innere Flächen sind um den Innenabstand weniger gerundet als die Karte, in der sie liegen.
 - Karten mit weichem Schatten, Linien-Badges mit runderen Ecken, Seitentitel 26 und 33 statt 36 und 48 Pixel, Titel in Meldungslisten 16 statt 15 Pixel. Die Lichtinseln im Hintergrund entfallen.

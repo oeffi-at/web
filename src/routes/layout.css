@@ -178,6 +178,12 @@
 	box-shadow: var(--elevation-raised);
 }
 
+/* Zarte Füllung in der Farbe des Symbols: aktive Menüpunkte und Meldungsarten.
+   Nur für geschlossene Formen (docs/DESIGN_TOKENS.md, „Symbole“). */
+@utility icon-tint {
+	fill: color-mix(in srgb, currentColor 10%, transparent);
+}
+
 /* Mindest-Trefferfläche (ca. 44px) für Touch-Targets, deren
    sichtbarer Inhalt selbst kleiner ist. */
 @utility row-hit {

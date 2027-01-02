@@ -3,7 +3,7 @@
 
 import TriangleAlert from '@lucide/svelte/icons/triangle-alert'
 import HardHat from '@lucide/svelte/icons/hard-hat'
-import ArrowUpDown from '@lucide/svelte/icons/arrow-up-down'
+import Elevator from '@lucide/svelte/icons/elevator'
 import MapPinX from '@lucide/svelte/icons/map-pin-x'
 import CalendarClock from '@lucide/svelte/icons/calendar-clock'
 import type { Component } from 'svelte'
@@ -87,7 +87,7 @@ export const NOTICE_GROUP_META: Record<NoticeType, NoticeGroupMeta> = {
   elevator: {
     label: () => t('segment.elevator'),
     itemLabel: () => t('noticeTypeLabel.elevator'),
-    Icon: ArrowUpDown,
+    Icon: Elevator,
     destructive: false,
     accentVar: '--notice-elevator',
   },

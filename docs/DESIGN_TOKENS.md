@@ -24,12 +24,26 @@ Farben, Schatten, Schrift und Linienfarben haben eine Quelle: `design/tokens/`. 
 
 - Knöpfe, Links und Ausgewähltes sind fast schwarz (`primary`, `muted`). Farbe tragen nur Linien und Meldungen, Rot nur akute Störungen.
 - `text-link` unterstreicht von selbst, weil Links dieselbe Farbe wie Text haben. In reinen Linklisten wie der Fußzeile `no-underline` setzen.
-- Karten haben einen weichen Schatten (`panel`, `shadow-raised`) statt eines Rahmens. Was über der Seite schwebt, bekommt `shadow-floating`.
+- Karten haben einen weichen Schatten statt eines Rahmens: `panel` mit Innenabstand, `panel-flush` für Listen, deren Zeilen ihren Abstand selbst mitbringen. Karten in einer Karte haben weder Rahmen noch Schatten. Was über der Seite schwebt, bekommt `shadow-floating`.
 - Abstände und Rundungen folgen dem Goldenen Schnitt: 3, 5, 8, 13, 21, 34 px. Ineinander liegende Flächen laufen parallel: Radius außen − Innenabstand = Radius innen. Eine Karte (21) mit 8 Innenabstand enthält Flächen mit 13, ein Umschalter (13) mit 5 Innenabstand Segmente mit 8.
+- Umgekehrt gilt für alles Runde, das in einer runden Ecke liegt, etwa ein Knopf oder der Hinweis auf einer Karte: Abstand zu beiden Rändern = Radius außen − Radius innen. Nur so ist der Abstand auch schräg zur Ecke gleich groß. Bei Kapseln zählt die halbe Höhe als Radius. In einer Ecke mit 34 sitzt ein Hinweis mit 26 Höhe also 21 vom Rand, ein Knopf mit 48 Höhe 10 vom Rand. Hier geht die Rundung den festen Stufen vor. In der App rechnet das `cornerInset`.
 - Karten haben innen 21 px (`p-5`), Zeilen in Karten 13 px oben und unten und 21 px seitlich (`px-5 py-3`). Dafür gibt es `1` (5), `2` (8), `3` (13), `5` (21) und `8` (34). `4`, `6`, `7` und `10` lehnt `pnpm test` bei Innenabständen und Lücken ab. Größen von Symbolen und Knöpfen (`size-4`, `h-11`) sind davon nicht betroffen.
 - Bedienelemente direkt auf der Seite (Filter, Suchfelder, runde Knöpfe) sind weiß mit Schatten: `bg-control shadow-control`. In Karten und Dialogen werden sie von selbst zu `surface-inset` ohne Schatten. `muted`, das dunklere Beige, tragen nur Segmentschalter, die aktive Navigation und Platzhalter.
 - Akute Störungen liegen auf `acute-surface` mit `acute-border`, nicht auf einem durchscheinenden `destructive`: auf Creme wirkt das bräunlich.
 - Weiße Zeichen stehen auf den `tile-…`-Farben, nicht auf `destructive`: das ist im dunklen Theme eine helle Textfarbe.
+
+## Symbole
+
+Website und App verwenden [Lucide](https://lucide.dev) (ISC). Die Zuordnung steht in `src/lib/navItems.ts`, `src/lib/lineModes.ts` und `src/lib/noticeGroups.ts`.
+
+- Normal stehen Symbole nur als Linie.
+- Aktive Menüpunkte und Meldungsarten bekommen mit `icon-tint` eine Füllung in der Farbe des Symbols mit 10 % Deckkraft. Mehr verdeckt bei kleinen Symbolen die Details.
+- Offene Formen (Linien, Statistik) bleiben ohne Füllung, in `NAV_ITEMS` mit `openShape` markiert.
+- Ganz gefüllt ist nur der Stern bei gemerkten Linien und Haltestellen.
+
+## Wien-Motiv
+
+Himmel, Skyline und Bim im Kopf der Startseite sind `src/lib/components/WienMotiv.svelte`, dieselbe Zeichnung wie in der App. Es fährt ein Flexity. Die Farben des Motivs stehen in der Komponente und werden sonst nirgends verwendet. Das Motiv gibt es nur auf der Startseite und nur für Wien.
 
 ## Schriftgrößen auf der Website
 

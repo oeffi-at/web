@@ -66,7 +66,7 @@
   }
 </script>
 
-<details class="group rounded-xl border border-border bg-card">
+<details class="group panel-flush">
   <summary
     class="list-none cursor-pointer rounded-xl px-5 py-3 hover:bg-muted/40 [&::-webkit-details-marker]:hidden
            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

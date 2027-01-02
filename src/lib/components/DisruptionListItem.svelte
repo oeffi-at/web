@@ -154,10 +154,10 @@
      stehen Badges, Titel und Meta wieder in einer Zeile (per `order`). -->
 <a
   href={cityHref(`/stoerung/${d.id}`)}
-  class="group flex flex-col gap-1.5 bg-card no-underline text-inherit transition-colors hover:bg-muted/40
+  class="group flex flex-col gap-1.5 no-underline text-inherit transition-colors hover:bg-muted/40
          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring
-         border border-border py-3
-         {variant === 'acute' ? 'h-full rounded-lg px-3' : flatOnDesktop ? 'sm:rounded-none sm:border-0 sm:border-b sm:bg-transparent sm:py-3 sm:px-1 rounded-xl px-5' : 'rounded-xl px-5'}"
+         py-3
+         {variant === 'acute' ? 'h-full rounded-lg bg-card px-3 dark:bg-surface-inset' : flatOnDesktop ? 'max-sm:panel-flush px-5 sm:border-b sm:border-border sm:px-1' : 'panel-flush px-5'}"
 >
 {#if variant === 'acute'}
   <div class="flex items-center gap-2 min-h-[22px]">

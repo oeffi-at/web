@@ -356,7 +356,7 @@
         <div class="panel-flush px-3 py-3 min-[360px]:px-5">
           <p class="flex items-center gap-1.5 text-xs text-muted-foreground">
             <meta.Icon
-              class="size-3.5 shrink-0"
+              class="size-3.5 shrink-0 icon-tint"
               style="color: var({meta.accentVar ?? '--destructive'})"
               aria-hidden="true"
             />

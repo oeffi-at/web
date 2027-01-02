@@ -64,7 +64,7 @@
       <h3 id="station-sites-heading" class="section-label text-muted-foreground mb-2 px-0.5">
         {t('monitor.sitesHeading')} <span class="font-medium normal-case tracking-normal">· {current.length + orphanBundles.length}</span>
       </h3>
-      <ul class="rounded-xl border border-border bg-card divide-y divide-border overflow-hidden" data-testid="station-sites">
+      <ul class="panel-flush divide-y divide-border overflow-hidden" data-testid="station-sites">
         {#each current as d (d.id)}
           {@const v = view(d)}
           <li>
@@ -101,7 +101,7 @@
       <h3 id="station-later-heading" class="section-label text-muted-foreground mb-2 px-0.5">
         {t('monitor.laterHeading')} <span class="font-medium normal-case tracking-normal">· {later.length}</span>
       </h3>
-      <ul class="rounded-xl border border-border bg-card divide-y divide-border overflow-hidden">
+      <ul class="panel-flush divide-y divide-border overflow-hidden">
         {#each later as d (d.id)}
           {@const v = view(d)}
           <li>
@@ -121,7 +121,7 @@
   {/if}
 
   {#if total === 0}
-    <p class="rounded-xl border border-border bg-card px-5 py-3 text-sm text-muted-foreground">
+    <p class="panel-flush px-5 py-3 text-sm text-muted-foreground">
       {t('monitor.noStationDisruptions')}
     </p>
   {/if}

@@ -466,8 +466,8 @@
     {#if station}
       <p class="flex flex-wrap items-center gap-2 mt-3 text-sm">
         <span class="inline-flex items-center gap-1.5 text-muted-foreground"><Signpost class="size-4" aria-hidden="true" />{t('monitor.journeyLabel')}</span>
-        <a aria-label="{t('monitor.journeyLabel')} {t('monitor.journeyFrom')}" class="min-h-9 inline-flex items-center rounded-full border border-border bg-card px-3 font-medium text-foreground no-underline hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={cityHref(`/verbindung${journeySearchQuery({ from: { kind: 'station', id: station.id }, to: null, time: null, arriveBy: false })}`)}>{t('monitor.journeyFrom')}</a>
-        <a aria-label="{t('monitor.journeyLabel')} {t('monitor.journeyTo')}" class="min-h-9 inline-flex items-center rounded-full border border-border bg-card px-3 font-medium text-foreground no-underline hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={cityHref(`/verbindung${journeySearchQuery({ from: null, to: { kind: 'station', id: station.id }, time: null, arriveBy: false })}`)}>{t('monitor.journeyTo')}</a>
+        <a aria-label="{t('monitor.journeyLabel')} {t('monitor.journeyFrom')}" class="min-h-9 inline-flex items-center rounded-full border border-transparent bg-control shadow-control px-3 font-medium text-foreground no-underline hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={cityHref(`/verbindung${journeySearchQuery({ from: { kind: 'station', id: station.id }, to: null, time: null, arriveBy: false })}`)}>{t('monitor.journeyFrom')}</a>
+        <a aria-label="{t('monitor.journeyLabel')} {t('monitor.journeyTo')}" class="min-h-9 inline-flex items-center rounded-full border border-transparent bg-control shadow-control px-3 font-medium text-foreground no-underline hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={cityHref(`/verbindung${journeySearchQuery({ from: null, to: { kind: 'station', id: station.id }, time: null, arriveBy: false })}`)}>{t('monitor.journeyTo')}</a>
       </p>
     {/if}
   </div>
@@ -605,7 +605,7 @@
          DepartureRow.svelte (aus dem vormaligen
          platformCard-Snippet herausgezogen — unverändertes Verhalten,
          nur als eigene, testbare Komponente). -->
-    <div class="rounded-xl border border-border bg-card overflow-hidden divide-y divide-border">
+    <div class="panel-flush overflow-hidden divide-y divide-border">
       {#each sortedPlatformsWithDepartures as platform (platform.id)}
         <DepartureRow {platform} lineAlerts={alertsByLine.get(platform.line_name) ?? []} />
       {/each}
@@ -689,7 +689,7 @@
 
 <a
   href="/einbetten?station={station.id}"
-  class="flex items-center gap-2.5 rounded-xl border border-border bg-card px-5 py-3 no-underline text-inherit
+  class="flex items-center gap-2.5 panel-flush px-5 py-3 no-underline text-inherit
          hover:bg-muted/40 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 >
   <MonitorPlay class="size-4 shrink-0" aria-hidden="true" />

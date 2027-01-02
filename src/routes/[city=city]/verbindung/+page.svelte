@@ -183,7 +183,7 @@
     <p class="text-sm text-muted-foreground max-w-xl">{t('journey.intro')}</p>
   </div>
 
-  <form class="space-y-5 rounded-xl border border-border bg-card p-5" onsubmit={submit} novalidate>
+  <form class="space-y-5 panel-flush p-5" onsubmit={submit} novalidate>
     <div class="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
       <PlaceField
         id="journey-from"
@@ -253,7 +253,7 @@
         <div class="h-20 rounded-xl border bg-muted animate-pulse"></div>
       {/each}
     {:else if failure}
-      <div role="alert" class="rounded-lg border border-border bg-card px-5 py-3 text-sm">{t(FAILURE_KEYS[failure])}</div>
+      <div role="alert" class="panel-flush px-5 py-3 text-sm">{t(FAILURE_KEYS[failure])}</div>
     {:else if result}
       <h2 class="text-base font-semibold">
         {t('journey.resultsHeading', { from: result.from.name ?? searchedNames?.from ?? '', to: result.to.name ?? searchedNames?.to ?? '' })}

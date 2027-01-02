@@ -286,7 +286,7 @@
               <span class="font-medium normal-case tracking-normal">· {stopNoticesSummary(stopNotices.length, stopNoticeBundles.length)}</span>
             </h3>
             <!-- Eine Zeile je Haltestelle (Name, Art, Linien, kein Meldungstitel). Führt in den Bereich Störungen der Haltestelle. -->
-            <div class="rounded-xl border border-border bg-card overflow-hidden divide-y divide-border/60" data-testid="stop-notices">
+            <div class="panel-flush overflow-hidden divide-y divide-border/60" data-testid="stop-notices">
               {#each stopNoticeBundles as bundle (bundle.key)}
                 <StopNoticeBundle {bundle} />
               {/each}
@@ -300,7 +300,7 @@
             <!-- Je Meldungsart ein Accordion. Zugehörige Meldungen (oeffi-api
                  ADR-0040) stehen eingeklappt unter dem ersten Eintrag, nur
                  innerhalb derselben Meldungsart. -->
-            <div class="rounded-xl border border-border bg-card divide-y divide-border overflow-hidden">
+            <div class="panel-flush divide-y divide-border overflow-hidden">
               {#each otherGroups as group (group.type)}
                 <details class="group/acc" data-testid="line-notice-group-{group.type}">
                   <summary
@@ -372,7 +372,7 @@
 <!-- Mobile und Desktop per CSS (lg:hidden / hidden lg:block), nicht per
      JS-Breitenabfrage: der Server kennt die Bildschirmbreite nicht, ein
      JS-Umschalten würde bei der Hydration den DOM-Baum austauschen. -->
-<div class="mt-3 lg:hidden rounded-xl border border-border bg-card px-5 py-3">
+<div class="mt-3 lg:hidden panel-flush px-5 py-3">
   {#if selectedVariant}
     <LineRouteDiagram
       variant={selectedVariant}
@@ -439,7 +439,7 @@
      auf Aufzugs-Kategorien) ist ersatzlos entfallen (Phase 6) —
      Aufzugsstörungen dieser Linie stehen bereits vollständig in der
      Störungsliste oben auf der Seite. -->
-<ul class="mt-5 rounded-xl border border-border bg-card divide-y divide-border overflow-hidden sm:grid sm:divide-y-0 sm:divide-x {data.operator ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}">
+<ul class="mt-5 panel-flush divide-y divide-border overflow-hidden sm:grid sm:divide-y-0 sm:divide-x {data.operator ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}">
   {#each [
     { href: cityHref('/abfahrtsmonitor'), Icon: Clock, title: t('line.departuresTileTitle'), subtitle: t('line.departuresTileSubtitle') },
     { href: archiveHref, Icon: Archive, title: t('line.disruptionsTileTitle'), subtitle: t('line.disruptionsTileSubtitle') },
@@ -469,7 +469,7 @@
      kreuzt, ans Ende gestellt (die Kacheln oben sind aktionsorientiert,
      dieses Modul ist "weiterstöbern"). Jetzt als eigenes Panel (Phase 8). -->
 {#if otherLines.length > 0}
-  <div class="mt-5 rounded-xl border border-border bg-card p-5">
+  <div class="mt-5 panel-flush p-5">
     <h2 class="flex items-center justify-between gap-2 section-label text-muted-foreground mb-2.5">
       {t('line.otherLinesHeading')}
       {#if otherLines.length > OTHER_LINES_PREVIEW && !otherLinesExpanded}

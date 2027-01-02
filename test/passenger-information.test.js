@@ -155,11 +155,12 @@ test('notice icon uses the single metadata map, has screenreader text, and keeps
   assert.match(icon, /stopNotice \? t\('noticeTypeLabel\.stopNotice'\) : meta\.itemLabel\(\)/)
   assert.match(icon, /class="sr-only">\{label\}/)
   assert.match(icon, /aria-hidden="true"/)
+  assert.match(icon, /icon-tint/)
   // sr-only is position:absolute; without a positioned wrapper it escapes horizontal scrollers (station alert cards) and widens the page.
   assert.match(icon, /^<span class="relative /m)
   assert.doesNotMatch(icon, /displayStatus|start_time/)
   const meta = read('src/lib/noticeGroups.ts')
-  for (const [type, component] of Object.entries({ acute: 'TriangleAlert', construction: 'HardHat', elevator: 'ArrowUpDown', stop_change: 'MapPinX', planned: 'CalendarClock' })) {
+  for (const [type, component] of Object.entries({ acute: 'TriangleAlert', construction: 'HardHat', elevator: 'Elevator', stop_change: 'MapPinX', planned: 'CalendarClock' })) {
     assert.match(meta, new RegExp(`${type}: \\{[^}]*Icon: ${component}`))
   }
   for (const name of ['DisruptionListItem', 'monitor/StationNoticeCard', 'incident/IncidentHeader', 'NoticeCategoryRow', 'FilterPanel']) {
@@ -299,7 +300,7 @@ test('every notice type has one icon, a singular item label in DE/EN and its acc
   const expected = {
     acute: ['TriangleAlert', null, 'Akute Störung', 'Acute disruption'],
     construction: ['HardHat', '--notice-construction', 'Bauarbeiten', 'Construction'],
-    elevator: ['ArrowUpDown', '--notice-elevator', 'Aufzugsstörung', 'Elevator disruption'],
+    elevator: ['Elevator', '--notice-elevator', 'Aufzugsstörung', 'Elevator disruption'],
     stop_change: ['MapPinX', '--notice-stop-change', 'Haltestellenänderung', 'Stop change'],
     planned: ['CalendarClock', '--notice-planned', 'Ankündigung', 'Announcement'],
   }

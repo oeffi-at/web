@@ -116,7 +116,7 @@
           {t('home.stopNoticesHeading')}
           <span class="font-medium normal-case tracking-normal">· {stopNoticesSummary(stopNotices.length, stopNoticeBundles.length)}</span>
         </h3>
-        <div class="rounded-xl border border-border bg-card overflow-hidden divide-y divide-border/60">
+        <div class="panel-flush overflow-hidden divide-y divide-border/60">
           {#each stopNoticeBundles as bundle (bundle.key)}
             <StopNoticeBundle {bundle} />
           {/each}
@@ -126,7 +126,7 @@
     {#if otherGroups.length > 0}
       <section aria-labelledby="operator-other-heading">
         <h3 id="operator-other-heading" class="section-label text-muted-foreground mb-2 px-0.5">{t('line.otherNoticesHeading')}</h3>
-        <div class="rounded-xl border border-border bg-card divide-y divide-border overflow-hidden">
+        <div class="panel-flush divide-y divide-border overflow-hidden">
           {#each otherGroups as group (group.type)}
             <details class="group/acc" data-testid="operator-notice-group-{group.type}">
               <summary
@@ -173,7 +173,7 @@
 
 <h2 class="section-label text-muted-foreground mt-8 mb-2 px-0.5">{t('operator.statsHeading')}</h2>
 {#if stats}
-  <div class="rounded-xl border border-border bg-card p-5 space-y-5" data-testid="operator-stats">
+  <div class="panel-flush p-5 space-y-5" data-testid="operator-stats">
     <p class="text-2xl font-bold tabular-nums">
       {stats.total === 1 ? t('operator.statsTotalOne') : t('operator.statsTotal', { count: stats.total })}
     </p>
